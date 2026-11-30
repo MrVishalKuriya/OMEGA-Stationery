@@ -3117,84 +3117,104 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Clean Unified Tab Navigation */}
-        <div className="flex items-center gap-1.5 p-1.5 bg-zinc-100/90 border border-zinc-200/80 rounded-xl overflow-x-auto max-w-full">
+        {/* Clean Icon-Only Tab Navigation */}
+        <div className="inline-flex items-center gap-1.5 p-1.5 bg-zinc-100/90 border border-zinc-200/80 rounded-xl self-start">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+            title="Overview"
+            aria-label="Overview"
+            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
               activeTab === 'overview'
                 ? 'bg-[#D63A3A] text-white shadow-xs'
                 : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
             }`}
           >
             <BarChart3 className="w-4 h-4" />
-            <span>Overview</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('inventory')}
-            className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+            title={`Product Inventory (${products.length})`}
+            aria-label={`Product Inventory (${products.length})`}
+            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
               activeTab === 'inventory'
                 ? 'bg-[#D63A3A] text-white shadow-xs'
                 : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
             }`}
           >
             <Package className="w-4 h-4" />
-            <span>Product Inventory ({products.length})</span>
+            <span
+              className={`ml-1 text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full leading-tight ${
+                activeTab === 'inventory' ? 'bg-white/20 text-white' : 'bg-zinc-200/80 text-zinc-700'
+              }`}
+            >
+              {products.length}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('orders')}
-            className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+            title={`Orders & Logistics (${allOrdersCombined.length})`}
+            aria-label={`Orders & Logistics (${allOrdersCombined.length})`}
+            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
               activeTab === 'orders'
                 ? 'bg-[#D63A3A] text-white shadow-xs'
                 : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
             }`}
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Orders &amp; Logistics ({allOrdersCombined.length})</span>
+            <span
+              className={`ml-1 text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full leading-tight ${
+                activeTab === 'orders' ? 'bg-white/20 text-white' : 'bg-zinc-200/80 text-zinc-700'
+              }`}
+            >
+              {allOrdersCombined.length}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('cms_handles')}
-            className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+            title="Web Content (CMS)"
+            aria-label="Web Content (CMS)"
+            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
               activeTab === 'cms_handles'
                 ? 'bg-[#D63A3A] text-white shadow-xs'
                 : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
             }`}
           >
             <Globe className="w-4 h-4" />
-            <span>Web Content (CMS)</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('admins')}
-            className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+            title="Admins & Access"
+            aria-label="Admins & Access"
+            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
               activeTab === 'admins'
                 ? 'bg-[#D63A3A] text-white shadow-xs'
                 : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
-            <span>Admins &amp; Access</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('architecture')}
-            className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+            title="Cloud & Telemetry"
+            aria-label="Cloud & Telemetry"
+            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
               activeTab === 'architecture'
                 ? 'bg-[#D63A3A] text-white shadow-xs'
                 : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
             }`}
           >
             <Server className="w-4 h-4" />
-            <span>Cloud &amp; Telemetry</span>
           </button>
         </div>
       </div>
