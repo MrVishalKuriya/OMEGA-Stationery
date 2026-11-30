@@ -34,69 +34,13 @@ export const LoginPage: React.FC = () => {
     }
   }, [currentUser]);
 
-  // Initialize Google Identity Services (GIS) if available
-  useEffect(() => {
-    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-    if (!clientId) return;
-
-    const initGsi = () => {
-      if (typeof window !== 'undefined' && (window as any).google?.accounts?.id) {
-        try {
-          (window as any).google.accounts.id.initialize({
-            client_id: clientId,
-            callback: (response: any) => {
-              if (response.credential) {
-                try {
-                  const base64Url = response.credential.split('.')[1];
-                  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-                  const jsonPayload = decodeURIComponent(
-                    atob(base64)
-                      .split('')
-                      .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-                      .join('')
-                  );
-                  const data = JSON.parse(jsonPayload);
-                  loginWithGoogle({
-                    email: data.email,
-                    name: data.name,
-                    picture: data.picture,
-                    sub: data.sub,
-                  }).then((res) => {
-                    if (res.success) {
-                      const user = useAuthStore.getState().currentUser;
-                      navigate(isUserAdmin(user?.email, user?.role) ? '/omega-hq-portal-2026' : '/account');
-                    }
-                  });
-                } catch (e) {
-                  console.error('Failed to parse Google credential:', e);
-                }
-              }
-            },
-          });
-        } catch {}
-      }
-    };
-
-    initGsi();
-    const timer = setTimeout(initGsi, 1200);
-    return () => clearTimeout(timer);
-  }, [loginWithGoogle, navigate]);
-
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
     setErrorMessage(null);
     try {
-      if (typeof window !== 'undefined' && (window as any).google?.accounts?.id) {
-        (window as any).google.accounts.id.prompt((notification: any) => {
-          if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-            loginWithGoogle().catch(() => {});
-          }
-        });
-      } else {
-        const res = await loginWithGoogle();
-        if (!res.success && res.error) {
-          setErrorMessage(res.error);
-        }
+      const res = await loginWithGoogle();
+      if (!res.success && res.error) {
+        setErrorMessage(res.error);
       }
     } catch (err: any) {
       setErrorMessage(err?.message || 'Google Sign-In could not be initialized.');
