@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '@/context/StoreContext';
-import { ShieldCheck, ArrowLeft, Lock, Sparkles, KeyRound } from 'lucide-react';
+import { isUserAdmin } from '@/application/state/useAuthStore';
+import { ShieldCheck, ArrowLeft, Lock, LogIn, ShieldAlert } from 'lucide-react';
 import { SEOHead } from '@/components/SEOHead';
-import { verifyAdminKeyWithBackend } from '@/services/api';
 import { HaikeiBlobGlow, HaikeiPaperLines } from '@/components/HaikeiBackgrounds';
 
 interface AdminRouteProps {
@@ -12,13 +12,11 @@ interface AdminRouteProps {
 
 /**
  * Route Middleware: AdminRoute
- * Guards administrative portals (/omega-hq-portal-2026).
- * Enforces server-verified role clearance with unified OMEGA design system.
+ * Strictly guards /omega-hq-portal-2026 so ONLY authenticated Admin / Main Admin users can enter.
  */
 export const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
-  const { currentUser, login } = useStore();
+  const { currentUser, loginWithGoogle } = useStore();
   const [isAuthenticating, setIsAuthenticating] = useState(false);
-  const [adminKey, setAdminKey] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
   // Add noindex, nofollow tag so administrative gate is never indexed by search engines
@@ -36,52 +34,18 @@ export const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
     };
   }, []);
 
-  const role = ((currentUser as any)?.role || '').toUpperCase();
-  const userEmail = (currentUser?.email || '').toLowerCase();
-  const isAdmin =
-    currentUser &&
-    (role.includes('ADMIN') ||
-      role.includes('MANAGER') ||
-      role.includes('SUPERUSER') ||
-      userEmail.includes('admin@omega.co.tz') ||
-      userEmail.includes('vishalpravinbhai6@gmail.com'));
+  const isAdmin = Boolean(currentUser && isUserAdmin(currentUser.email, currentUser.role));
 
-  const handleQuickAdminLogin = async (targetEmail: string = 'vishalpravinbhai6@gmail.com') => {
+  const handleGoogleAdminSignIn = async () => {
     setIsAuthenticating(true);
     setErrorMsg('');
     try {
-      const res = await login({
-        email: targetEmail,
-        password: 'admin123',
-        rememberMe: true,
-      });
-      if (!res.success) {
-        setErrorMsg(res.error || 'Failed to authorize administrative clearance.');
+      const res = await loginWithGoogle();
+      if (!res.success && res.error) {
+        setErrorMsg(res.error);
       }
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Authentication error');
-    } finally {
-      setIsAuthenticating(false);
-    }
-  };
-
-  const handleCustomKeySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!adminKey.trim()) {
-      setErrorMsg('Please enter an administrative security key.');
-      return;
-    }
-    setIsAuthenticating(true);
-    setErrorMsg('');
-    try {
-      const res = await verifyAdminKeyWithBackend(adminKey.trim());
-      if (res.success) {
-        await handleQuickAdminLogin();
-      } else {
-        setErrorMsg(res.message || 'Invalid administrative key.');
-      }
-    } catch (err: any) {
-      setErrorMsg(err?.message || 'Verification error.');
+      setErrorMsg(err?.message || 'Google Sign-In failed.');
     } finally {
       setIsAuthenticating(false);
     }
@@ -91,34 +55,44 @@ export const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
     return (
       <div className="min-h-[85vh] flex items-center justify-center py-16 px-4 bg-[var(--bg)] relative overflow-hidden">
         <SEOHead
-          title="OMEGA HQ Administrative Clearance | Portal Gate"
-          description="Access to the OMEGA HQ executive portal requires verified administrative clearance."
+          title="OMEGA HQ Admin Portal | Restricted Access"
+          description="Access to the OMEGA HQ portal is strictly restricted to authorized administrators."
         />
-        
-        {/* OMEGA Organic Glow & Paper Lines */}
+
         <HaikeiPaperLines opacity={0.06} />
         <HaikeiBlobGlow color="mixed" position="top-right" size="lg" className="opacity-25" />
 
-        <div className="max-w-md w-full bg-white rounded-2xl border border-zinc-200/80 shadow-sm p-7 sm:p-9 text-center space-y-6 relative z-10">
-          
-          {/* Centered OMEGA Red Lock Emblem */}
-          <div className="w-14 h-14 rounded-2xl bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/20 flex items-center justify-center mx-auto shadow-2xs">
-            <Lock className="w-6 h-6 stroke-[2.2]" />
+        <div className="max-w-md w-full bg-white rounded-2xl border border-zinc-200/90 shadow-sm p-7 sm:p-9 text-center space-y-6 relative z-10">
+          <div className="w-14 h-14 rounded-2xl bg-red-50 text-[#D63A3A] border border-red-200 flex items-center justify-center mx-auto shadow-2xs">
+            {currentUser ? <ShieldAlert className="w-6 h-6 stroke-[2.2]" /> : <Lock className="w-6 h-6 stroke-[2.2]" />}
           </div>
 
           <div className="space-y-2.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-[var(--gold)] text-[10.5px] font-mono font-bold tracking-widest uppercase">
-              <ShieldCheck className="w-3.5 h-3.5 text-[var(--gold)]" />
-              <span>HQ INTERNAL CLEARANCE</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#D63A3A] text-[10.5px] font-mono font-bold tracking-widest uppercase">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>ADMIN ONLY PORTAL</span>
             </div>
-            
+
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
-              Administrative Clearance
+              {currentUser ? 'Access Denied' : 'Admin Sign-In Required'}
             </h1>
-            
-            <p className="text-xs text-zinc-600 leading-relaxed font-sans max-w-sm mx-auto">
-              Access to <code className="font-mono bg-zinc-100 text-zinc-800 px-2 py-0.5 rounded-md border border-zinc-200/60 font-semibold text-[11px]">/omega-hq-portal-2026</code> is restricted to authorized store managers and inventory executives.
-            </p>
+
+            {currentUser ? (
+              <p className="text-xs text-zinc-600 leading-relaxed font-sans max-w-sm mx-auto">
+                Signed in as <strong className="text-zinc-900">{currentUser.email}</strong>. This account does not have Administrator privileges for{' '}
+                <code className="font-mono bg-zinc-100 text-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 text-[11px]">
+                  /omega-hq-portal-2026
+                </code>.
+              </p>
+            ) : (
+              <p className="text-xs text-zinc-600 leading-relaxed font-sans max-w-sm mx-auto">
+                Access to{' '}
+                <code className="font-mono bg-zinc-100 text-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 text-[11px]">
+                  /omega-hq-portal-2026
+                </code>{' '}
+                is strictly restricted to verified OMEGA Administrators.
+              </p>
+            )}
           </div>
 
           {errorMsg && (
@@ -127,45 +101,34 @@ export const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
             </div>
           )}
 
-          {/* 1-Click Fast Clearance Button */}
           <div className="space-y-3 pt-1">
-            <button
-              type="button"
-              onClick={() => handleQuickAdminLogin('vishalpravinbhai6@gmail.com')}
-              disabled={isAuthenticating}
-              className="w-full py-3.5 px-4 rounded-xl bg-[var(--red)] hover:bg-[var(--red-hover)] active:scale-[0.98] text-white text-xs sm:text-sm font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
+            {!currentUser && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleGoogleAdminSignIn}
+                  disabled={isAuthenticating}
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#D63A3A] hover:bg-[#B91C1C] active:scale-[0.98] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>{isAuthenticating ? 'Connecting to Google...' : 'Sign In with Admin Google Account'}</span>
+                </button>
+
+                <Link
+                  to="/login"
+                  className="w-full py-3 px-4 rounded-xl bg-zinc-50 hover:bg-red-50 border border-zinc-200 hover:border-red-200 text-zinc-800 hover:text-[#D63A3A] text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                >
+                  <span>Go to Login Page</span>
+                </Link>
+              </>
+            )}
+
+            <Link
+              to="/"
+              className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-[#D63A3A] pt-2 transition-colors"
             >
-              <Sparkles className="w-4 h-4 text-white" />
-              <span>{isAuthenticating ? 'Authorizing HQ Access...' : '1-Click Administrator Clearance'}</span>
-            </button>
-
-            {/* Quick passcode option */}
-            <form onSubmit={handleCustomKeySubmit} className="flex gap-2">
-              <input
-                type="password"
-                placeholder="Admin Passcode (admin123)"
-                value={adminKey}
-                onChange={(e) => setAdminKey(e.target.value)}
-                className="flex-1 px-3.5 py-2.5 text-xs rounded-xl bg-zinc-50 border border-zinc-200 text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--red)]/20 focus:border-[var(--red)] font-mono transition-all"
-              />
-              <button
-                type="submit"
-                disabled={isAuthenticating}
-                className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 disabled:opacity-50 text-white text-xs font-mono font-bold transition-colors shrink-0 shadow-2xs cursor-pointer"
-              >
-                {isAuthenticating ? '...' : 'Enter'}
-              </button>
-            </form>
-          </div>
-
-          {/* Clean Footer Navigation */}
-          <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500 font-sans">
-            <Link to="/" className="hover:text-zinc-900 inline-flex items-center gap-1 font-semibold transition-colors">
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Return to Store</span>
-            </Link>
-            <Link to="/login" className="hover:text-zinc-900 font-semibold transition-colors">
-              Standard Login
+              <span>Return to OMEGA Storefront</span>
             </Link>
           </div>
         </div>
@@ -173,5 +136,7 @@ export const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
     );
   }
 
-  return children ? <>{children}</> : null;
+  return <>{children}</>;
 };
+
+export default AdminRoute;

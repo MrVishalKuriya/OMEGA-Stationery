@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
+import { isUserAdmin } from '@/application/state/useAuthStore';
 
 interface AccountDropdownProps {
   isOpen: boolean;
@@ -89,8 +90,17 @@ export const AccountDropdown: React.FC<AccountDropdownProps> = ({
         {currentUser ? (
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white text-[#D63A3A] border border-red-200 font-bold text-sm flex items-center justify-center font-mono shrink-0 shadow-xs">
-                {currentUser.initials}
+              <div className="w-10 h-10 rounded-full bg-white text-[#D63A3A] border border-red-200 font-bold text-sm flex items-center justify-center font-mono shrink-0 shadow-xs overflow-hidden">
+                {currentUser.avatar ? (
+                  <img
+                    src={currentUser.avatar}
+                    alt={currentUser.name}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  currentUser.initials
+                )}
               </div>
               <div className="min-w-0 flex-1 text-left">
                 <span className="text-xs font-bold text-zinc-900 block truncate">
@@ -137,6 +147,20 @@ export const AccountDropdown: React.FC<AccountDropdownProps> = ({
       <div className="space-y-1 text-xs font-semibold">
         {currentUser ? (
           <>
+            {isUserAdmin(currentUser.email, currentUser.role) && (
+              <Link
+                to="/omega-hq-portal-2026"
+                onClick={onClose}
+                className="flex items-center justify-between p-2.5 rounded-xl bg-red-50/70 text-[#D63A3A] hover:bg-[#D63A3A] hover:text-white font-bold transition-colors group cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5">
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>HQ Admin Portal</span>
+                </div>
+                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            )}
+
             <Link
               to="/account"
               onClick={onClose}

@@ -14,6 +14,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
+import { useAuthStore, isUserAdmin } from '@/application/state/useAuthStore';
 import { SEOHead } from '@/components/SEOHead';
 
 export const LoginPage: React.FC = () => {
@@ -61,7 +62,10 @@ export const LoginPage: React.FC = () => {
                     picture: data.picture,
                     sub: data.sub,
                   }).then((res) => {
-                    if (res.success) navigate('/account');
+                    if (res.success) {
+                      const user = useAuthStore.getState().currentUser;
+                      navigate(isUserAdmin(user?.email, user?.role) ? '/omega-hq-portal-2026' : '/account');
+                    }
                   });
                 } catch (e) {
                   console.error('Failed to parse Google credential:', e);
@@ -109,7 +113,8 @@ export const LoginPage: React.FC = () => {
     try {
       const res = await login({ email, password, rememberMe });
       if (res.success) {
-        navigate('/account');
+        const user = useAuthStore.getState().currentUser;
+        navigate(isUserAdmin(user?.email, user?.role) ? '/omega-hq-portal-2026' : '/account');
       } else {
         setErrorMessage(res.error || 'Failed to sign in. Please check your credentials.');
       }
@@ -121,6 +126,7 @@ export const LoginPage: React.FC = () => {
   };
 
   if (currentUser) {
+    const userIsAdmin = isUserAdmin(currentUser.email, currentUser.role);
     return (
       <div className="min-h-[70vh] flex items-center justify-center py-16 px-4 bg-[var(--bg)] text-[var(--text)]">
         <SEOHead
@@ -128,8 +134,17 @@ export const LoginPage: React.FC = () => {
           description="Manage your OMEGA account, order history and wholesale profile."
         />
         <div className="max-w-md w-full bg-[var(--surface-1)] rounded-2xl border border-[var(--border)] shadow-xl p-8 text-center space-y-6">
-          <div className="w-16 h-16 rounded-full bg-[var(--surface-2)] text-[var(--gold)] font-bold text-xl flex items-center justify-center font-mono mx-auto shadow-sm border border-[var(--border)]">
-            {currentUser.initials}
+          <div className="w-16 h-16 rounded-full bg-red-50 text-[#D63A3A] font-bold text-xl flex items-center justify-center font-mono mx-auto shadow-sm border border-red-200 overflow-hidden">
+            {currentUser.avatar ? (
+              <img
+                src={currentUser.avatar}
+                alt={currentUser.name}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              currentUser.initials
+            )}
           </div>
           <div>
             <h1 className="text-xl font-heading font-bold text-[var(--text)]">
@@ -138,15 +153,28 @@ export const LoginPage: React.FC = () => {
             <p className="text-sm text-[var(--text-muted)] mt-1 font-mono">
               {currentUser.email}
             </p>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold mt-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/30 text-xs font-bold mt-3">
               <ShieldCheck className="w-4 h-4" />
-              <span>{currentUser.accountType.toUpperCase()} ACCOUNT</span>
+              <span>{userIsAdmin ? 'ADMIN ACCESS VERIFIED' : `${(currentUser.accountType || 'retail').toUpperCase()} ACCOUNT`}</span>
             </div>
           </div>
           <div className="space-y-3 pt-2">
+            {userIsAdmin && (
+              <Link
+                to="/omega-hq-portal-2026"
+                className="w-full py-3 px-4 rounded-full bg-[#D63A3A] hover:bg-[#B91C1C] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              >
+                <span>Open Admin Portal</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
             <Link
               to="/account"
-              className="w-full py-3 px-4 rounded-full bg-[var(--red)] hover:opacity-90 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              className={`w-full py-3 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-2 cursor-pointer ${
+                userIsAdmin
+                  ? 'bg-red-50 border border-red-200 text-[#D63A3A] hover:bg-red-100/70'
+                  : 'bg-[var(--red)] hover:opacity-90 text-white shadow-md'
+              }`}
             >
               <span>Go to My Account &amp; Orders</span>
               <ArrowRight className="w-4 h-4" />

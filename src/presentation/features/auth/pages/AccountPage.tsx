@@ -21,8 +21,10 @@ import {
   FileText,
   Sparkles,
   ArrowRight,
+  LayoutDashboard,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
+import { isUserAdmin } from '@/application/state/useAuthStore';
 import { SEOHead } from '@/components/SEOHead';
 
 export const AccountPage: React.FC = () => {
@@ -88,7 +90,7 @@ export const AccountPage: React.FC = () => {
             </Link>
           </div>
           <div className="text-[11px] text-[var(--text-muted)] pt-2 border-t border-[var(--border)]">
-            Fast 1-click test login available for Wholesale (Mussa Juma) &amp; School (Dar Academy).
+            Sign in with Google or your OMEGA Stationery account to view your orders.
           </div>
         </div>
       </div>
@@ -109,6 +111,8 @@ export const AccountPage: React.FC = () => {
       ? '18% Institutional Quota'
       : 'Standard Retail Pricing';
 
+  const userIsAdmin = isUserAdmin(currentUser.email, currentUser.role);
+
   return (
     <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 bg-[var(--bg)] text-[var(--text)]">
       <SEOHead
@@ -119,17 +123,32 @@ export const AccountPage: React.FC = () => {
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Profile Hero Header Card */}
         <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--border)] shadow-xl overflow-hidden">
-          <div className="bg-[var(--surface-2)] text-[var(--text)] p-6 sm:p-8 border-b border-[var(--border)]">
+          <div className="bg-gradient-to-br from-white via-white to-red-50/70 text-[var(--text)] p-6 sm:p-8 border-b border-[var(--border)]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div className="flex items-center gap-4 sm:gap-5">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[var(--surface-1)] text-[var(--gold)] border border-[var(--border)] font-bold text-xl sm:text-2xl flex items-center justify-center font-mono shrink-0 shadow-md ring-4 ring-[var(--gold)]/20">
-                  {currentUser.initials}
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-50 text-[#D63A3A] border-2 border-red-200 font-bold text-xl sm:text-2xl flex items-center justify-center font-mono shrink-0 shadow-md overflow-hidden ring-4 ring-red-100/70">
+                  {currentUser.avatar ? (
+                    <img
+                      src={currentUser.avatar}
+                      alt={currentUser.name}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    currentUser.initials
+                  )}
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h1 className="text-xl sm:text-2xl font-heading font-bold text-[var(--text)]">
                       {currentUser.name}
                     </h1>
+                    {userIsAdmin && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-900 text-white">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#EF4444]" />
+                        HQ Admin
+                      </span>
+                    )}
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--red)] text-white">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       {tierName}
@@ -152,6 +171,15 @@ export const AccountPage: React.FC = () => {
 
               {/* Action Buttons */}
               <div className="flex items-center gap-2.5 self-start sm:self-auto">
+                {userIsAdmin && (
+                  <Link
+                    to="/omega-hq-portal-2026"
+                    className="px-4 py-2.5 rounded-full bg-[#D63A3A] hover:bg-[#B91C1C] text-white text-xs font-bold flex items-center gap-2 transition-colors shadow-sm"
+                  >
+                    <LayoutDashboard className="w-4 h-4" />
+                    <span>Admin Dashboard</span>
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={handleLogout}
@@ -183,8 +211,8 @@ export const AccountPage: React.FC = () => {
               <div className="p-2.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
                 <div className="text-[var(--text-muted)] text-[10px] uppercase font-mono">Backend Database</div>
                 <div className="text-xs font-bold text-[var(--text)] mt-1 flex items-center gap-1">
-                  <Database className="w-3.5 h-3.5 text-[var(--gold)]" />
-                  <span>{isBackendOnline ? 'MongoDB Atlas' : 'Local Storage DB'}</span>
+                  <Database className="w-3.5 h-3.5 text-[#D63A3A]" />
+                  <span>Supabase Cloud DB</span>
                 </div>
               </div>
             </div>

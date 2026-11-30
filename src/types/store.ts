@@ -189,6 +189,7 @@ export interface UserProfile {
   accountType?: 'individual' | 'wholesale' | 'school';
   role?: string;
   initials: string;
+  avatar?: string;
   createdAt?: string;
 }
 

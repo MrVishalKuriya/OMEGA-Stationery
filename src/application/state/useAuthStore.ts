@@ -10,10 +10,18 @@ import {
 import { loginUserWithBackend, registerUserWithBackend } from '@/services/api';
 import { supabase } from '@/lib/supabase';
 
+export const MAIN_ADMIN_EMAIL = 'vishalpravinbhai6@gmail.com';
+
 export const ADMIN_EMAILS = [
+  MAIN_ADMIN_EMAIL,
   'admin@omega.co.tz',
-  'vishalpravinbhai6@gmail.com',
 ];
+
+export const isMainAdmin = (email?: string, role?: string): boolean => {
+  const normalizedEmail = (email || '').trim().toLowerCase();
+  const normalizedRole = (role || '').trim().toUpperCase();
+  return normalizedEmail === MAIN_ADMIN_EMAIL || normalizedRole === 'MAIN_ADMIN';
+};
 
 export const isUserAdmin = (email?: string, role?: string): boolean => {
   if (!email && !role) return false;
@@ -23,6 +31,7 @@ export const isUserAdmin = (email?: string, role?: string): boolean => {
     ADMIN_EMAILS.includes(normalizedEmail) ||
     normalizedRole.includes('ADMIN') ||
     normalizedRole.includes('SUPERADMIN') ||
+    normalizedRole.includes('MAIN_ADMIN') ||
     normalizedRole.includes('MANAGER')
   );
 };
@@ -138,6 +147,7 @@ export const useAuthStore = create<AuthState>()(
             accountType: isAdmin ? 'wholesale' : 'individual',
             role: isAdmin ? 'ADMIN' : 'CUSTOMER',
             initials: extractInitials(userName),
+            avatar: googleData.picture,
           };
           const session = createSession(profile, true);
           set({ currentUser: profile, activeSession: session, isAuthModalOpen: false });
@@ -268,25 +278,62 @@ export const useAuthStore = create<AuthState>()(
 
 // Synchronize Supabase OAuth session automatically on redirect / login
 if (typeof window !== 'undefined') {
-  supabase.auth.onAuthStateChange((_event, session) => {
+  const syncSupabaseUser = async (session: any) => {
     if (session?.user && session.user.email) {
       const email = session.user.email.toLowerCase();
-      const isAdmin = ADMIN_EMAILS.includes(email);
+      let dbRole: string | undefined;
+      try {
+        const { data } = await supabase
+          .from('users')
+          .select('role')
+          .eq('email', email)
+          .maybeSingle();
+        dbRole = data?.role;
+      } catch {
+        // fallback to local list
+      }
+
+      const isMain = email === MAIN_ADMIN_EMAIL;
+      const isAdmin = isMain || ADMIN_EMAILS.includes(email) || (dbRole || '').toUpperCase().includes('ADMIN');
+      const resolvedRole = isMain ? 'MAIN_ADMIN' : isAdmin ? (dbRole || 'ADMIN') : 'CUSTOMER';
+
       const fullName =
         session.user.user_metadata?.full_name ||
         session.user.user_metadata?.name ||
         email.split('@')[0];
+      const avatarUrl =
+        session.user.user_metadata?.avatar_url ||
+        session.user.user_metadata?.picture ||
+        undefined;
       const profile: UserProfile = {
         id: session.user.id || `usr-google-${Date.now()}`,
         name: fullName,
         email,
         phone: session.user.phone || (isAdmin ? '+255 624 265 480' : '+255 700 000 000'),
         accountType: isAdmin ? 'wholesale' : 'individual',
-        role: isAdmin ? 'ADMIN' : 'CUSTOMER',
+        role: resolvedRole,
         initials: extractInitials(fullName),
+        avatar: avatarUrl,
       };
       const authSession = createSession(profile, true);
       useAuthStore.setState({ currentUser: profile, activeSession: authSession, isAuthModalOpen: false });
+      return isAdmin;
+    }
+    return false;
+  };
+
+  supabase.auth.getSession().then(({ data }) => {
+    if (data?.session) syncSupabaseUser(data.session);
+  });
+
+  supabase.auth.onAuthStateChange(async (event, session) => {
+    const isAdmin = await syncSupabaseUser(session);
+    if (
+      event === 'SIGNED_IN' &&
+      isAdmin &&
+      (window.location.pathname === '/login' || window.location.pathname === '/account')
+    ) {
+      window.location.replace('/omega-hq-portal-2026');
     }
   });
 }

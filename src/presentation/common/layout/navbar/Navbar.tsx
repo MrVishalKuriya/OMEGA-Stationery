@@ -322,14 +322,23 @@ export const Navbar: React.FC = () => {
                   onClick={() => setIsAccountOpen(!isAccountOpen)}
                   aria-label={currentUser ? `Account: ${currentUser.name}` : 'Account'}
                   aria-expanded={isAccountOpen}
-                  className={`w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center font-mono border transition-colors cursor-pointer ${
+                  className={`w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center font-mono border overflow-hidden transition-colors cursor-pointer ${
                     isAccountOpen
                       ? 'bg-red-50 text-[#D63A3A] border-red-200'
                       : 'bg-zinc-100 hover:bg-red-50 text-zinc-800 hover:text-[#D63A3A] border-zinc-200 hover:border-red-200'
                   }`}
                   title={currentUser ? currentUser.name : 'Account'}
                 >
-                  {currentUser?.initials || 'OA'}
+                  {currentUser?.avatar ? (
+                    <img
+                      src={currentUser.avatar}
+                      alt={currentUser.name}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    currentUser?.initials || 'OA'
+                  )}
                 </button>
 
                 <AccountDropdown
