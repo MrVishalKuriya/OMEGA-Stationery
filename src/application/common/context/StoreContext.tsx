@@ -89,6 +89,7 @@ export interface StoreContextType {
   openAuthModal: (mode?: 'login' | 'register') => void;
   closeAuthModal: () => void;
   login: (credentials: { email: string; password?: string; rememberMe?: boolean }) => Promise<{ success: boolean; error?: string }>;
+  loginWithGoogle: (googleData?: { email: string; name?: string; picture?: string; sub?: string }) => Promise<{ success: boolean; error?: string }>;
   register: (userData: {
     name: string;
     email: string;
@@ -182,6 +183,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     openAuthModal,
     closeAuthModal,
     login,
+    loginWithGoogle,
     register,
     logout,
   } = useAuthStore();
@@ -506,6 +508,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         openAuthModal,
         closeAuthModal,
         login,
+        loginWithGoogle,
         register,
         logout,
         isCookieBannerOpen,

@@ -9,27 +9,27 @@
 :root.light,
 .light,
 html.light {
-  /* Surfaces & Backgrounds (Light Luxury Stationery Theme) */
-  --bg: #FAF8F5;
+  /* Surfaces & Backgrounds (Crisp White & Light Red Theme) */
+  --bg: #FAFAFA;
   --surface-1: #FFFFFF;
-  --surface-2: #F2ECE4;
-  --border: #E5DED5;
+  --surface-2: #FEF2F2;
+  --border: #E4E4E7;
 
   /* Typography Colors */
-  --text: #161518;
-  --text-muted: #5C5652;
+  --text: #111111;
+  --text-muted: #52525B;
 
-  /* Brand Reds (Action Only) */
+  /* Brand Reds (Primary & Light Red Hover) */
   --red: #D63A3A;
-  --red-hover: #b91c1c;
+  --red-hover: #B91C1C;
   --red-deep: #8F1414;
   --red-bright: #E5484D;
   --salmon: #C93030;
 
-  /* Brand Gold (Quality & Trust - high contrast on light) */
-  --gold: #9E701E;
-  --gold-soft: #B8862B;
-  --gold-deep: #7D5512;
+  /* Unified Brand Accent (Harmonized Crimson Red across all pages) */
+  --gold: #D63A3A;
+  --gold-soft: #EF4444;
+  --gold-deep: #991B1B;
 
   /* Product Paper Panel - Pure White as requested */
   --paper: #FFFFFF;
@@ -58,7 +58,7 @@ html.light {
 
   /* Gradients & Glow */
   --gradient-headline: linear-gradient(90deg, #D63A3A, #B82222 50%, #D63A3A);
-  --gradient-gold: linear-gradient(135deg, #B8862B, #D9A036 50%, #8F6518);
+  --gradient-gold: linear-gradient(135deg, #EF4444, #D63A3A 50%, #B91C1C);
   --glow: radial-gradient(circle at 85% 90%, rgba(214, 58, 58, 0.08), transparent 55%);
 
   /* Motion Tokens */

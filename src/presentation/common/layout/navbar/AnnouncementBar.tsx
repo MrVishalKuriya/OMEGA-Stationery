@@ -30,7 +30,7 @@ export const AnnouncementBar: React.FC<AnnouncementBarProps> = ({ onDismiss }) =
   return (
     <aside
       aria-label="Announcement"
-      className="relative z-50 w-full min-h-[34px] py-1 bg-[var(--surface-2)] text-[var(--text-muted)] text-[10.5px] sm:text-[11px] font-mono tracking-wider uppercase flex items-center justify-between px-3 sm:px-6 border-b border-[var(--border)] select-none transition-colors duration-200"
+      className="relative z-50 w-full min-h-[30px] py-1 bg-zinc-100 text-zinc-600 text-[10.5px] sm:text-[11px] font-mono tracking-wider uppercase flex items-center justify-between px-3 sm:px-6 border-b border-zinc-200/80 select-none transition-colors duration-200"
     >
       <div className="w-6 shrink-0" aria-hidden="true" />
 
@@ -39,26 +39,26 @@ export const AnnouncementBar: React.FC<AnnouncementBarProps> = ({ onDismiss }) =
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5">
           <Link
             to="/wholesale"
-            className="hover:text-[var(--gold)] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap text-[var(--text)] font-bold"
+            className="hover:text-[#D63A3A] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap text-zinc-900 font-bold"
           >
-            <span className="text-[var(--red)]">★</span>
+            <Sparkles className="w-3 h-3 text-[#D63A3A]" />
             <span>Factory Direct Wholesale</span>
           </Link>
-          <span className="text-[var(--border)] hidden sm:inline">•</span>
+          <span className="text-zinc-300 hidden sm:inline">•</span>
           <Link
             to="/shipping-guide"
-            className="hover:text-[var(--gold)] transition-colors inline-flex items-center gap-1 whitespace-nowrap"
+            className="hover:text-[#D63A3A] transition-colors inline-flex items-center gap-1 whitespace-nowrap"
           >
-            <Truck size={12} className="text-[var(--gold)]" />
+            <Truck size={12} className="text-zinc-500" />
             <span>31 Regions Bus Parcel Waybills</span>
           </Link>
-          <span className="text-[var(--border)] hidden md:inline">•</span>
+          <span className="text-zinc-300 hidden md:inline">•</span>
           <Link
             to="/catalog?category=Counter+Books"
-            className="hover:text-[var(--gold)] transition-colors hidden md:inline-flex items-center gap-1 whitespace-nowrap"
+            className="hover:text-[#D63A3A] transition-colors hidden md:inline-flex items-center gap-1 whitespace-nowrap"
           >
             <span>70 GSM Archival Smyth-Sewn</span>
-            <ChevronRight className="w-3 h-3 text-[var(--red)]" />
+            <ChevronRight className="w-3 h-3 text-[#D63A3A]" />
           </Link>
         </div>
       </div>
@@ -68,10 +68,12 @@ export const AnnouncementBar: React.FC<AnnouncementBarProps> = ({ onDismiss }) =
         type="button"
         onClick={handleDismiss}
         aria-label="Dismiss announcement"
-        className="w-6 h-6 shrink-0 flex items-center justify-center rounded text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-1)] transition-colors cursor-pointer"
+        className="w-6 h-6 shrink-0 flex items-center justify-center rounded text-zinc-400 hover:text-zinc-800 hover:bg-zinc-200/60 transition-colors cursor-pointer"
       >
         <X className="w-3.5 h-3.5" />
       </button>
     </aside>
   );
 };
+
+export default AnnouncementBar;

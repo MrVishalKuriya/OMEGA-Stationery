@@ -4,7 +4,7 @@
 -- ==============================================================================
 
 -- 1. Enable UUID Extension
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions;
 
 -- 2. Categories Table
 CREATE TABLE IF NOT EXISTS public.categories (
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS public.categories (
 
 -- 3. Products Table
 CREATE TABLE IF NOT EXISTS public.products (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     code VARCHAR(50) NOT NULL UNIQUE,
     slug VARCHAR(150) NOT NULL UNIQUE,
     category_id TEXT NOT NULL REFERENCES public.categories(id) ON DELETE RESTRICT,
@@ -52,7 +52,7 @@ CREATE INDEX IF NOT EXISTS idx_products_slug ON public.products(slug);
 
 -- 4. Customer Enquiries & WhatsApp Orders Table
 CREATE TABLE IF NOT EXISTS public.enquiries (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     customer_name TEXT NOT NULL,
     customer_phone TEXT NOT NULL,
     customer_location TEXT NOT NULL,

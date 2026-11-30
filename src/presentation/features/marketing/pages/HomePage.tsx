@@ -290,13 +290,10 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       <Hero />
 
-      {/* Haikei Organic Wave Transition between Hero & Trust Strip */}
-      <HaikeiWaveDivider topFill="var(--bg)" fill="var(--surface-1)" />
-
       {/* ========================================================================= */}
       {/* 2. FOUR-PILLAR HALLMARK TRUST STRIP (Watermelon UI Micro-Elevation) */}
       {/* ========================================================================= */}
-      <section className="bg-[var(--surface-1)] border-b border-[var(--border)] py-5 sm:py-6 relative z-10 transition-colors duration-200">
+      <section className="bg-[var(--surface-1)] border-t border-b border-[var(--border)] py-5 sm:py-6 relative z-10 transition-colors duration-200">
         <div className="omega-fluid-container">
           <div className="omega-trust-grid">
             

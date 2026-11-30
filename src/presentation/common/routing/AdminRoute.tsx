@@ -37,19 +37,21 @@ export const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
   }, []);
 
   const role = ((currentUser as any)?.role || '').toUpperCase();
+  const userEmail = (currentUser?.email || '').toLowerCase();
   const isAdmin =
     currentUser &&
     (role.includes('ADMIN') ||
       role.includes('MANAGER') ||
       role.includes('SUPERUSER') ||
-      currentUser.email.toLowerCase().includes('admin@omega.co.tz'));
+      userEmail.includes('admin@omega.co.tz') ||
+      userEmail.includes('vishalpravinbhai6@gmail.com'));
 
-  const handleQuickAdminLogin = async () => {
+  const handleQuickAdminLogin = async (targetEmail: string = 'vishalpravinbhai6@gmail.com') => {
     setIsAuthenticating(true);
     setErrorMsg('');
     try {
       const res = await login({
-        email: 'admin@omega.co.tz',
+        email: targetEmail,
         password: 'admin123',
         rememberMe: true,
       });
@@ -129,7 +131,7 @@ export const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
           <div className="space-y-3 pt-1">
             <button
               type="button"
-              onClick={handleQuickAdminLogin}
+              onClick={() => handleQuickAdminLogin('vishalpravinbhai6@gmail.com')}
               disabled={isAuthenticating}
               className="w-full py-3.5 px-4 rounded-xl bg-[var(--red)] hover:bg-[var(--red-hover)] active:scale-[0.98] text-white text-xs sm:text-sm font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
             >

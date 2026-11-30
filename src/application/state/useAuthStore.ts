@@ -8,6 +8,24 @@ import {
   SessionData,
 } from '@/utils/cookieSession';
 import { loginUserWithBackend, registerUserWithBackend } from '@/services/api';
+import { supabase } from '@/lib/supabase';
+
+export const ADMIN_EMAILS = [
+  'admin@omega.co.tz',
+  'vishalpravinbhai6@gmail.com',
+];
+
+export const isUserAdmin = (email?: string, role?: string): boolean => {
+  if (!email && !role) return false;
+  const normalizedEmail = (email || '').trim().toLowerCase();
+  const normalizedRole = (role || '').trim().toUpperCase();
+  return (
+    ADMIN_EMAILS.includes(normalizedEmail) ||
+    normalizedRole.includes('ADMIN') ||
+    normalizedRole.includes('SUPERADMIN') ||
+    normalizedRole.includes('MANAGER')
+  );
+};
 
 const extractInitials = (nameStr: string): string => {
   const parts = (nameStr || '').trim().split(/\s+/).filter(Boolean);
@@ -17,6 +35,17 @@ const extractInitials = (nameStr: string): string => {
 };
 
 const SEED_USERS: (UserProfile & { password?: string })[] = [
+  {
+    id: 'usr-vishal-admin',
+    name: 'Vishal Pravinbhai (HQ Admin)',
+    email: 'vishalpravinbhai6@gmail.com',
+    phone: '+255 624 265 480',
+    accountType: 'wholesale',
+    role: 'ADMIN',
+    initials: 'VP',
+    password: 'admin123',
+    createdAt: '2026-01-01T08:00:00Z',
+  },
   {
     id: 'usr-mussa-juma',
     name: 'Mussa Juma',
@@ -33,6 +62,7 @@ const SEED_USERS: (UserProfile & { password?: string })[] = [
     email: 'admin@omega.co.tz',
     phone: '+255 624 265 480',
     accountType: 'school',
+    role: 'ADMIN',
     initials: 'OA',
     password: 'admin123',
     createdAt: '2026-01-01T08:00:00Z',
@@ -63,6 +93,12 @@ interface AuthState {
     password?: string;
     rememberMe?: boolean;
   }) => Promise<{ success: boolean; error?: string }>;
+  loginWithGoogle: (googleData?: {
+    email: string;
+    name?: string;
+    picture?: string;
+    sub?: string;
+  }) => Promise<{ success: boolean; error?: string }>;
   register: (input: {
     name: string;
     email: string;
@@ -89,11 +125,53 @@ export const useAuthStore = create<AuthState>()(
         set({ isAuthModalOpen: false });
       },
 
+      loginWithGoogle: async (googleData) => {
+        if (googleData && googleData.email) {
+          const email = googleData.email.trim().toLowerCase();
+          const isAdmin = ADMIN_EMAILS.includes(email);
+          const userName = googleData.name || email.split('@')[0];
+          const profile: UserProfile = {
+            id: `usr-google-${googleData.sub || Date.now()}`,
+            name: userName,
+            email,
+            phone: isAdmin ? '+255 624 265 480' : '+255 700 000 000',
+            accountType: isAdmin ? 'wholesale' : 'individual',
+            role: isAdmin ? 'ADMIN' : 'CUSTOMER',
+            initials: extractInitials(userName),
+          };
+          const session = createSession(profile, true);
+          set({ currentUser: profile, activeSession: session, isAuthModalOpen: false });
+          return { success: true };
+        }
+
+        // Try Supabase Google OAuth
+        try {
+          const { error } = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: window.location.origin + '/account',
+              queryParams: {
+                access_type: 'offline',
+                prompt: 'consent',
+              },
+            },
+          });
+          if (error) {
+            return { success: false, error: error.message };
+          }
+          return { success: true };
+        } catch (err: any) {
+          return { success: false, error: err?.message || 'Failed to start Google sign-in.' };
+        }
+      },
+
       login: async ({ email, password, rememberMe = true }) => {
         const trimmedEmail = (email || '').trim().toLowerCase();
         if (!trimmedEmail) {
           return { success: false, error: 'Please enter your email or phone number.' };
         }
+
+        const isAdmin = ADMIN_EMAILS.includes(trimmedEmail);
 
         // 1. Try Live MongoDB API
         try {
@@ -109,7 +187,8 @@ export const useAuthStore = create<AuthState>()(
                 name: backendRes.user.name,
                 email: backendRes.user.email,
                 phone: backendRes.user.phone,
-                accountType: backendRes.user.accountType || 'individual',
+                accountType: isAdmin ? 'wholesale' : (backendRes.user.accountType || 'individual'),
+                role: isAdmin ? 'ADMIN' : (backendRes.user.role || 'CUSTOMER'),
                 initials: backendRes.user.initials || extractInitials(backendRes.user.name),
               };
               const session = createSession(profile, rememberMe);
@@ -128,8 +207,9 @@ export const useAuthStore = create<AuthState>()(
           id: seed ? seed.id : `usr-${Date.now()}`,
           name: userName,
           email: trimmedEmail,
-          phone: seed?.phone || '+255 700 000 000',
-          accountType: seed?.accountType || 'individual',
+          phone: seed?.phone || (isAdmin ? '+255 624 265 480' : '+255 700 000 000'),
+          accountType: isAdmin ? 'wholesale' : (seed?.accountType || 'individual'),
+          role: isAdmin ? 'ADMIN' : (seed?.role || 'CUSTOMER'),
           initials: extractInitials(userName),
         };
         const session = createSession(profile, rememberMe);
@@ -138,6 +218,7 @@ export const useAuthStore = create<AuthState>()(
       },
 
       register: async (input) => {
+        const isAdmin = ADMIN_EMAILS.includes(input.email.toLowerCase());
         try {
           const res = await registerUserWithBackend(input);
           if (res && res.success && res.user) {
@@ -146,7 +227,8 @@ export const useAuthStore = create<AuthState>()(
               name: res.user.name,
               email: res.user.email,
               phone: res.user.phone,
-              accountType: res.user.accountType || 'individual',
+              accountType: isAdmin ? 'wholesale' : (res.user.accountType || 'individual'),
+              role: isAdmin ? 'ADMIN' : (res.user.role || 'CUSTOMER'),
               initials: extractInitials(res.user.name),
             };
             const session = createSession(profile, true);
@@ -161,8 +243,9 @@ export const useAuthStore = create<AuthState>()(
           id: `usr-${Date.now()}`,
           name: input.name,
           email: input.email.toLowerCase(),
-          phone: input.phone || '+255 700 000 000',
-          accountType: input.accountType || 'individual',
+          phone: input.phone || (isAdmin ? '+255 624 265 480' : '+255 700 000 000'),
+          accountType: isAdmin ? 'wholesale' : (input.accountType || 'individual'),
+          role: isAdmin ? 'ADMIN' : 'CUSTOMER',
           initials: extractInitials(input.name),
         };
         const session = createSession(profile, true);
@@ -172,6 +255,7 @@ export const useAuthStore = create<AuthState>()(
 
       logout: () => {
         destroySession();
+        supabase.auth.signOut().catch(() => {});
         set({ currentUser: null, activeSession: null });
       },
     }),
@@ -181,3 +265,28 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 );
+
+// Synchronize Supabase OAuth session automatically on redirect / login
+if (typeof window !== 'undefined') {
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (session?.user && session.user.email) {
+      const email = session.user.email.toLowerCase();
+      const isAdmin = ADMIN_EMAILS.includes(email);
+      const fullName =
+        session.user.user_metadata?.full_name ||
+        session.user.user_metadata?.name ||
+        email.split('@')[0];
+      const profile: UserProfile = {
+        id: session.user.id || `usr-google-${Date.now()}`,
+        name: fullName,
+        email,
+        phone: session.user.phone || (isAdmin ? '+255 624 265 480' : '+255 700 000 000'),
+        accountType: isAdmin ? 'wholesale' : 'individual',
+        role: isAdmin ? 'ADMIN' : 'CUSTOMER',
+        initials: extractInitials(fullName),
+      };
+      const authSession = createSession(profile, true);
+      useAuthStore.setState({ currentUser: profile, activeSession: authSession, isAuthModalOpen: false });
+    }
+  });
+}
