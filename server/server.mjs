@@ -782,7 +782,7 @@ app.get('/api/products', async (req, res) => {
           { description: { $regex: search, $options: 'i' } }
         ];
       }
-      results = await ProductModel.find(query).sort({ updatedAt: -1, createdAt: -1 }).lean();
+      results = await ProductModel.find(query).sort({ createdAt: 1, _id: 1 }).lean();
       if (!category && !search && !featured && !bestSeller) {
         inMemoryProducts = results;
       }
@@ -1092,7 +1092,7 @@ app.post('/api/products/cache/clear', async (req, res) => {
   try {
     await clearAllServerCache();
     if (mongoConnected && ProductModel) {
-      inMemoryProducts = await ProductModel.find().sort({ updatedAt: -1, createdAt: -1 }).lean();
+      inMemoryProducts = await ProductModel.find().sort({ createdAt: 1, _id: 1 }).lean();
     }
     res.json({
       success: true,

@@ -175,7 +175,7 @@ export function omegaMongoApiPlugin(): Plugin {
         const docs = await db
           .collection('products')
           .find({})
-          .sort({ updatedAt: -1, createdAt: -1 })
+          .sort({ createdAt: 1, _id: 1 })
           .toArray();
         inMemoryProducts = docs.map((d) => ({
           ...d,
@@ -445,7 +445,7 @@ export function omegaMongoApiPlugin(): Plugin {
               const docs = await db
                 .collection('products')
                 .find(query)
-                .sort({ updatedAt: -1, createdAt: -1 })
+                .sort({ createdAt: 1, _id: 1 })
                 .toArray();
               results = docs.map((d) => ({
                 ...d,
@@ -502,7 +502,7 @@ export function omegaMongoApiPlugin(): Plugin {
             const docs = await db
               .collection('products')
               .find({})
-              .sort({ updatedAt: -1, createdAt: -1 })
+              .sort({ createdAt: 1, _id: 1 })
               .toArray();
             inMemoryProducts = docs.map((d) => ({
               ...d,

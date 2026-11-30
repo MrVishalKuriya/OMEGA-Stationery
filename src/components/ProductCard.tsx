@@ -235,7 +235,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <Link
             to={`/product/${product.id}`}
             onClick={(e) => e.stopPropagation()}
-            className="omega-card-title font-sans text-[13px] sm:text-[14px] font-bold text-[#161518] hover:text-[#D63A3A] line-clamp-2 leading-[1.35] transition-colors block"
+            className="omega-card-title font-sans text-[13px] sm:text-[14px] font-bold text-[#161518] hover:text-[#D63A3A] truncate leading-[1.35] transition-colors block"
             title={productName}
           >
             {productName}
