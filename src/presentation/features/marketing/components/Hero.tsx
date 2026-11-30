@@ -48,7 +48,7 @@ const HERO_SLIDES: HeroSlide[] = [
     metric2Value: '70 GSM',
     metric2LabelEn: 'Zero Ink Bleed',
     metric2LabelSw: 'Haitoboi Wino',
-    image: '/omega-hero-q3.png',
+    image: '/assets/hero-slide-q3.png',
     alt: 'OMEGA Counter Book Q3 288 Pages Archival Ledger',
   },
   {
@@ -70,8 +70,7 @@ const HERO_SLIDES: HeroSlide[] = [
     metric2Value: 'Premium',
     metric2LabelEn: 'Paper Quality',
     metric2LabelSw: 'Ubora wa Karatasi',
-    image: '/assets/omega-dual-counter-books.png',
-    image2x: '/assets/omega-dual-counter-books@2x.png',
+    image: '/assets/hero-slide-counter-dual.png',
     alt: 'THE ULTIMATE OMEGA COUNTER BOOK - 192 & 384 Pages Hardcover',
   },
   {
@@ -93,7 +92,7 @@ const HERO_SLIDES: HeroSlide[] = [
     metric2Value: 'Top Quality',
     metric2LabelEn: 'Smooth Writing',
     metric2LabelSw: 'Uandishi Mwanana',
-    image: '/assets/omega-hero-exercise-books.png',
+    image: '/assets/hero-slide-exercise.png',
     alt: 'OMEGA Classroom Exercise Books',
   },
   {
@@ -115,7 +114,7 @@ const HERO_SLIDES: HeroSlide[] = [
     metric2Value: 'Nationwide',
     metric2LabelEn: 'Direct Dispatch',
     metric2LabelSw: 'Usafirishaji Nchi Nzima',
-    image: '/assets/omega-hero-bahasha.png',
+    image: '/assets/hero-slide-bahasha.png',
     alt: 'OMEGA Heavy Kraft Bahasha & Office Stationery',
   },
 ];
@@ -298,8 +297,8 @@ export const Hero: React.FC = () => {
                 </div>
               </div>
 
-              {/* Transparent Product Render */}
-              <div className="relative w-full aspect-[1000/700] flex items-center justify-center overflow-visible">
+              {/* Transparent Product Render (Uniform 900x720 Size) */}
+              <div className="relative w-full h-[290px] sm:h-[360px] lg:h-[420px] flex items-center justify-center overflow-visible">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={slide.id}
@@ -310,21 +309,16 @@ export const Hero: React.FC = () => {
                     className="w-full h-full flex items-center justify-center cursor-pointer"
                     onClick={handleNext}
                   >
-                    <picture className="w-full h-full flex items-center justify-center">
-                      {slide.image2x && (
-                        <source srcSet={`${slide.image} 1x, ${slide.image2x} 2x`} />
-                      )}
-                      <img
-                        src={slide.image}
-                        alt={slide.alt}
-                        width={1000}
-                        height={700}
-                        loading="eager"
-                        fetchPriority="high"
-                        decoding="sync"
-                        className="w-full h-auto max-h-[380px] sm:max-h-[440px] object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:scale-[1.03]"
-                      />
-                    </picture>
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      width={900}
+                      height={720}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="sync"
+                      className="w-full h-full object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:scale-[1.03]"
+                    />
                   </motion.div>
                 </AnimatePresence>
               </div>
