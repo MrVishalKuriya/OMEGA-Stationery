@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ProductImageMeta } from '@/types/store';
 import { resolveImageUrl, getCloudUploadFallbackUrl } from '@/services/api';
 
@@ -49,6 +49,7 @@ export const ProductImage: React.FC<ProductImageProps> = ({
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [triedCloudFallback, setTriedCloudFallback] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   // Normalize image data from object or string
   let resolvedSrc = propSrc ? resolveImageUrl(propSrc) : '';
@@ -80,7 +81,11 @@ export const ProductImage: React.FC<ProductImageProps> = ({
   useEffect(() => {
     setHasError(false);
     setTriedCloudFallback(false);
-    setIsLoaded(false);
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
+    }
   }, [resolvedSrc]);
 
   // Variant-specific aspect ratio and padding configurations
@@ -180,16 +185,19 @@ export const ProductImage: React.FC<ProductImageProps> = ({
       className={`relative w-full ${aspectClass} overflow-hidden rounded-[inherit] ${bgWrapper} select-none ${className}`}
       style={{ isolation: 'isolate' }}
     >
-      {/* 1. Skeleton Shimmer while loading */}
+      {/* 1. Modern Card Image Loading Animation (Shimmer + Crimson Spinner) */}
       {!isLoaded && (
         <div
-          className="absolute inset-0 bg-[#F4F1EA] animate-pulse pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-br from-zinc-100 via-red-50/50 to-zinc-100 animate-pulse flex flex-col items-center justify-center gap-2 pointer-events-none z-10"
           aria-hidden="true"
-        />
+        >
+          <div className="w-8 h-8 rounded-full border-2 border-red-200 border-t-[#D63A3A] animate-spin" />
+        </div>
       )}
 
       {/* 2. Standardized Responsive Image with Automatic Cloud & Local Fallback */}
       <img
+        ref={imgRef}
         key={effectiveSrc}
         src={effectiveSrc}
         srcSet={effectiveSrcSet}
@@ -210,8 +218,8 @@ export const ProductImage: React.FC<ProductImageProps> = ({
             setIsLoaded(true);
           }
         }}
-        className={`absolute inset-0 w-full h-full object-contain ${blendClass} transition-opacity duration-300 ${
-          isLoaded ? 'opacity-100' : 'opacity-0'
+        className={`absolute inset-0 w-full h-full object-contain ${blendClass} transition-all duration-300 ease-out ${
+          isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
         } ${imgClassName}`}
         style={{
           boxSizing: 'border-box',
