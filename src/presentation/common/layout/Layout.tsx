@@ -14,7 +14,6 @@ import {
   Mail,
   Clock,
   Building2,
-  ChevronUp,
   ArrowUpRight,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
@@ -488,19 +487,19 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             onClick={() => setIsWhatsAppMenuOpen((prev) => !prev)}
             aria-expanded={isWhatsAppMenuOpen}
             aria-haspopup="dialog"
-            className={`flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer border-2 border-white/40 ${
+            className={`w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe57] text-white shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer border-2 border-white/80 ${
               !hasPulsedWhatsApp && !isWhatsAppMenuOpen ? 'animate-bounce' : ''
             }`}
             title="WhatsApp Orders — Choose Representative"
             aria-label="WhatsApp Orders — Choose Representative"
           >
-            <MessageCircle className="w-5 h-5 fill-white text-white" />
-            <span className="font-sans font-bold">WhatsApp Orders</span>
-            <ChevronUp
-              className={`w-4 h-4 transition-transform duration-200 ${
-                isWhatsAppMenuOpen ? 'rotate-180' : ''
-              }`}
-            />
+            <svg
+              viewBox="0 0 32 32"
+              className="w-7 h-7 fill-white"
+              aria-hidden="true"
+            >
+              <path d="M16 3C8.832 3 3 8.832 3 16c0 2.303.606 4.55 1.756 6.53L3 29l6.65-1.74A12.93 12.93 0 0 0 16 29c7.168 0 13-5.832 13-13S23.168 3 16 3zm0 23.625a10.58 10.58 0 0 1-5.402-1.482l-.388-.23-3.946 1.034 1.053-3.848-.252-.4A10.576 10.576 0 0 1 5.375 16c0-5.859 4.766-10.625 10.625-10.625S26.625 10.141 26.625 16 21.859 26.625 16 26.625zm5.826-7.957c-.32-.16-1.89-.932-2.183-1.038-.292-.106-.505-.16-.718.16-.213.32-.825 1.038-1.011 1.252-.186.213-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.847-1.592-1.894-1.778-2.214-.186-.32-.02-.493.14-.652.144-.143.32-.372.479-.558.16-.186.213-.32.32-.532.106-.213.053-.4-.027-.559-.08-.16-.718-1.73-.984-2.369-.259-.622-.523-.538-.718-.548l-.612-.011c-.213 0-.559.08-.852.4-.292.32-1.117 1.092-1.117 2.662s1.144 3.087 1.304 3.3c.16.213 2.251 3.438 5.454 4.822.762.329 1.357.526 1.82.673.765.243 1.461.209 2.011.127.614-.092 1.89-.772 2.156-1.518.266-.746.266-1.385.186-1.518-.08-.133-.292-.213-.612-.373z" />
+            </svg>
           </button>
         </div>
       )}
