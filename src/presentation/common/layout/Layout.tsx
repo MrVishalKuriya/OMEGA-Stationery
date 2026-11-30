@@ -394,7 +394,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll to top"
-          className="fixed bottom-20 right-5 z-40 w-11 h-11 rounded-full bg-[var(--surface-1)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--gold)] hover:text-[var(--gold)] shadow-lg flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer"
+          className="fixed bottom-24 right-5 z-40 w-10 h-10 rounded-full bg-white border border-zinc-200 text-zinc-700 hover:bg-red-50 hover:border-red-200 hover:text-[#D63A3A] shadow-md flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer"
         >
           <ArrowUp size={18} strokeWidth={2.2} />
         </button>
