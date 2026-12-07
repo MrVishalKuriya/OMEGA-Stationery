@@ -108,7 +108,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       description: productName,
       action: {
         label: language === 'sw' ? 'Tazama' : 'View Cart',
-        onClick: () => setIsCartDrawerOpen(true),
+        onClick: () => navigate('/cart'),
       },
     });
   };

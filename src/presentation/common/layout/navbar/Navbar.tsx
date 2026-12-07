@@ -11,11 +11,17 @@ import {
   Download,
   Truck,
   Store,
+  MapPin,
+  ChevronRight,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { AnnouncementBar } from './AnnouncementBar';
 import { SearchOverlay } from './SearchOverlay';
 import { AccountDropdown } from './AccountDropdown';
+import {
+  DeliveryLocationDrawer,
+  DeliveryLocationData,
+} from './DeliveryLocationDrawer';
 
 export const Navbar: React.FC = () => {
   const {
@@ -23,7 +29,6 @@ export const Navbar: React.FC = () => {
     currentUser,
     language,
     toggleLanguage,
-    setIsCartDrawerOpen,
   } = useStore();
 
   const location = useLocation();
@@ -32,8 +37,43 @@ export const Navbar: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isLocationDrawerOpen, setIsLocationDrawerOpen] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState<DeliveryLocationData | null>(() => {
+    try {
+      const saved = localStorage.getItem('omega_selected_delivery_location');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [quickQuery, setQuickQuery] = useState('');
   const moreMenuRef = useRef<HTMLDivElement>(null);
+
+  const handleSelectDeliveryLocation = (loc: DeliveryLocationData) => {
+    setSelectedLocation(loc);
+    try {
+      localStorage.setItem('omega_selected_delivery_location', JSON.stringify(loc));
+      window.dispatchEvent(new CustomEvent('omega-delivery-location-changed', { detail: loc }));
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    const handleOpenDrawerEvent = () => setIsLocationDrawerOpen(true);
+    const handleLocationChangedEvent = (e: Event) => {
+      const customEvt = e as CustomEvent<DeliveryLocationData>;
+      if (customEvt.detail) {
+        setSelectedLocation(customEvt.detail);
+      }
+    };
+    window.addEventListener('omega-open-location-drawer', handleOpenDrawerEvent);
+    window.addEventListener('omega-delivery-location-changed', handleLocationChangedEvent);
+    return () => {
+      window.removeEventListener('omega-open-location-drawer', handleOpenDrawerEvent);
+      window.removeEventListener('omega-delivery-location-changed', handleLocationChangedEvent);
+    };
+  }, []);
 
   // Close More dropdown on click outside
   useEffect(() => {
@@ -112,9 +152,39 @@ export const Navbar: React.FC = () => {
         {/* Tier 0: Slim Announcement Bar */}
         <AnnouncementBar />
 
+        {/* Tier 0.5: Top Delivery Location Row ("Location not set · Select delivery location >") */}
+        <div className="max-w-[1360px] mx-auto px-2.5 sm:px-6 lg:px-8 pt-1.5 pb-0.5 flex items-center justify-end">
+          <button
+            type="button"
+            onClick={() => setIsLocationDrawerOpen(true)}
+            className="inline-flex items-center gap-1.5 text-[11.5px] sm:text-xs font-sans cursor-pointer group py-0.5"
+          >
+            <MapPin className="w-3.5 h-3.5 fill-[#1F2024] text-white stroke-[#1F2024] stroke-[2] shrink-0" />
+            {selectedLocation ? (
+              <>
+                <span className="font-bold text-[#1F2024] truncate max-w-[180px] sm:max-w-[260px]">
+                  Deliver to: {selectedLocation.region} - {selectedLocation.pinCode}
+                </span>
+                <span className="font-bold text-[#2563EB] group-hover:underline inline-flex items-center gap-0.5">
+                  <span>Change location</span>
+                  <ChevronRight className="w-3.5 h-3.5 stroke-[2.2]" />
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="font-bold text-[#1F2024]">Location not set</span>
+                <span className="font-bold text-[#2563EB] group-hover:underline inline-flex items-center gap-0.5">
+                  <span>Select delivery location</span>
+                  <ChevronRight className="w-3.5 h-3.5 stroke-[2.2]" />
+                </span>
+              </>
+            )}
+          </button>
+        </div>
+
         {/* Tier 1: Main Header Row — Brand Logo + Search Box + Login ⌄ + More ⌄ + Language + Cart */}
         <div className="max-w-[1360px] mx-auto px-2.5 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[54px] sm:h-[66px] gap-1.5 sm:gap-4">
+          <div className="flex items-center justify-between h-[48px] sm:h-[58px] gap-1.5 sm:gap-4">
             {/* LEFT: OMEGA Crimson & Obsidian Brand Logo */}
             <Link
               to="/"
@@ -312,18 +382,12 @@ export const Navbar: React.FC = () => {
                 </span>
               </div>
 
-              {/* 5. Cart Trigger Button (Without login: hides badge & opens /cart Missing Cart items view) */}
+              {/* 5. Cart Trigger Button (Navigates directly to dedicated /cart page) */}
               <button
                 type="button"
-                onClick={() => {
-                  if (!currentUser) {
-                    navigate('/cart');
-                  } else {
-                    setIsCartDrawerOpen(true);
-                  }
-                }}
+                onClick={() => navigate('/cart')}
                 aria-label={
-                  currentUser ? `Cart (${cartItemCount} items)` : 'Cart (Login required)'
+                  currentUser ? `Cart (${cartItemCount} items)` : 'Cart'
                 }
                 className="relative inline-flex items-center gap-1.5 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-sans font-semibold text-[#161518] hover:bg-[#FAF8F5] hover:text-[#D63A3A] transition-colors cursor-pointer"
               >
@@ -805,7 +869,11 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={cat.id}
                   to={cat.to}
-                  className="group flex flex-col items-center justify-start gap-1.5 px-2 sm:px-2.5 py-0.5 shrink-0 text-center transition-transform hover:-translate-y-0.5"
+                  className={`group relative flex flex-col items-center justify-start gap-1.5 px-2 sm:px-2.5 pt-0.5 pb-2 shrink-0 text-center transition-transform hover:-translate-y-0.5 ${
+                    isActive
+                      ? 'after:content-[""] after:absolute after:bottom-0 after:left-1.5 after:right-1.5 after:h-[3px] after:rounded-full after:bg-[#1F2024]'
+                      : ''
+                  }`}
                 >
                   <div
                     className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center transition-all ${
@@ -836,6 +904,14 @@ export const Navbar: React.FC = () => {
       <SearchOverlay
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
+      />
+
+      {/* Right Slide-Over Delivery Location Drawer */}
+      <DeliveryLocationDrawer
+        isOpen={isLocationDrawerOpen}
+        onClose={() => setIsLocationDrawerOpen(false)}
+        selectedLocation={selectedLocation}
+        onSelectLocation={handleSelectDeliveryLocation}
       />
     </>
   );
