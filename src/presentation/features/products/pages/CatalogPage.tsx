@@ -1045,12 +1045,12 @@ export const CatalogPage: React.FC = () => {
                   <div className="lg:col-span-5 flex items-start gap-4">
                     <Link
                       to={`/product/${item.id}`}
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-md bg-[#FAF8F5] border border-[#E6E0D5] p-2 flex items-center justify-center shrink-0"
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-md bg-[#FAF8F5] border border-[#E6E0D5] overflow-hidden flex items-center justify-center shrink-0"
                     >
                       <img
                         src={resolveImageSrc(item.image)}
                         alt={item.name}
-                        className="max-h-full max-w-full object-contain mix-blend-multiply"
+                        className="w-full h-full object-cover"
                         loading="lazy"
                       />
                     </Link>

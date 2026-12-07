@@ -136,14 +136,28 @@ export const AccountDropdown: React.FC<AccountDropdownProps> = ({
       {/* Top Customer Row in OMEGA Crimson & Obsidian Palette */}
       <div className="px-4 pb-2.5 mb-1.5 border-b border-[#EFECE6]">
         {currentUser ? (
-          <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0 text-left">
-              <span className="text-xs font-extrabold text-[#161518] block truncate">
-                {currentUser.name}
-              </span>
-              <span className="text-[11px] text-zinc-500 block truncate">
-                {currentUser.email}
-              </span>
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              {currentUser.avatar ? (
+                <img
+                  src={currentUser.avatar}
+                  alt={currentUser.name || 'User'}
+                  referrerPolicy="no-referrer"
+                  className="w-9 h-9 rounded-full object-cover border border-[#E6E0D5] shrink-0 bg-[#FAF8F5]"
+                />
+              ) : (
+                <div className="w-9 h-9 rounded-full bg-[#FDF2F2] text-[#D63A3A] font-bold text-xs flex items-center justify-center shrink-0 border border-[#D63A3A]/20">
+                  {(currentUser.name || 'U').charAt(0).toUpperCase()}
+                </div>
+              )}
+              <div className="min-w-0 text-left">
+                <span className="text-xs font-extrabold text-[#161518] block truncate">
+                  {currentUser.name}
+                </span>
+                <span className="text-[11px] text-zinc-500 block truncate">
+                  {currentUser.email}
+                </span>
+              </div>
             </div>
             <Link
               to="/profile"

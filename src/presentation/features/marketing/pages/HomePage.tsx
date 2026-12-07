@@ -393,84 +393,7 @@ export const HomePage: React.FC = () => {
       />
 
       {/* ========================================================================= */}
-      {/* 1. QUICK E-COMMERCE CATEGORY & DEPARTMENT STRIP (Matches Storefront Top Bar) */}
-      {/* ========================================================================= */}
-      <section
-        aria-label="Quick Categories"
-        className="bg-white border-b border-zinc-200/80 py-2.5 sm:py-3"
-      >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2 sm:gap-4 overflow-x-auto no-scrollbar">
-            {[
-              {
-                label: language === 'sw' ? 'Kwa Ajili Yako' : 'For You',
-                to: '/catalog',
-                img: '/omega-hero-book.webp',
-                active: true,
-              },
-              {
-                label: 'Counter Books',
-                to: '/catalog?category=Counter+Books',
-                img: '/products/omega-hardcover-counter-book-q3-288-pages-800.webp',
-              },
-              {
-                label: 'Exercise Books',
-                to: '/catalog?category=Exercise+Books',
-                img: '/products/omega-student-exercise-book-200-pages-single-line-800.webp',
-              },
-              {
-                label: 'Kraft Bahasha',
-                to: '/catalog?category=Bahasha+%26+Envelopes',
-                img: '/products/omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
-              },
-              {
-                label: 'Office Registers',
-                to: '/catalog?category=Registers',
-                img: '/products/omega-security-gate-visitors-register-executive-foil-800.webp',
-              },
-              {
-                label: language === 'sw' ? 'Bei za Jumla' : 'Wholesale Cartons',
-                to: '/wholesale',
-                img: '/omega-products/counter-book-q3-288p.jpeg',
-              },
-              {
-                label: language === 'sw' ? 'Zabuni za Shule' : 'School Tenders',
-                to: '/wholesale',
-                img: '/omega-products/exercise-book-200p-sl-catalog.jpeg',
-              },
-              {
-                label: language === 'sw' ? 'Fuatilia Mzigo' : '31 Regions Cargo',
-                to: '/track-order',
-                img: '/omega-products/bahasha-a4-catalog.png',
-              },
-            ].map((cat, idx) => (
-              <Link
-                key={idx}
-                to={cat.to}
-                className={`group flex items-center gap-2.5 px-3 py-1.5 rounded-xl border transition-all shrink-0 ${
-                  cat.active
-                    ? 'bg-red-50/70 border-[#D63A3A]/30 text-[#D63A3A]'
-                    : 'bg-[#f8f9fa] hover:bg-zinc-100 border-zinc-200/70 text-[#202124]'
-                }`}
-              >
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white border border-zinc-200/70 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
-                  <img
-                    src={cat.img}
-                    alt={cat.label}
-                    className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform"
-                  />
-                </div>
-                <span className="text-[11.5px] sm:text-xs font-sans font-bold whitespace-nowrap">
-                  {cat.label}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 2. "IN THE SPOTLIGHT" 3-CARD PROMOTIONAL ROW (Matches Top Spotlight Cards) */}
+      {/* 2. "IN THE SPOTLIGHT" 3-CARD PROMOTIONAL ROW (Light Archival Version)     */}
       {/* ========================================================================= */}
       <section
         aria-label="In The Spotlight"
@@ -506,7 +429,7 @@ export const HomePage: React.FC = () => {
             <Link
               key={idx}
               to={spot.to}
-              className="group relative rounded-lg overflow-hidden border border-zinc-200/80 shadow-xs hover:shadow-md transition-all min-h-[155px] sm:min-h-[175px] flex flex-col justify-between p-4 sm:p-5 bg-[#EFE9DF]"
+              className="group relative rounded-lg overflow-hidden border border-[#DFCBB5]/90 shadow-xs hover:shadow-md transition-all min-h-[155px] sm:min-h-[175px] flex flex-col justify-between p-4 sm:p-5 bg-[#F7F3EB]"
             >
               <img
                 src={spot.bgImg}
@@ -514,22 +437,22 @@ export const HomePage: React.FC = () => {
                 className="absolute inset-0 w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/85 via-zinc-950/60 to-transparent" />
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(250,247,242,0.96)_0%,rgba(250,247,242,0.85)_46%,rgba(250,247,242,0.22)_66%,transparent_78%)]" />
 
-              <div className="relative z-10 max-w-[68%] space-y-1 text-left">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-xs text-amber-300 font-mono text-[9px] font-bold uppercase tracking-wider">
+              <div className="relative z-10 max-w-[66%] space-y-1 text-left">
+                <span className="inline-block px-2 py-0.5 rounded-md bg-white/95 border border-[#E6DCD0] text-[#8C7355] font-mono text-[9px] font-bold uppercase tracking-wider shadow-2xs">
                   {spot.tag}
                 </span>
-                <h3 className="text-sm sm:text-base font-sans font-extrabold text-white leading-snug">
+                <h3 className="text-sm sm:text-base font-sans font-extrabold text-[#141416] group-hover:text-[#D63A3A] transition-colors leading-snug">
                   {spot.title}
                 </h3>
-                <p className="text-[11px] text-zinc-200 line-clamp-1 font-sans">
+                <p className="text-[11px] text-zinc-700 font-medium line-clamp-1 font-sans">
                   {spot.subtitle}
                 </p>
               </div>
 
               <div className="relative z-10 pt-3 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#D63A3A] text-white font-sans text-xs font-extrabold shadow-xs">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#D63A3A] hover:bg-[#B91C1C] text-white font-sans text-xs font-extrabold shadow-xs transition-colors">
                   {spot.offer}
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </span>
@@ -579,14 +502,14 @@ export const HomePage: React.FC = () => {
                   <Link
                     key={product.id}
                     to={`/product/${product.id}`}
-                    className="group bg-white rounded-md p-2.5 sm:p-3 flex flex-col justify-between hover:shadow-md transition-all text-left border border-white"
+                    className="group bg-white rounded-md p-2 sm:p-2.5 flex flex-col justify-between hover:shadow-md transition-all text-left border border-white"
                   >
-                    <div className="w-full aspect-square rounded bg-[#f8f9fa] p-2 flex items-center justify-center overflow-hidden mb-2">
+                    <div className="w-full aspect-square rounded overflow-hidden bg-[#f8f9fa] mb-2">
                       <img
                         src={imgSrc}
                         alt={pName}
                         loading="lazy"
-                        className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div>
@@ -638,14 +561,14 @@ export const HomePage: React.FC = () => {
                   <Link
                     key={product.id}
                     to={`/product/${product.id}`}
-                    className="group bg-white rounded-md p-2.5 sm:p-3 flex flex-col justify-between hover:shadow-md transition-all text-left border border-white"
+                    className="group bg-white rounded-md p-2 sm:p-2.5 flex flex-col justify-between hover:shadow-md transition-all text-left border border-white"
                   >
-                    <div className="w-full aspect-square rounded bg-[#f8f9fa] p-2 flex items-center justify-center overflow-hidden mb-2">
+                    <div className="w-full aspect-square rounded overflow-hidden bg-[#f8f9fa] mb-2">
                       <img
                         src={imgSrc}
                         alt={pName}
                         loading="lazy"
-                        className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div>

@@ -161,7 +161,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         }}
         className="omega-card-inner omega-hover-lift group relative bg-white rounded-lg p-2.5 sm:p-3 flex flex-col justify-between transition-all duration-200 h-full text-left border border-[#E6E0D5] hover:border-[#D63A3A]/50 shadow-[0_1px_4px_rgba(20,20,22,0.04)] hover:shadow-md cursor-pointer"
       >
-        {/* Top Image Box: Warm Archival Paper Surface + Bottom-Left Rating Pill */}
+        {/* Top Image Box: Full-Bleed Product Photo + Bottom-Left Rating Pill */}
         <div
           onClick={handleOpenProductPage}
           title={
@@ -169,7 +169,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               ? 'Bonyeza kuona ukurasa kamili wa bidhaa'
               : 'Click to view full product page'
           }
-          className="relative w-full aspect-square rounded-md overflow-hidden bg-[#FAF8F5] border border-[#EFECE6] p-3 flex items-center justify-center cursor-pointer"
+          className="relative w-full aspect-square rounded-md overflow-hidden bg-[#FAF8F5] border border-[#EFECE6] flex items-center justify-center cursor-pointer"
         >
           {/* Top-Right Floating Wishlist Button */}
           <div className="absolute top-2 right-2 z-20">
@@ -204,12 +204,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             ) : null}
           </div>
 
-          {/* Centered Product Photo */}
+          {/* Full-Bleed Product Photo */}
           <img
             src={imageUrl}
             alt={productName}
             loading="lazy"
-            className={`max-h-[84%] max-w-[84%] w-auto h-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105 select-none ${
+            className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 select-none ${
               isOutOfStock ? 'opacity-70' : ''
             }`}
           />
