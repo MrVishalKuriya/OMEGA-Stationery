@@ -4,6 +4,7 @@ import { Search, PackageCheck, Truck, CheckCircle2, MapPin, MessageCircle, Arrow
 import { useStore } from '@/context/StoreContext';
 import { SEOHead } from '@/components/SEOHead';
 import { TRANSLATIONS } from '@/data/translations';
+import { AppSpotlightCard, AppTimeline } from '@/components/ui/ReactBitsAppUI';
 
 export const OrderTrackingPage: React.FC = () => {
   const { storeConfig, language } = useStore();
@@ -66,8 +67,12 @@ export const OrderTrackingPage: React.FC = () => {
       {/* Main Content Area */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
         
-        {/* Search Card */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xl space-y-6">
+        {/* Search Card with ReactBits Pro Spotlight Surface */}
+        <AppSpotlightCard
+          spotlightColor="rgba(214, 58, 58, 0.09)"
+          className="p-6 sm:p-8 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xl"
+        >
+          <div className="space-y-6">
           <form onSubmit={handleSearch} className="space-y-4">
             <label className="text-xs font-bold text-[var(--text)] uppercase tracking-wider block font-mono">
               Enter Order Reference or Mobile Number:
@@ -110,41 +115,39 @@ export const OrderTrackingPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Progress Milestones */}
-              <div className="space-y-5 pt-2">
-                <div className="flex gap-4 items-start">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[var(--text)]">Order Confirmed &amp; Stamped Proforma Issued</h4>
-                    <p className="text-xs text-[var(--text-muted)] mt-0.5">Stock confirmed directly at Soweto SIDO Central Factory &amp; Kariakoo Hub.</p>
-                    <span className="text-[10px] text-[var(--text-muted)] font-mono">Stage 1 · Verified</span>
-                  </div>
-                </div>
-
-                <div className="flex gap-4 items-start">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <PackageCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[var(--text)]">Packed in Reinforced OMEGA Heavy Cartons</h4>
-                    <p className="text-xs text-[var(--text-muted)] mt-0.5">Strapped with tamper-evident security banding for cross-regional road transport.</p>
-                    <span className="text-[10px] text-[var(--text-muted)] font-mono">Stage 2 · Quality Checked</span>
-                  </div>
-                </div>
-
-                <div className="flex gap-4 items-start">
-                  <div className="w-8 h-8 rounded-lg bg-[var(--red)] text-white flex items-center justify-center shrink-0 shadow-xs animate-pulse">
-                    <Truck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[var(--text)]">Handed over to Regional Bus Terminal</h4>
-                    <p className="text-xs text-[var(--text-muted)] mt-0.5">Consignment booked onto scheduled upcountry bus service with registered parcel waybill.</p>
-                    <span className="text-[10px] text-[var(--red)] font-mono font-bold">Stage 3 · Live Waybill Active</span>
-                  </div>
-                </div>
-              </div>
+              {/* Progress Milestones (React Bits Pro AppTimeline) */}
+              <AppTimeline
+                className="pt-2"
+                items={[
+                  {
+                    id: 'stage-1',
+                    title: 'Order Confirmed & Stamped Proforma Issued',
+                    description:
+                      'Stock confirmed directly at Soweto SIDO Central Factory & Kariakoo Hub.',
+                    meta: 'Stage 1 · Verified',
+                    status: 'completed',
+                    icon: <CheckCircle2 className="w-4 h-4" />,
+                  },
+                  {
+                    id: 'stage-2',
+                    title: 'Packed in Reinforced OMEGA Heavy Cartons',
+                    description:
+                      'Strapped with tamper-evident security banding for cross-regional road transport.',
+                    meta: 'Stage 2 · Quality Checked',
+                    status: 'completed',
+                    icon: <PackageCheck className="w-4 h-4" />,
+                  },
+                  {
+                    id: 'stage-3',
+                    title: 'Handed over to Regional Bus Terminal',
+                    description:
+                      'Consignment booked onto scheduled upcountry bus service with registered parcel waybill.',
+                    meta: 'Stage 3 · Live Waybill Active',
+                    status: 'active',
+                    icon: <Truck className="w-4 h-4" />,
+                  },
+                ]}
+              />
 
               {/* Direct WhatsApp Callout */}
               <div className="pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -165,29 +168,40 @@ export const OrderTrackingPage: React.FC = () => {
               </div>
             </div>
           )}
-        </div>
+          </div>
+        </AppSpotlightCard>
 
         {/* Informational Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-lg bg-[var(--surface-2)] text-[var(--gold)] flex items-center justify-center border border-[var(--border)]">
-              <Clock className="w-5 h-5" />
+          <AppSpotlightCard
+            spotlightColor="rgba(184, 134, 43, 0.1)"
+            className="p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs"
+          >
+            <div className="space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-[var(--surface-2)] text-[var(--gold)] flex items-center justify-center border border-[var(--border)]">
+                <Clock className="w-5 h-5" />
+              </div>
+              <h3 className="font-heading font-bold text-base text-[var(--text)]">Expected Delivery Times</h3>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                Standard bus dispatches from Mbeya and Dar es Salaam arrive within <strong>24 to 48 hours</strong> to major regional terminals across Tanzania including Arusha, Mwanza, Dodoma, Morogoro, and Iringa.
+              </p>
             </div>
-            <h3 className="font-heading font-bold text-base text-[var(--text)]">Expected Delivery Times</h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Standard bus dispatches from Mbeya and Dar es Salaam arrive within <strong>24 to 48 hours</strong> to major regional terminals across Tanzania including Arusha, Mwanza, Dodoma, Morogoro, and Iringa.
-            </p>
-          </div>
+          </AppSpotlightCard>
 
-          <div className="p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs space-y-3">
-            <div className="w-10 h-10 rounded-lg bg-[var(--surface-2)] text-[var(--gold)] flex items-center justify-center border border-[var(--border)]">
-              <ShieldCheck className="w-5 h-5" />
+          <AppSpotlightCard
+            spotlightColor="rgba(184, 134, 43, 0.1)"
+            className="p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs"
+          >
+            <div className="space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-[var(--surface-2)] text-[var(--gold)] flex items-center justify-center border border-[var(--border)]">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <h3 className="font-heading font-bold text-base text-[var(--text)]">Official EFD Receipts</h3>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                Every dispatched carton contains your printed TRA EFD tax invoice and signed packing slip inside the waterproof pouch on the lead carton.
+              </p>
             </div>
-            <h3 className="font-heading font-bold text-base text-[var(--text)]">Official EFD Receipts</h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Every dispatched carton contains your printed TRA EFD tax invoice and signed packing slip inside the waterproof pouch on the lead carton.
-            </p>
-          </div>
+          </AppSpotlightCard>
         </div>
 
         {/* Back Link */}

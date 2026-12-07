@@ -4,37 +4,30 @@ import {
   ArrowRight,
   ArrowUpRight,
   ShieldCheck,
-  Feather,
   Package,
   Star,
   Truck,
-  BookOpen,
   Mail,
   CheckCircle2,
-  MessageCircle,
   Award,
   FileText,
-  Building2,
-  Layers,
-  FileCheck2,
-  Boxes,
+  Sparkles,
+  Tag,
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from '@/components/ProductCard';
-import { Hero } from '../components/Hero';
 import { SEOHead } from '@/components/SEOHead';
 import { TRANSLATIONS } from '@/data/translations';
-import { ProductImage } from '@/components/ProductImage';
+import { formatPrice } from '@/types/store';
 import {
   HaikeiWaveDivider,
   HaikeiBlobGlow,
-  HaikeiPaperLines,
 } from '@/components/HaikeiBackgrounds';
 
 export const HomePage: React.FC = () => {
-  const { products, language, addToCart, setIsCartDrawerOpen } = useStore();
+  const { products, language } = useStore();
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
 
   const [activeTab, setActiveTab] = useState<
@@ -45,7 +38,6 @@ export const HomePage: React.FC = () => {
   const [selectedGalleryImg, setSelectedGalleryImg] = useState<string>('');
   const [newsletterContact, setNewsletterContact] = useState('');
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
-  const bannerStudioPhoto = '/omega-products/q3-banner-light-red-bg.jpg';
   const collectionScrollRef = React.useRef<HTMLDivElement>(null);
 
   const scrollToSlide = (index: number) => {
@@ -85,7 +77,8 @@ export const HomePage: React.FC = () => {
     if (activeTab === 'counter') return products.filter((p) => p.category === 'Counter Books');
     if (activeTab === 'exercise') return products.filter((p) => p.category === 'Exercise Books');
     if (activeTab === 'bahasha') return products.filter((p) => p.category === 'Bahasha & Envelopes');
-    if (activeTab === 'registers') return products.filter((p) => p.category === 'Registers' || p.category === 'Ruled Paper');
+    if (activeTab === 'registers')
+      return products.filter((p) => p.category === 'Registers' || p.category === 'Ruled Paper');
 
     const featured = products.filter((p) => p.featured || p.bestSeller);
     const regular = products.filter((p) => !p.featured && !p.bestSeller);
@@ -93,6 +86,65 @@ export const HomePage: React.FC = () => {
   }, [products, activeTab]);
 
   const displayedProducts = filteredProducts.slice(0, 10);
+
+  // Curated products for the 2 E-Commerce Framed Showcase Blocks ("Widest collection" & "Interesting finds")
+  const widestCollectionItems = useMemo(() => {
+    const counterAndExercise = products.filter(
+      (p) => p.category === 'Counter Books' || p.category === 'Exercise Books'
+    );
+    const source = counterAndExercise.length >= 4 ? counterAndExercise : products;
+    const kickers = [
+      language === 'sw' ? 'Maarufu Zaidi' : 'Popular',
+      language === 'sw' ? 'Ofa Bora' : 'Best Deal',
+      language === 'sw' ? 'Toleo Bora' : 'Top Collection',
+      language === 'sw' ? 'Chaguo Maalum' : 'Hand-picked',
+    ];
+    return source.slice(0, 4).map((p, idx) => ({
+      product: p,
+      kicker: kickers[idx % kickers.length],
+      offerLine: `${language === 'sw' ? 'Kuanzia' : 'From'} ${formatPrice(
+        p.discountPrice && p.discountPrice > 0 && p.discountPrice < p.price
+          ? p.discountPrice
+          : p.price,
+        'TSh'
+      )}`,
+    }));
+  }, [products, language]);
+
+  const interestingFindsItems = useMemo(() => {
+    const officeAndBahasha = products.filter(
+      (p) =>
+        p.category === 'Bahasha & Envelopes' ||
+        p.category === 'Registers' ||
+        p.category === 'Ruled Paper'
+    );
+    const fallback = products.slice(4, 8);
+    const combined = [...officeAndBahasha, ...fallback];
+    const unique = combined.filter(
+      (item, index, self) => index === self.findIndex((x) => x.id === item.id)
+    );
+    const kickers = [
+      language === 'sw' ? 'Bei ya Kiwandani' : 'Factory Direct',
+      language === 'sw' ? 'Ubora wa Juu' : 'Top Rated',
+      language === 'sw' ? 'Ofa ya Katoni' : 'Carton Saver',
+      language === 'sw' ? 'Inahitajika Sana' : 'In High Demand',
+    ];
+    return unique.slice(0, 4).map((p, idx) => ({
+      product: p,
+      kicker: kickers[idx % kickers.length],
+      offerLine:
+        idx % 2 === 0
+          ? `${language === 'sw' ? 'Kuanzia' : 'From'} ${formatPrice(
+              p.discountPrice && p.discountPrice > 0 && p.discountPrice < p.price
+                ? p.discountPrice
+                : p.price,
+              'TSh'
+            )}`
+          : language === 'sw'
+          ? 'Punguzo 20% Katoni'
+          : 'Min. 20% Off Cartons',
+    }));
+  }, [products, language]);
 
   // 4 Collections matching user reference architecture (Horizontal card with features & book)
   const collections = useMemo(
@@ -105,7 +157,10 @@ export const HomePage: React.FC = () => {
         badge: language === 'sw' ? 'JALADA GUMU' : 'ARCHIVAL SMYTH-SEWN',
         tag: 'QUIRE 2 - 4',
         title: language === 'sw' ? 'COUNTER BOOKS' : 'COUNTER BOOKS',
-        subtitle: language === 'sw' ? 'Jalada Gumu la Archival, Q2, Q3 & Q4' : 'Hardcover Ledger Folios, Q2–Q4',
+        subtitle:
+          language === 'sw'
+            ? 'Jalada Gumu la Archival, Q2, Q3 & Q4'
+            : 'Hardcover Ledger Folios, Q2–Q4',
         features: [
           language === 'sw' ? 'Kurasa 192, 288 & 384' : '192, 288 & 384 Pages',
           language === 'sw' ? 'Smyth-Sewn 180° Flat' : 'Smyth-Sewn 180° Lay-Flat',
@@ -128,9 +183,25 @@ export const HomePage: React.FC = () => {
           '/omega-products/counter-book-q4-catalog.jpeg',
         ],
         variants: [
-          { name: 'Quire 2 (Q2)', pages: '192 Pages', price: 'TSh 6,500', desc: 'Commercial Accounts & Store Ledgers' },
-          { name: 'Quire 3 (Q3)', pages: '288 Pages', price: 'TSh 8,500', badge: 'BEST SELLER', desc: 'Secondary School & Institutional Standard' },
-          { name: 'Quire 4 (Q4)', pages: '384 Pages', price: 'TSh 11,500', desc: 'Heavyweight Extended Ledger Folio' },
+          {
+            name: 'Quire 2 (Q2)',
+            pages: '192 Pages',
+            price: 'TSh 6,500',
+            desc: 'Commercial Accounts & Store Ledgers',
+          },
+          {
+            name: 'Quire 3 (Q3)',
+            pages: '288 Pages',
+            price: 'TSh 8,500',
+            badge: 'BEST SELLER',
+            desc: 'Secondary School & Institutional Standard',
+          },
+          {
+            name: 'Quire 4 (Q4)',
+            pages: '384 Pages',
+            price: 'TSh 11,500',
+            desc: 'Heavyweight Extended Ledger Folio',
+          },
         ],
         specs: [
           'Pure 70 GSM archival white bond paper with zero ink bleed',
@@ -168,10 +239,31 @@ export const HomePage: React.FC = () => {
           '/omega-products/exercise-book-80p-catalog.jpeg',
         ],
         variants: [
-          { name: '200 Pages (Single Line / Double Line / Grid)', pages: '200 Pages', price: 'TSh 2,500', badge: 'POPULAR', desc: 'Secondary & College High-Volume Note Taking' },
-          { name: '100 Pages Single Line', pages: '100 Pages', price: 'TSh 1,500', desc: 'Standard Classroom Subject Exercise Book' },
-          { name: '80 Pages Single & Double Line', pages: '80 Pages', price: 'TSh 1,200', desc: 'Term Exercise Book for Primary & Secondary' },
-          { name: '32 Pages Exercise Book', pages: '32 Pages', price: 'TSh 600', desc: 'Kindergarten & Early Primary Writing' },
+          {
+            name: '200 Pages (Single Line / Double Line / Grid)',
+            pages: '200 Pages',
+            price: 'TSh 2,500',
+            badge: 'POPULAR',
+            desc: 'Secondary & College High-Volume Note Taking',
+          },
+          {
+            name: '100 Pages Single Line',
+            pages: '100 Pages',
+            price: 'TSh 1,500',
+            desc: 'Standard Classroom Subject Exercise Book',
+          },
+          {
+            name: '80 Pages Single & Double Line',
+            pages: '80 Pages',
+            price: 'TSh 1,200',
+            desc: 'Term Exercise Book for Primary & Secondary',
+          },
+          {
+            name: '32 Pages Exercise Book',
+            pages: '32 Pages',
+            price: 'TSh 600',
+            desc: 'Kindergarten & Early Primary Writing',
+          },
         ],
         specs: [
           '70 GSM bright white bond writing paper',
@@ -208,9 +300,25 @@ export const HomePage: React.FC = () => {
           '/omega-products/bahasha-a5-catalog.jpeg',
         ],
         variants: [
-          { name: 'A3 Heavy Kraft Bahasha', pages: 'Box of 250', price: 'TSh 35,000 / Box', desc: 'Tenders, Architectural Folios & Contracts' },
-          { name: 'A4 Official Document Mailer', pages: 'Box of 500', price: 'TSh 45,000 / Box', badge: 'HIGH DEMAND', desc: 'Standard Office Mailer with Instant Peel & Seal' },
-          { name: 'A5 & A6 Waybill Envelopes', pages: 'Box of 500', price: 'TSh 28,000 / Box', desc: 'Bus Parcel & Cargo Waybills' },
+          {
+            name: 'A3 Heavy Kraft Bahasha',
+            pages: 'Box of 250',
+            price: 'TSh 35,000 / Box',
+            desc: 'Tenders, Architectural Folios & Contracts',
+          },
+          {
+            name: 'A4 Official Document Mailer',
+            pages: 'Box of 500',
+            price: 'TSh 45,000 / Box',
+            badge: 'HIGH DEMAND',
+            desc: 'Standard Office Mailer with Instant Peel & Seal',
+          },
+          {
+            name: 'A5 & A6 Waybill Envelopes',
+            pages: 'Box of 500',
+            price: 'TSh 28,000 / Box',
+            desc: 'Bus Parcel & Cargo Waybills',
+          },
         ],
         specs: [
           'Extra-heavy pure virgin kraft fiber paper',
@@ -246,9 +354,25 @@ export const HomePage: React.FC = () => {
           '/omega-products/catalog-sheet-stiff-cover-200.jpeg',
         ],
         variants: [
-          { name: 'Visitor Gate Register', pages: '200 Pages', price: 'TSh 9,500', desc: 'Security Gate, Check-In & Time Logs' },
-          { name: 'Student & Staff Attendance Register', pages: '200 Pages', price: 'TSh 8,500', badge: 'INSTITUTIONAL', desc: 'Daily Official School & Ministry Attendance' },
-          { name: 'Commercial Cash & Delivery Register', pages: '300 Pages', price: 'TSh 12,000', desc: 'Store Dispatch & Warehouse Waybills' },
+          {
+            name: 'Visitor Gate Register',
+            pages: '200 Pages',
+            price: 'TSh 9,500',
+            desc: 'Security Gate, Check-In & Time Logs',
+          },
+          {
+            name: 'Student & Staff Attendance Register',
+            pages: '200 Pages',
+            price: 'TSh 8,500',
+            badge: 'INSTITUTIONAL',
+            desc: 'Daily Official School & Ministry Attendance',
+          },
+          {
+            name: 'Commercial Cash & Delivery Register',
+            pages: '300 Pages',
+            price: 'TSh 12,000',
+            desc: 'Store Dispatch & Warehouse Waybills',
+          },
         ],
         specs: [
           'Heavyweight stiff board binding with gold foil lettering',
@@ -261,23 +385,6 @@ export const HomePage: React.FC = () => {
     [language]
   );
 
-  const handleBannerBuyNow = () => {
-    const featuredProd =
-      products.find(
-        (p) =>
-          p.id === 'prod-omega-cb-q3' ||
-          p.sku === 'OMG-CB-Q3' ||
-          p.quire === 'Q3' ||
-          p.quire === '3 Quire'
-      ) ||
-      products.find((p) => p.category === 'Counter Books') ||
-      products[0];
-    if (featuredProd) {
-      addToCart(featuredProd.id, 1);
-      setIsCartDrawerOpen(true);
-    }
-  };
-
   return (
     <div className="bg-[var(--bg)] min-h-screen overflow-x-hidden font-sans text-[var(--text)] selection:bg-[var(--red)]/30 selection:text-white transition-colors duration-200">
       <SEOHead
@@ -286,17 +393,286 @@ export const HomePage: React.FC = () => {
       />
 
       {/* ========================================================================= */}
-      {/* 1. HERO SHOWCASE SLIDER */}
+      {/* 1. QUICK E-COMMERCE CATEGORY & DEPARTMENT STRIP (Matches Storefront Top Bar) */}
       {/* ========================================================================= */}
-      <Hero />
+      <section
+        aria-label="Quick Categories"
+        className="bg-white border-b border-zinc-200/80 py-2.5 sm:py-3"
+      >
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 overflow-x-auto no-scrollbar">
+            {[
+              {
+                label: language === 'sw' ? 'Kwa Ajili Yako' : 'For You',
+                to: '/catalog',
+                img: '/omega-hero-book.webp',
+                active: true,
+              },
+              {
+                label: 'Counter Books',
+                to: '/catalog?category=Counter+Books',
+                img: '/products/omega-hardcover-counter-book-q3-288-pages-800.webp',
+              },
+              {
+                label: 'Exercise Books',
+                to: '/catalog?category=Exercise+Books',
+                img: '/products/omega-student-exercise-book-200-pages-single-line-800.webp',
+              },
+              {
+                label: 'Kraft Bahasha',
+                to: '/catalog?category=Bahasha+%26+Envelopes',
+                img: '/products/omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
+              },
+              {
+                label: 'Office Registers',
+                to: '/catalog?category=Registers',
+                img: '/products/omega-security-gate-visitors-register-executive-foil-800.webp',
+              },
+              {
+                label: language === 'sw' ? 'Bei za Jumla' : 'Wholesale Cartons',
+                to: '/wholesale',
+                img: '/omega-products/counter-book-q3-288p.jpeg',
+              },
+              {
+                label: language === 'sw' ? 'Zabuni za Shule' : 'School Tenders',
+                to: '/wholesale',
+                img: '/omega-products/exercise-book-200p-sl-catalog.jpeg',
+              },
+              {
+                label: language === 'sw' ? 'Fuatilia Mzigo' : '31 Regions Cargo',
+                to: '/track-order',
+                img: '/omega-products/bahasha-a4-catalog.png',
+              },
+            ].map((cat, idx) => (
+              <Link
+                key={idx}
+                to={cat.to}
+                className={`group flex items-center gap-2.5 px-3 py-1.5 rounded-xl border transition-all shrink-0 ${
+                  cat.active
+                    ? 'bg-red-50/70 border-[#D63A3A]/30 text-[#D63A3A]'
+                    : 'bg-[#f8f9fa] hover:bg-zinc-100 border-zinc-200/70 text-[#202124]'
+                }`}
+              >
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white border border-zinc-200/70 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img
+                    src={cat.img}
+                    alt={cat.label}
+                    className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform"
+                  />
+                </div>
+                <span className="text-[11.5px] sm:text-xs font-sans font-bold whitespace-nowrap">
+                  {cat.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ========================================================================= */}
-      {/* 2. FOUR-PILLAR HALLMARK TRUST STRIP (Watermelon UI Micro-Elevation) */}
+      {/* 2. "IN THE SPOTLIGHT" 3-CARD PROMOTIONAL ROW (Matches Top Spotlight Cards) */}
+      {/* ========================================================================= */}
+      <section
+        aria-label="In The Spotlight"
+        className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-3"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
+          {[
+            {
+              tag: 'IN THE SPOTLIGHT',
+              title: 'Counter Book Q2, Q3 & Q4',
+              subtitle: 'Smyth-Sewn 180° Lay-Flat Hardcover',
+              offer: 'From TSh 6,500',
+              to: '/product/prod-omega-cb-q3',
+              bgImg: '/omega-products/counter-book-card-bg.jpg',
+            },
+            {
+              tag: 'SCHOOL & COLLEGE SALE',
+              title: '200P Classroom Exercise Books',
+              subtitle: '70 GSM Pure White Bond · Single & Double Line',
+              offer: 'From TSh 2,500',
+              to: '/product/prod-omega-ex-200p-purple',
+              bgImg: '/omega-products/exercise-book-card-bg.jpg',
+            },
+            {
+              tag: 'WHOLESALE CARTONS',
+              title: 'Heavy Kraft Bahasha A3–A6',
+              subtitle: 'Tear-Resistant Peel & Seal Document Mailers',
+              offer: 'Save 20% / Box',
+              to: '/product/prod-omega-bahasha-a4-pack',
+              bgImg: '/omega-products/kraft-bahasha-card-bg.jpg',
+            },
+          ].map((spot, idx) => (
+            <Link
+              key={idx}
+              to={spot.to}
+              className="group relative rounded-lg overflow-hidden border border-zinc-200/80 shadow-xs hover:shadow-md transition-all min-h-[155px] sm:min-h-[175px] flex flex-col justify-between p-4 sm:p-5 bg-[#EFE9DF]"
+            >
+              <img
+                src={spot.bgImg}
+                alt={spot.title}
+                className="absolute inset-0 w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/85 via-zinc-950/60 to-transparent" />
+
+              <div className="relative z-10 max-w-[68%] space-y-1 text-left">
+                <span className="inline-block px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-xs text-amber-300 font-mono text-[9px] font-bold uppercase tracking-wider">
+                  {spot.tag}
+                </span>
+                <h3 className="text-sm sm:text-base font-sans font-extrabold text-white leading-snug">
+                  {spot.title}
+                </h3>
+                <p className="text-[11px] text-zinc-200 line-clamp-1 font-sans">
+                  {spot.subtitle}
+                </p>
+              </div>
+
+              <div className="relative z-10 pt-3 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#D63A3A] text-white font-sans text-xs font-extrabold shadow-xs">
+                  {spot.offer}
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 4. FRAMED E-COMMERCE COLLECTION CONTAINERS ("Widest collection" & "Interesting finds") */}
+      {/* ========================================================================= */}
+      <section
+        aria-label="Curated Storefront Collections"
+        className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+          {/* Block 1: Widest collection */}
+          <div className="rounded-lg bg-gradient-to-r from-[#D63A3A] via-[#EA580C] to-[#D63A3A] p-3 sm:p-4 shadow-sm">
+            <div className="flex items-center justify-between px-1 pb-2.5 sm:pb-3 text-white">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-200 shrink-0" />
+                <h2 className="text-base sm:text-lg font-sans font-extrabold tracking-tight">
+                  {language === 'sw'
+                    ? 'Mkusanyiko Mpana · Counter & Exercise'
+                    : 'Widest collection · Counter & Exercise Books'}
+                </h2>
+              </div>
+              <Link
+                to="/catalog"
+                className="inline-flex items-center gap-1 text-xs font-sans font-bold text-white/95 hover:text-white bg-black/15 hover:bg-black/25 px-2.5 py-1 rounded-md transition-colors shrink-0"
+              >
+                <span>{language === 'sw' ? 'Zote' : 'View All'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              {widestCollectionItems.map(({ product, kicker, offerLine }) => {
+                const pName =
+                  language === 'sw' && product.nameSw ? product.nameSw : product.name;
+                const imgSrc =
+                  typeof product.image === 'string'
+                    ? product.image
+                    : product.image?.src || '/omega-hero-book.webp';
+                return (
+                  <Link
+                    key={product.id}
+                    to={`/product/${product.id}`}
+                    className="group bg-white rounded-md p-2.5 sm:p-3 flex flex-col justify-between hover:shadow-md transition-all text-left border border-white"
+                  >
+                    <div className="w-full aspect-square rounded bg-[#f8f9fa] p-2 flex items-center justify-center overflow-hidden mb-2">
+                      <img
+                        src={imgSrc}
+                        alt={pName}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div>
+                      <span className="block text-[10px] font-sans text-zinc-500 truncate">
+                        {kicker}
+                      </span>
+                      <h3 className="text-[11.5px] sm:text-xs font-sans font-bold text-[#202124] truncate mt-0.5">
+                        {pName}
+                      </h3>
+                      <span className="block text-[11.5px] sm:text-xs font-sans font-extrabold text-[#D63A3A] mt-0.5 truncate">
+                        {offerLine}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Block 2: Interesting finds */}
+          <div className="rounded-lg bg-gradient-to-r from-[#EA580C] via-[#D63A3A] to-[#B91C1C] p-3 sm:p-4 shadow-sm">
+            <div className="flex items-center justify-between px-1 pb-2.5 sm:pb-3 text-white">
+              <div className="flex items-center gap-2">
+                <Tag className="w-4 h-4 sm:w-5 sm:h-5 text-amber-200 shrink-0" />
+                <h2 className="text-base sm:text-lg font-sans font-extrabold tracking-tight">
+                  {language === 'sw'
+                    ? 'Vifaa Maalum · Ofisi & Bahasha'
+                    : 'Interesting finds · Registers & Kraft Bahasha'}
+                </h2>
+              </div>
+              <Link
+                to="/wholesale"
+                className="inline-flex items-center gap-1 text-xs font-sans font-bold text-white/95 hover:text-white bg-black/15 hover:bg-black/25 px-2.5 py-1 rounded-md transition-colors shrink-0"
+              >
+                <span>{language === 'sw' ? 'Jumla' : 'Wholesale'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              {interestingFindsItems.map(({ product, kicker, offerLine }) => {
+                const pName =
+                  language === 'sw' && product.nameSw ? product.nameSw : product.name;
+                const imgSrc =
+                  typeof product.image === 'string'
+                    ? product.image
+                    : product.image?.src || '/omega-hero-book.webp';
+                return (
+                  <Link
+                    key={product.id}
+                    to={`/product/${product.id}`}
+                    className="group bg-white rounded-md p-2.5 sm:p-3 flex flex-col justify-between hover:shadow-md transition-all text-left border border-white"
+                  >
+                    <div className="w-full aspect-square rounded bg-[#f8f9fa] p-2 flex items-center justify-center overflow-hidden mb-2">
+                      <img
+                        src={imgSrc}
+                        alt={pName}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div>
+                      <span className="block text-[10px] font-sans text-zinc-500 truncate">
+                        {kicker}
+                      </span>
+                      <h3 className="text-[11.5px] sm:text-xs font-sans font-bold text-[#202124] truncate mt-0.5">
+                        {pName}
+                      </h3>
+                      <span className="block text-[11.5px] sm:text-xs font-sans font-extrabold text-[#161518] mt-0.5 truncate">
+                        {offerLine}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 5. FOUR-PILLAR HALLMARK TRUST STRIP */}
       {/* ========================================================================= */}
       <section className="bg-[var(--surface-1)] border-t border-b border-[var(--border)] py-5 sm:py-6 relative z-10 transition-colors duration-200">
         <div className="omega-fluid-container">
           <div className="omega-trust-grid">
-            
             {/* 1. Pure 70 GSM Bond */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
@@ -380,45 +756,105 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
             </motion.div>
-
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. SHOP BY COLLECTION (With Motion & Haikei Blobs) */}
+      {/* 6.FEATURED STATIONERY CATALOG GRID (Main Storefront Product Grid) */}
       {/* ========================================================================= */}
-      <section className="pt-10 sm:pt-14 pb-3 sm:pb-5 bg-[var(--bg)] relative overflow-hidden transition-colors duration-200">
-        
-        {/* Haikei Organic Blob Glow Accent */}
-        <HaikeiBlobGlow color="gold" position="top-right" size="md" className="opacity-25" />
-        <HaikeiBlobGlow color="red" position="bottom-left" size="lg" className="opacity-20" />
+      <section className="py-10 sm:py-14 bg-[var(--bg)] transition-colors duration-200">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+          {/* Header & Filter Row */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="text-left space-y-1">
+              <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-[#D63A3A] block">
+                ★ OFFICIAL FACTORY STOREFRONT
+              </span>
+              <h2 className="font-sans text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-[var(--text)]">
+                {language === 'sw' ? 'Mkusanyiko wa Vitabu na Vifaa' : 'Featured Books & Stationery'}
+              </h2>
+            </div>
+
+            {/* Category Filter Tabs */}
+            <div className="w-full md:w-auto overflow-x-auto no-scrollbar">
+              <div className="inline-flex h-10 items-center rounded-xl bg-zinc-100 p-1 border border-zinc-200/80 gap-1">
+                {[
+                  { id: 'all', label: t.allProducts || 'All Products' },
+                  { id: 'counter', label: 'Counter Books' },
+                  { id: 'exercise', label: 'Exercise Books' },
+                  { id: 'bahasha', label: 'Kraft Bahasha' },
+                  { id: 'registers', label: 'Registers' },
+                ].map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id as any)}
+                      className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-sans font-bold transition-all duration-200 cursor-pointer ${
+                        isActive
+                          ? 'bg-white text-[#202124] shadow-2xs ring-1 ring-black/5'
+                          : 'text-zinc-600 hover:text-zinc-900 hover:bg-white/60'
+                      }`}
+                    >
+                      {isActive && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D63A3A] mr-1.5 inline-block shrink-0" />
+                      )}
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Product Cards Grid */}
+          <div className="omega-product-grid">
+            {displayedProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          {/* Secondary Button: "View All Products" */}
+          <div className="pt-2 text-center">
+            <Link
+              to="/catalog"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-white border border-zinc-300 hover:border-[#202124] text-[#202124] text-xs font-sans font-bold uppercase tracking-wider transition-all group shadow-2xs"
+            >
+              <span>{language === 'sw' ? 'TAZAMA BIDHAA ZOTE' : 'VIEW ALL PRODUCTS'}</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 stroke-[2]" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 7. SHOP BY COLLECTION (Interactive Studio Podium Cards) */}
+      {/* ========================================================================= */}
+      <section className="pt-6 sm:pt-10 pb-6 sm:pb-10 bg-[var(--bg)] border-t border-[var(--border)] relative overflow-hidden transition-colors duration-200">
+        <HaikeiBlobGlow color="gold" position="top-right" size="md" className="opacity-20" />
+        <HaikeiBlobGlow color="red" position="bottom-left" size="lg" className="opacity-15" />
 
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 relative z-10">
+          <div className="flex items-center justify-between">
+            <div className="text-left">
+              <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-[var(--gold)] block">
+                ★ TANZANIA BENCHMARK SERIES
+              </span>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold tracking-tight text-[var(--text)] mt-0.5">
+                {language === 'sw' ? 'Chagua kwa Aina ya Kitabu' : 'Shop by Flagship Series'}
+              </h2>
+            </div>
+            <Link
+              to="/catalog"
+              className="text-xs sm:text-sm font-sans font-bold text-[#D63A3A] hover:underline inline-flex items-center gap-1"
+            >
+              <span>{language === 'sw' ? 'Katalogi Kamili' : 'Full Catalog'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-          {/* Centered Editorial Header with Gold Hairline */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center space-y-2"
-          >
-            <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-[var(--gold)] block">
-              ★ TANZANIA BENCHMARK
-            </span>
-            <h2 className="omega-fluid-section-title font-serif font-bold tracking-tight text-[var(--text)]">
-              {language === 'sw' ? 'MKUSANYIKO WA VITABU' : 'SHOP BY COLLECTION'}
-            </h2>
-            <div className="w-12 h-0.5 bg-[var(--gold)] mx-auto opacity-70" />
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-xl mx-auto pt-1 font-sans">
-              {language === 'sw'
-                ? 'Gundua aina zote za madaftari ya OMEGA yaliyotengenezwa kwa viwango vya juu vya kimataifa.'
-                : 'Explore archival counter folios, classroom exercise books, and tear-resistant kraft mailers.'}
-            </p>
-          </motion.div>
-
-          {/* Collection Cards: Always Horizontal (Desktop-style) across Mobile Carousel & Desktop 2-Column Grid */}
           <div
             ref={collectionScrollRef}
             onScroll={handleCollectionScroll}
@@ -438,9 +874,8 @@ export const HomePage: React.FC = () => {
                     setSelectedCollection(col);
                     setSelectedGalleryImg(col.image);
                   }}
-                  className="w-full sm:w-[540px] lg:w-full shrink-0 snap-center relative rounded-[20px] sm:rounded-[24px] border border-[#DFCBB5]/80 bg-[#EFE9DF] p-3.5 sm:p-6 lg:p-7 shadow-md hover:shadow-xl group text-left cursor-pointer transition-all duration-300 flex flex-row items-stretch justify-between gap-2 sm:gap-5 overflow-hidden min-h-[192px] sm:min-h-[270px] lg:min-h-[300px]"
+                  className="w-full sm:w-[540px] lg:w-full shrink-0 snap-center relative rounded-lg border border-[#DFCBB5]/80 bg-[#EFE9DF] p-3.5 sm:p-6 lg:p-7 shadow-md hover:shadow-xl group text-left cursor-pointer transition-all duration-300 flex flex-row items-stretch justify-between gap-2 sm:gap-5 overflow-hidden min-h-[192px] sm:min-h-[270px] lg:min-h-[300px]"
                 >
-                  {/* Full-Card Seamless Studio Photo Background (All Screens — Horizontal) */}
                   {hasFullBg ? (
                     <div className="block absolute inset-0 z-0 pointer-events-none overflow-hidden">
                       <img
@@ -455,7 +890,6 @@ export const HomePage: React.FC = () => {
                     <div className="block absolute inset-0 z-0 pointer-events-none bg-gradient-to-br from-[#FAF8F5] via-white to-[#F3ECE2]" />
                   )}
 
-                  {/* Top-Right: Number & Action Link */}
                   <div className="absolute top-2.5 right-2.5 sm:top-5 sm:right-5 z-20 flex items-center gap-1 sm:gap-1.5">
                     <span className="inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[9.5px] sm:text-[11px] font-bold text-zinc-800 border-0 shadow-xs">
                       0{idx + 1}
@@ -465,10 +899,8 @@ export const HomePage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Left Side (All Screens): Product Details */}
                   <div className="w-[56%] sm:w-[55%] min-w-0 flex flex-col justify-between self-stretch z-10">
                     <div>
-                      {/* Badge & Tag */}
                       <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-1.5 sm:mb-2.5">
                         <span className="inline-flex items-center whitespace-nowrap rounded-full bg-white/95 backdrop-blur-xs px-2 py-0.5 sm:px-3 sm:py-1 text-[7.5px] sm:text-[10px] font-mono font-bold tracking-wider uppercase text-zinc-800 border-0 leading-none shadow-2xs">
                           {col.badge}
@@ -478,7 +910,6 @@ export const HomePage: React.FC = () => {
                         </span>
                       </div>
 
-                      {/* Book Title */}
                       <h3 className="font-serif text-[16px] sm:text-2xl lg:text-3xl font-bold tracking-tight text-zinc-900 group-hover:text-[var(--red)] transition-colors leading-[1.1]">
                         {col.title}
                       </h3>
@@ -486,7 +917,6 @@ export const HomePage: React.FC = () => {
                         {col.subtitle}
                       </p>
 
-                      {/* Refined Feature Checklist */}
                       <ul className="space-y-0.5 sm:space-y-2 text-[9.5px] sm:text-xs text-zinc-800 mb-2 sm:mb-4">
                         {col.features.map((feat: string, fIdx: number) => (
                           <li key={fIdx} className="flex items-center gap-1.5 sm:gap-2">
@@ -499,7 +929,6 @@ export const HomePage: React.FC = () => {
                       </ul>
                     </div>
 
-                    {/* Action Button & Brand */}
                     <div className="pt-1 flex flex-wrap items-center gap-2 sm:gap-3.5 mt-auto">
                       <Link
                         to={col.link}
@@ -515,9 +944,11 @@ export const HomePage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Side (All Screens): Visual Space for Full-Bleed Studio Podium Book */}
                   {hasFullBg ? (
-                    <div className="w-[44%] sm:w-[45%] shrink-0 z-10 pointer-events-none" aria-hidden="true" />
+                    <div
+                      className="w-[44%] sm:w-[45%] shrink-0 z-10 pointer-events-none"
+                      aria-hidden="true"
+                    />
                   ) : (
                     <div className="flex w-[44%] sm:w-[45%] h-36 sm:h-60 relative items-center justify-center shrink-0 z-10 self-center">
                       <img
@@ -533,7 +964,6 @@ export const HomePage: React.FC = () => {
             })}
           </div>
 
-          {/* Mobile & Tablet Carousel Single-Slide Indicators (Dots) */}
           <div className="flex lg:hidden items-center justify-center gap-2 pt-1 pb-2">
             {collections.map((_, dotIdx) => (
               <button
@@ -549,17 +979,15 @@ export const HomePage: React.FC = () => {
               />
             ))}
           </div>
-
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* EXCLUSIVE BOOK DETAILS SLIDE-OVER DRAWER ("1 par touch Kiya to alag side") */}
+      {/* EXCLUSIVE BOOK DETAILS SLIDE-OVER DRAWER */}
       {/* ========================================================================= */}
       <AnimatePresence>
         {selectedCollection && (
           <div className="fixed inset-0 z-50 flex justify-end">
-            {/* Dark Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -570,7 +998,6 @@ export const HomePage: React.FC = () => {
               aria-label="Close modal overlay"
             />
 
-            {/* Slide-Over Drawer Sheet */}
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
@@ -578,7 +1005,6 @@ export const HomePage: React.FC = () => {
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
               className="relative z-10 w-full max-w-lg bg-[var(--surface-1)] h-full shadow-2xl flex flex-col justify-between overflow-y-auto border-l border-[var(--border)]"
             >
-              {/* Drawer Header */}
               <div className="sticky top-0 z-20 bg-[var(--surface-1)]/95 backdrop-blur-md p-5 border-b border-[var(--border)] flex items-center justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -596,8 +1022,7 @@ export const HomePage: React.FC = () => {
                     {selectedCollection.subtitle}
                   </p>
                 </div>
-                
-                {/* Close Button */}
+
                 <button
                   type="button"
                   onClick={() => setSelectedCollection(null)}
@@ -608,9 +1033,7 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
 
-              {/* Drawer Body: Exclusive Book Photos & Full Details */}
               <div className="p-5 sm:p-6 space-y-6 flex-1 text-left">
-                {/* Large Featured Photo */}
                 <div className="w-full aspect-[4/3] rounded-2xl bg-[#FAF8F5] border border-[#E7E5E0] overflow-hidden flex items-center justify-center p-4 relative">
                   <img
                     src={selectedGalleryImg || selectedCollection.image}
@@ -619,7 +1042,6 @@ export const HomePage: React.FC = () => {
                   />
                 </div>
 
-                {/* Photo Gallery Thumbnails */}
                 {selectedCollection.gallery && selectedCollection.gallery.length > 1 && (
                   <div>
                     <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-2">
@@ -637,14 +1059,17 @@ export const HomePage: React.FC = () => {
                               : 'border-[#E7E5E0] hover:border-[var(--gold)] opacity-70 hover:opacity-100'
                           }`}
                         >
-                          <img src={imgUrl} alt="Thumbnail" className="w-full h-full object-contain mix-blend-multiply" />
+                          <img
+                            src={imgUrl}
+                            alt="Thumbnail"
+                            className="w-full h-full object-contain mix-blend-multiply"
+                          />
                         </button>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* Available Variants & Page Counts */}
                 <div>
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-2.5">
                     Available Quires & Editions
@@ -666,9 +1091,7 @@ export const HomePage: React.FC = () => {
                               </span>
                             )}
                           </div>
-                          <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">
-                            {v.desc}
-                          </p>
+                          <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5">{v.desc}</p>
                         </div>
                         <div className="text-right shrink-0">
                           <span className="font-mono font-extrabold text-sm text-[var(--text)] block">
@@ -683,7 +1106,6 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Benchmark Technical Specifications */}
                 <div>
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-2.5">
                     Certified Technical Specifications
@@ -701,7 +1123,6 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Drawer Footer Actions */}
               <div className="sticky bottom-0 z-20 bg-[var(--surface-1)] border-t border-[var(--border)] p-4 sm:p-5 space-y-2.5">
                 <Link
                   to={selectedCollection.link}
@@ -722,332 +1143,13 @@ export const HomePage: React.FC = () => {
       </AnimatePresence>
 
       {/* ========================================================================= */}
-      {/* 4. SIGNATURE FEATURED BANNER (Always Horizontal — Desktop-style on Mobile & Desktop) */}
+      {/* 8. PROMOTIONAL WHOLESALE CARTON RATES BANNER */}
       {/* ========================================================================= */}
-      <section
-        aria-label="Signature Banner"
-        className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-8 sm:pb-12 omega-banner-container"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="relative w-full rounded-[20px] sm:rounded-[24px] overflow-hidden bg-[#F1C1BD] border border-[#E2B0AC]/80 p-3.5 sm:p-8 lg:p-12 shadow-xl transition-all duration-300 min-h-[192px] sm:min-h-[290px] lg:min-h-[400px] flex flex-row items-center group"
-        >
-          {/* Full-Card Seamless Soft Light-Red Studio Photo Background (All Screens — Horizontal) */}
-          <div className="block absolute inset-0 z-0 pointer-events-none overflow-hidden">
-            <img
-              src={bannerStudioPhoto}
-              alt="OMEGA Hardcover Counter Book 180° Lay-Flat Studio Photo"
-              className="w-full h-full object-cover object-right transition-transform duration-700 group-hover:scale-[1.03]"
-              loading="eager"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(241,193,189,0.92)_0%,rgba(241,193,189,0.78)_44%,rgba(241,193,189,0.22)_55%,transparent_65%)] sm:bg-[linear-gradient(90deg,rgba(186,118,114,0.26)_0%,rgba(210,148,144,0.10)_30%,transparent_46%)]" />
-          </div>
-
-          <div className="relative z-10 w-full flex flex-row items-center justify-between gap-2 sm:gap-6">
-            
-            {/* Left Side (All Screens): Content Block */}
-            <div className="w-[54%] sm:w-[50%] min-w-0 shrink-0 space-y-2 sm:space-y-4 lg:space-y-5 text-left">
-              
-              {/* Headline with Gold Badge */}
-              <div className="space-y-1 sm:space-y-2.5">
-                <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-gradient-to-r from-[#F3D28A] via-[#E9B44C] to-[#B8862B] text-zinc-950 text-[7.5px] sm:text-[10px] font-mono font-black uppercase tracking-wider shadow-xs border-0 whitespace-nowrap">
-                  <span>★</span>
-                  <span>BEST SELLER · QUIRE 3</span>
-                </div>
-                <h2 className="text-[16px] sm:text-3xl lg:text-[42px] font-serif font-bold text-zinc-950 tracking-tight leading-[1.1]">
-                  Counter Book Q3, Hardcover
-                </h2>
-                <p className="text-[9.5px] sm:text-sm lg:text-[15px] text-zinc-800 max-w-md font-sans font-medium leading-[1.35] sm:leading-relaxed">
-                  288 pages of pure 70 GSM archival bond paper. Precision Smyth-sewn binding opens 180° flat, engineered for commercial accountants, schools, and tenders.
-                </p>
-              </div>
-
-              {/* Price & Action Row */}
-              <div className="pt-0.5 sm:pt-2 flex flex-wrap items-center gap-2 sm:gap-3.5">
-                <span className="text-[13.5px] sm:text-2xl lg:text-3xl font-mono font-black text-zinc-950 tabular-nums whitespace-nowrap">
-                  TSh 8,500
-                </span>
-
-                {/* Primary Action Button */}
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.95 }}
-                  type="button"
-                  onClick={handleBannerBuyNow}
-                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-7 sm:py-3 rounded-full bg-[#C92A2A] hover:bg-[#A61E1E] text-white font-mono text-[9px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-md sm:shadow-lg shadow-red-950/25 cursor-pointer whitespace-nowrap"
-                >
-                  <span>BUY NOW</span>
-                  <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 stroke-[2.2]" />
-                </motion.button>
-              </div>
-
-            </div>
-
-            {/* Right Visual Space (All Screens): Seamless Book & 180° Open Spread on Studio Surface */}
-            <div className="w-[46%] sm:w-[50%] shrink-0 pointer-events-none" aria-hidden="true" />
-
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 5. FEATURED NOTEBOOKS & BOOKS */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[var(--bg)] border-t border-[var(--border)] transition-colors duration-200">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-
-          {/* Centered Editorial Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center space-y-2"
-          >
-            <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-[var(--gold)] block">
-              ★ OFFICIAL CATALOGUE
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--text)]">
-              {language === 'sw' ? 'MKUSANYIKO WA VITABU' : 'FEATURED STATIONERY'}
-            </h2>
-            <div className="w-12 h-0.5 bg-[var(--gold)] mx-auto opacity-70" />
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-xl mx-auto pt-1 font-sans">
-              {language === 'sw'
-                ? 'Vitabu na madaftari yenye viwango vya juu vya ubora vinavyopendwa kote Tanzania.'
-                : 'Benchmark ledger books, classroom exercise books and tear-resistant kraft mailers.'}
-            </p>
-          </motion.div>
-
-          {/* shadcn/ui Tabs Style Category Filter Strip */}
-          <div className="w-full overflow-x-auto no-scrollbar py-2 mb-6 sm:mb-8 touch-pan-x">
-            <div className="flex items-center justify-start sm:justify-center min-w-max mx-auto px-4">
-              <div className="inline-flex h-11 items-center justify-center rounded-xl bg-zinc-100 p-1 border border-zinc-200/80 shadow-2xs gap-1">
-                {[
-                  { id: 'all', label: t.allProducts || 'All Products' },
-                  { id: 'counter', label: 'Counter Books' },
-                  { id: 'exercise', label: 'Exercise Books' },
-                  { id: 'bahasha', label: 'Kraft Bahasha' },
-                  { id: 'registers', label: 'Registers' },
-                ].map((tab) => {
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setActiveTab(tab.id as any)}
-                      className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? 'bg-white text-zinc-900 shadow-xs ring-1 ring-black/5'
-                          : 'text-zinc-600 hover:text-zinc-900 hover:bg-white/60'
-                      }`}
-                    >
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#8C7355] mr-2 inline-block shrink-0" />
-                      )}
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Product Cards Grid with Proper Padding & Margins */}
-          <div className="omega-product-grid pt-2">
-            {displayedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-
-          {/* Secondary Button: "View All Products" */}
-          <div className="pt-4 text-center">
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="inline-block">
-              <Link
-                to="/catalog"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)] text-[var(--text)] hover:text-[var(--gold)] text-xs font-mono font-bold tracking-widest uppercase transition-all group shadow-sm"
-              >
-                <span>{language === 'sw' ? 'TAZAMA BIDHAA ZOTE' : 'VIEW ALL PRODUCTS'}</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 stroke-[2]" />
-              </Link>
-            </motion.div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Haikei Organic Wave Transition */}
-      <HaikeiWaveDivider topFill="var(--bg)" fill="var(--surface-1)" />
-
-      {/* ========================================================================= */}
-      {/* 5.5. THE ANATOMY OF AN OMEGA SMYTH-SEWN BOOK (Motion & Watermelon UI) */}
-      {/* ========================================================================= */}
-      <section className="py-16 sm:py-24 bg-[var(--surface-1)] border-b border-[var(--border)] relative overflow-hidden transition-colors duration-200 scroll-mt-24">
-        
-        {/* Haikei Contour Lines for Craftsmanship */}
-        <HaikeiPaperLines opacity={0.05} />
-        <HaikeiBlobGlow color="gold" position="top-left" size="lg" className="opacity-20" />
-
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
-          
-          {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center space-y-2.5 max-w-2xl mx-auto"
-          >
-            <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-[var(--gold)] block">
-              ★ THE OMEGA ENGINEERING STANDARD
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text)]">
-              {language === 'sw'
-                ? 'Muundo wa Ndani wa Daftari la OMEGA'
-                : 'Anatomy of Archival Craftsmanship'}
-            </h2>
-            <div className="w-12 h-0.5 bg-[var(--gold)] mx-auto opacity-70" />
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              {language === 'sw'
-                ? 'Tofauti kati ya daftari linalochakaa haraka na daftari la OMEGA inatokana na vipengele 4 vya kiufundi vilivyobuniwa kudumu miaka kumi.'
-                : 'Engineered from raw greyboard to spine stitching for executives, scholars, and institutional archives across East Africa.'}
-            </p>
-          </motion.div>
-
-          {/* 4 Technical Pillar Cards with Stagger Animation - Icon Left, Text Right */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            
-            {/* Component 1: 1.8mm Greyboard */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.05 }}
-              whileHover={{ y: -4 }}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 hover:border-zinc-300 transition-all shadow-xs flex flex-col justify-between"
-            >
-              <div>
-                {/* Icon Left + Text Right */}
-                <div className="flex items-center gap-3.5 mb-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[var(--red)]/10 border border-[var(--red)]/20 flex items-center justify-center text-[var(--red)] shrink-0 shadow-2xs">
-                    <Layers className="w-5 h-5 stroke-[2]" />
-                  </div>
-                  <div className="min-w-0 text-left">
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-zinc-900 leading-tight">
-                      1.8mm Rigid Greyboard
-                    </h3>
-                  </div>
-                </div>
-
-                <p className="text-xs text-zinc-600 leading-relaxed text-left">
-                  High-caliper dense board with protective matte laminate. Resists tropical humidity, bending, and corner fraying over decades of daily ledger filing.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Component 2: Smyth Thread Spine */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.12 }}
-              whileHover={{ y: -4 }}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 hover:border-zinc-300 transition-all shadow-xs flex flex-col justify-between"
-            >
-              <div>
-                {/* Icon Left + Text Right */}
-                <div className="flex items-center gap-3.5 mb-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[var(--gold)]/10 border border-[var(--gold)]/20 flex items-center justify-center text-[var(--gold)] shrink-0 shadow-2xs">
-                    <BookOpen className="w-5 h-5 stroke-[2]" />
-                  </div>
-                  <div className="min-w-0 text-left">
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-zinc-900 leading-tight">
-                      Smyth Thread Sewing
-                    </h3>
-                  </div>
-                </div>
-
-                <p className="text-xs text-zinc-600 leading-relaxed text-left">
-                  Double-threaded cotton stitching through the fold. Book lays 180° flat naturally on flat desks, with zero risk of leaves detaching like cheap glued books.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Component 3: 70 GSM Bond */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.18 }}
-              whileHover={{ y: -4 }}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 hover:border-zinc-300 transition-all shadow-xs flex flex-col justify-between"
-            >
-              <div>
-                {/* Icon Left + Text Right */}
-                <div className="flex items-center gap-3.5 mb-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[var(--red)]/10 border border-[var(--red)]/20 flex items-center justify-center text-[var(--red)] shrink-0 shadow-2xs">
-                    <Feather className="w-5 h-5 stroke-[2]" />
-                  </div>
-                  <div className="min-w-0 text-left">
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-zinc-900 leading-tight">
-                      70 GSM Bleed-Proof Bond
-                    </h3>
-                  </div>
-                </div>
-
-                <p className="text-xs text-zinc-600 leading-relaxed text-left">
-                  Pure white woodfree bond paper calibrated for high opacity. Fountain pen ink, ballpoints, and highlighters write smoothly without bleed-through or ghosting.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Component 4: NECTA Ruling */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.24 }}
-              whileHover={{ y: -4 }}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 hover:border-zinc-300 transition-all shadow-xs flex flex-col justify-between"
-            >
-              <div>
-                {/* Icon Left + Text Right */}
-                <div className="flex items-center gap-3.5 mb-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[var(--gold)]/10 border border-[var(--gold)]/20 flex items-center justify-center text-[var(--gold)] shrink-0 shadow-2xs">
-                    <FileCheck2 className="w-5 h-5 stroke-[2]" />
-                  </div>
-                  <div className="min-w-0 text-left">
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-zinc-900 leading-tight">
-                      NECTA &amp; Standard Ruling
-                    </h3>
-                  </div>
-                </div>
-
-                <p className="text-xs text-zinc-600 leading-relaxed text-left">
-                  Optically balanced soft cyan feint lines with vibrant red security margin rules, compliant with Tanzanian national school curriculum guidelines.
-                </p>
-              </div>
-            </motion.div>
-
-          </div>
-
-        </div>
-      </section>
-
-
-
-      {/* ========================================================================= */}
-      {/* 7. PROMOTIONAL WHOLESALE CARTON RATES BANNER */}
-      {/* ========================================================================= */}
-      <section className="bg-[var(--surface-2)] text-[var(--text)] border-b border-[var(--border)] py-8 sm:py-12 relative overflow-hidden transition-colors duration-200">
+      <section className="bg-[var(--surface-2)] text-[var(--text)] border-t border-b border-[var(--border)] py-8 sm:py-10 relative overflow-hidden transition-colors duration-200">
         <HaikeiBlobGlow color="red" position="center" size="lg" className="opacity-25" />
 
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            
-            {/* Left: 20% OFF Cartons */}
             <div className="flex items-center gap-4 shrink-0">
               <div className="font-serif font-black text-4xl sm:text-5xl lg:text-6xl text-[var(--red)] tracking-tight leading-none">
                 20<span className="text-xl sm:text-2xl font-sans">%</span>
@@ -1058,7 +1160,6 @@ export const HomePage: React.FC = () => {
               <div className="w-px h-12 bg-[var(--border)] hidden sm:block" />
             </div>
 
-            {/* Center: Editorial Offer Copy */}
             <div className="space-y-1 max-w-xl">
               <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text)] tracking-wide">
                 {language === 'sw'
@@ -1072,7 +1173,6 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            {/* Right: Filled Red CTA Button */}
             <div className="shrink-0">
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
                 <Link
@@ -1083,220 +1183,15 @@ export const HomePage: React.FC = () => {
                 </Link>
               </motion.div>
             </div>
-
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 7.5. B2B VOLUME TIERS & FREIGHT DISPATCH (Watermelon UI Tiers + Motion) */}
+      {/* 10. "LOVED BY OUR CLIENTS" */}
       {/* ========================================================================= */}
-      <section className="py-16 sm:py-24 bg-[var(--bg)] border-b border-[var(--border)] relative overflow-hidden transition-colors duration-200">
-        
-        <HaikeiBlobGlow color="gold" position="bottom-right" size="lg" className="opacity-20" />
-
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
-          
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center space-y-3 max-w-2xl mx-auto"
-          >
-            <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-[var(--gold)] block">
-              ★ INSTITUTIONAL PROCUREMENT
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
-              {language === 'sw'
-                ? 'Viwango vya Bei ya Jumla & Usafirishaji'
-                : 'B2B Wholesale Tiers & Direct Freight'}
-            </h2>
-            <div className="w-12 h-0.5 bg-[var(--gold)] mx-auto opacity-70" />
-            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-              {language === 'sw'
-                ? 'Agiza moja kwa moja kutoka kiwandani kwa katoni au kontena. Tunafanya usafirishaji wa haraka mikoa yote 31 ya Tanzania.'
-                : 'Direct factory pricing tiers for retail bookshops, private academies, corporate offices, and government tenders.'}
-            </p>
-          </motion.div>
-
-          {/* 3 Tier Cards with Motion Hover and Elevate */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            {/* Tier 1: Small Enterprise */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.05 }}
-              whileHover={{ y: -6 }}
-              className="p-7 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/40 transition-colors shadow-sm flex flex-col justify-between space-y-6"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-[10px] font-mono font-bold text-[var(--text-muted)] uppercase">
-                    TIER 1 · STARTER
-                  </span>
-                  <Boxes className="w-5 h-5 text-[var(--text-muted)]" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl font-bold text-[var(--text)]">
-                    Retail &amp; Private Academies
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)] mt-1">
-                    Ideal for individual school terms, stationery shops, and private clinics.
-                  </p>
-                </div>
-                <div className="space-y-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--text)]">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Minimum Order: <strong>1 to 5 Cartons</strong></span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Next-Day Bus Parcel Dispatch</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Standard Factory Wholesale Rates</span>
-                  </div>
-                </div>
-              </div>
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-                <Link
-                  to="/catalog"
-                  className="w-full block py-3 rounded-full bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--gold)] text-center text-xs font-mono font-bold text-[var(--text)] hover:text-[var(--gold)] tracking-wider uppercase transition-colors"
-                >
-                  Browse Standard Cartons
-                </Link>
-              </motion.div>
-            </motion.div>
-
-            {/* Tier 2: Wholesale Stockist (Recommended) */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.12 }}
-              whileHover={{ y: -8 }}
-              className="p-7 rounded-2xl bg-[var(--surface-1)] border-2 border-[var(--gold)] shadow-xl relative flex flex-col justify-between space-y-6"
-            >
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-full bg-[var(--gold)] text-black text-[10px] font-mono font-black uppercase tracking-wider shadow-sm">
-                MOST POPULAR
-              </div>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[var(--gold)]/10 border border-[var(--gold)]/30 text-[10px] font-mono font-bold text-[var(--gold)] uppercase">
-                    TIER 2 · STOCKIST
-                  </span>
-                  <Award className="w-5 h-5 text-[var(--gold)]" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl font-bold text-[var(--text)]">
-                    Regional Wholesale Stockists
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)] mt-1">
-                    Supplying districts, secondary schools, universities, and commercial suppliers.
-                  </p>
-                </div>
-                <div className="space-y-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--text)]">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Volume: <strong>6 to 40 Cartons</strong></span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span><strong>15% Additional Volume Discount</strong></span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Free Waybill Insurance to Kariakoo &amp; Upcountry</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Priority Production Reservation</span>
-                  </div>
-                </div>
-              </div>
-              <motion.a
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                href="https://wa.me/255624265480?text=Habari%20OMEGA%2C%20ninaomba%20bei%20za%20jumla%20za%20katoni%206%2B%20(Tier%202%20Stockist)."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-full bg-[var(--red)] hover:bg-[var(--red-hover)] text-center text-xs font-mono font-bold text-white tracking-wider uppercase transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Instant WhatsApp RFQ</span>
-              </motion.a>
-            </motion.div>
-
-            {/* Tier 3: Institutional Tenders */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.18 }}
-              whileHover={{ y: -6 }}
-              className="p-7 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/40 transition-colors shadow-sm flex flex-col justify-between space-y-6"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-[10px] font-mono font-bold text-[var(--text-muted)] uppercase">
-                    TIER 3 · ENTERPRISE
-                  </span>
-                  <Building2 className="w-5 h-5 text-[var(--text-muted)]" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl font-bold text-[var(--text)]">
-                    National Tenders &amp; Gov
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)] mt-1">
-                    Ministries, multinational banks, NGOs, and national examination councils.
-                  </p>
-                </div>
-                <div className="space-y-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--text)]">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Volume: <strong>40+ Cartons / Container</strong></span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Custom School Crest Foil Stamping</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>TRA EFD Fiscal Tax Invoices Provided</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                    <span>Dedicated Pallet Truck Logistics</span>
-                  </div>
-                </div>
-              </div>
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-                <Link
-                  to="/school-tenders"
-                  className="w-full block py-3 rounded-full bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--gold)] text-center text-xs font-mono font-bold text-[var(--text)] hover:text-[var(--gold)] tracking-wider uppercase transition-colors"
-                >
-                  Inquire Tender Desk
-                </Link>
-              </motion.div>
-            </motion.div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 8. "LOVED BY OUR CLIENTS" */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[var(--bg)] border-b border-[var(--border)] transition-colors duration-200">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-
-          {/* Header */}
+      <section className="py-12 sm:py-16 bg-[var(--bg)] border-b border-[var(--border)] transition-colors duration-200">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1307,23 +1202,20 @@ export const HomePage: React.FC = () => {
             <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-[var(--gold)] block">
               ★ CLIENT TESTIMONIALS
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--text)]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
               {language === 'sw' ? 'WATEJA WETU WANASEMAJE' : 'LOVED BY OUR CLIENTS'}
             </h2>
             <div className="w-12 h-0.5 bg-[var(--gold)] mx-auto opacity-70" />
           </motion.div>
 
-          {/* 3 Review Cards with Motion Entrance */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            
-            {/* Review 1 */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: 0.05 }}
               whileHover={{ y: -4 }}
-              className="p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/40 space-y-4 flex flex-col justify-between transition-colors shadow-sm"
+              className="p-6 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/40 space-y-4 flex flex-col justify-between transition-colors shadow-sm"
             >
               <div className="pb-3.5 border-b border-[var(--border)] flex items-center justify-between gap-3 text-left">
                 <div className="flex items-center gap-3 min-w-0">
@@ -1344,18 +1236,18 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text)] italic leading-relaxed font-sans text-left">
-                “Daftari la OMEGA Quire 3 lina karatasi ngumu sana na jalada lisilopinda. Linanisaidia sana kwenye mahesabu ya kila mwezi bila wino kupenya kabisa.”
+                “Daftari la OMEGA Quire 3 lina karatasi ngumu sana na jalada lisilopinda. Linanisaidia
+                sana kwenye mahesabu ya kila mwezi bila wino kupenya kabisa.”
               </p>
             </motion.div>
 
-            {/* Review 2 */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: 0.12 }}
               whileHover={{ y: -4 }}
-              className="p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/40 space-y-4 flex flex-col justify-between transition-colors shadow-sm"
+              className="p-6 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/40 space-y-4 flex flex-col justify-between transition-colors shadow-sm"
             >
               <div className="pb-3.5 border-b border-[var(--border)] flex items-center justify-between gap-3 text-left">
                 <div className="flex items-center gap-3 min-w-0">
@@ -1376,18 +1268,18 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text)] italic leading-relaxed font-sans text-left">
-                “The Smyth-sewn binding of OMEGA exercise books is truly unmatched. Our secondary school orders 200-page single line books every term without fail.”
+                “The Smyth-sewn binding of OMEGA exercise books is truly unmatched. Our secondary
+                school orders 200-page single line books every term without fail.”
               </p>
             </motion.div>
 
-            {/* Review 3 */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: 0.18 }}
               whileHover={{ y: -4 }}
-              className="p-6 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/40 space-y-4 flex flex-col justify-between transition-colors shadow-sm"
+              className="p-6 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/40 space-y-4 flex flex-col justify-between transition-colors shadow-sm"
             >
               <div className="pb-3.5 border-b border-[var(--border)] flex items-center justify-between gap-3 text-left">
                 <div className="flex items-center gap-3 min-w-0">
@@ -1408,37 +1300,32 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text)] italic leading-relaxed font-sans text-left">
-                “Fast bus parcel dispatch to Mwanza! The kraft envelopes and ruled reams arrived safely packed in OMEGA branded cartons within 24 hours.”
+                “Fast bus parcel dispatch to Mwanza! The kraft envelopes and ruled reams arrived
+                safely packed in OMEGA branded cartons within 24 hours.”
               </p>
             </motion.div>
-
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 9. VIP CONCIERGE & PRICE ALERTS */}
+      {/* 11. VIP CONCIERGE & PRICE ALERTS */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[var(--surface-1)] text-[var(--text)] relative overflow-hidden transition-colors duration-200">
-        
+      <section className="py-12 sm:py-16 bg-[var(--surface-1)] text-[var(--text)] relative overflow-hidden transition-colors duration-200">
         <HaikeiBlobGlow color="red" position="top-right" size="lg" className="opacity-25" />
 
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl mx-auto text-center space-y-4">
-            
-            {/* Headline */}
-            <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[var(--text)] tracking-tight">
+            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[var(--text)] tracking-tight">
               {language === 'sw' ? 'Ungana na OMEGA Stationery' : 'Connect with OMEGA Stationery'}
             </h2>
 
-            {/* Description */}
             <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-lg mx-auto leading-relaxed font-sans">
               {language === 'sw'
                 ? 'Pata taarifa za bei mpya za jumla, katalogi ya 2026 na ofa maalum za vifaa vya shule na ofisi.'
                 : 'Receive official 2026 wholesale catalogs, bulk school tender announcements, and factory-direct price updates.'}
             </p>
 
-            {/* Form with ONE filled red button */}
             {newsletterSubmitted ? (
               <div className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium mt-3">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -1466,7 +1353,11 @@ export const HomePage: React.FC = () => {
                     required
                     value={newsletterContact}
                     onChange={(e) => setNewsletterContact(e.target.value)}
-                    placeholder={language === 'sw' ? 'Weka namba au barua pepe...' : 'Enter your email or phone number...'}
+                    placeholder={
+                      language === 'sw'
+                        ? 'Weka namba au barua pepe...'
+                        : 'Enter your email or phone number...'
+                    }
                     className="w-full pl-11 pr-4 py-3 rounded-full text-xs sm:text-sm bg-[var(--surface-2)] text-[var(--text)] placeholder:text-[var(--text-muted)] border border-[var(--border)] focus:outline-none focus:border-[var(--gold)] focus:ring-1 focus:ring-[var(--gold)] transition-all font-sans"
                   />
                 </div>
@@ -1482,7 +1373,6 @@ export const HomePage: React.FC = () => {
               </form>
             )}
 
-            {/* Bottom Guarantee Indicators */}
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-3 text-[11px] font-mono text-[var(--text-muted)]">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[var(--gold)] stroke-[2]" />
@@ -1494,14 +1384,11 @@ export const HomePage: React.FC = () => {
                 <span>Instant 2026 Price Catalog</span>
               </span>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* Haikei Wave to Footer */}
       <HaikeiWaveDivider topFill="var(--surface-1)" fill="var(--bg)" />
-
     </div>
   );
 };

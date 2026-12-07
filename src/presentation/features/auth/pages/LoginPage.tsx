@@ -16,6 +16,7 @@ import {
 import { useStore } from '@/context/StoreContext';
 import { useAuthStore, isUserAdmin } from '@/application/state/useAuthStore';
 import { SEOHead } from '@/components/SEOHead';
+import { AppSpotlightCard } from '@/components/ui/ReactBitsAppUI';
 
 export const LoginPage: React.FC = () => {
   const { currentUser, login, loginWithGoogle, isBackendOnline } = useStore();
@@ -143,8 +144,11 @@ export const LoginPage: React.FC = () => {
       />
 
       <div className="max-w-lg w-full">
-        {/* Main Card */}
-        <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--border)] shadow-xl overflow-hidden">
+        {/* Main Card with ReactBits Pro Spotlight Surface */}
+        <AppSpotlightCard
+          spotlightColor="rgba(184, 134, 43, 0.12)"
+          className="bg-[var(--surface-1)] rounded-2xl border border-[var(--border)] shadow-xl"
+        >
           {/* Card Header */}
           <div className="bg-[var(--surface-2)] text-[var(--text)] p-6 sm:p-8 border-b border-[var(--border)]">
             <div className="flex items-center justify-between">
@@ -164,10 +168,9 @@ export const LoginPage: React.FC = () => {
               Access order tracking, commercial invoices, and wholesale stationery discounts.
             </p>
 
-            {/* Backend connection status pill */}
-            <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-[var(--surface-1)] border border-[var(--border)] text-[var(--text-muted)]">
-              <span className={`w-2 h-2 rounded-full ${isBackendOnline ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-              <span>{isBackendOnline ? 'MongoDB Atlas Backend: Online' : 'Local Resilient Session Active'}</span>
+            {/* Session Mode Label */}
+            <div className="mt-3 text-[11px] font-mono text-[var(--text-muted)]">
+              {isBackendOnline ? 'Live Account Sync Enabled' : 'Standard Session Mode'}
             </div>
           </div>
 
@@ -307,7 +310,7 @@ export const LoginPage: React.FC = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </AppSpotlightCard>
       </div>
     </div>
   );

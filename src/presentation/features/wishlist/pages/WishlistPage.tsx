@@ -7,6 +7,7 @@ import { SEOHead } from '@/components/SEOHead';
 import { TRANSLATIONS } from '@/data/translations';
 import { ProductImage } from '@/components/ProductImage';
 import { ProductCard } from '@/components/ProductCard';
+import { AppEmptyState } from '@/components/ui/ReactBitsAppUI';
 
 export const WishlistPage: React.FC = () => {
   const {
@@ -91,23 +92,22 @@ export const WishlistPage: React.FC = () => {
       {/* Main Content Grid */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {wishlistedProducts.length === 0 ? (
-          <div className="bg-[var(--surface-1)] border border-[var(--border)] rounded-2xl p-10 sm:p-14 text-center max-w-lg mx-auto space-y-4 shadow-xl my-6">
-            <div className="w-16 h-16 rounded-2xl bg-[var(--surface-2)] text-[var(--red)] flex items-center justify-center mx-auto border border-[var(--border)]">
-              <Heart className="w-8 h-8 stroke-[1.5]" />
-            </div>
-            <h2 className="text-xl font-bold text-[var(--text)] font-heading">Your wishlist is currently empty</h2>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
-              Browse our authentic factory catalog and tap the heart icon on any notebook, counter book, or envelope to save it here.
-            </p>
-            <div className="pt-3">
-              <Link
-                to="/catalog"
-                className="px-6 py-3 rounded-full bg-[var(--red)] hover:opacity-90 text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Browse Master Catalog</span>
-              </Link>
-            </div>
+          <div className="max-w-xl mx-auto my-6">
+            <AppEmptyState
+              icon={<Heart className="w-8 h-8 stroke-[1.6] text-[var(--red)]" />}
+              eyebrow="SAVED WISHLIST"
+              title="Your wishlist is currently empty"
+              description="Browse our authentic factory catalog and tap the heart icon on any notebook, counter book, or envelope to save it here."
+              primaryAction={
+                <Link
+                  to="/catalog"
+                  className="px-6 py-3 rounded-full bg-[var(--red)] hover:opacity-90 text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Browse Master Catalog</span>
+                </Link>
+              }
+            />
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">

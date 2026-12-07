@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { SEOHead } from '@/components/SEOHead';
+import { AppSpotlightCard, AppSegmentedTabs } from '@/components/ui/ReactBitsAppUI';
 
 export const ShippingGuidePage: React.FC = () => {
   const { language } = useStore();
@@ -95,29 +96,49 @@ export const ShippingGuidePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2">
-              <span className="text-xs font-mono font-bold text-[var(--red)]">STEP 01</span>
-              <h3 className="font-heading font-bold text-sm text-[var(--text)]">Packing &amp; Strapping</h3>
-              <p className="text-xs text-[var(--text-muted)]">Cartons are wrapped in waterproof protective tape with bold consignee labeling.</p>
-            </div>
+            <AppSpotlightCard
+              spotlightColor="rgba(184, 134, 43, 0.14)"
+              className="rounded-2xl bg-[var(--surface-2)]/85 border border-[var(--border)]"
+            >
+              <div className="p-5 space-y-2">
+                <span className="text-xs font-mono font-bold text-[var(--red)]">STEP 01</span>
+                <h3 className="font-heading font-bold text-sm text-[var(--text)]">Packing &amp; Strapping</h3>
+                <p className="text-xs text-[var(--text-muted)]">Cartons are wrapped in waterproof protective tape with bold consignee labeling.</p>
+              </div>
+            </AppSpotlightCard>
 
-            <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2">
-              <span className="text-xs font-mono font-bold text-[var(--red)]">STEP 02</span>
-              <h3 className="font-heading font-bold text-sm text-[var(--text)]">Bus Terminal Drop-off</h3>
-              <p className="text-xs text-[var(--text-muted)]">Delivered directly to Shabiby, BM Coach, Abood, or New Force dispatch offices.</p>
-            </div>
+            <AppSpotlightCard
+              spotlightColor="rgba(184, 134, 43, 0.14)"
+              className="rounded-2xl bg-[var(--surface-2)]/85 border border-[var(--border)]"
+            >
+              <div className="p-5 space-y-2">
+                <span className="text-xs font-mono font-bold text-[var(--red)]">STEP 02</span>
+                <h3 className="font-heading font-bold text-sm text-[var(--text)]">Bus Terminal Drop-off</h3>
+                <p className="text-xs text-[var(--text-muted)]">Delivered directly to Shabiby, BM Coach, Abood, or New Force dispatch offices.</p>
+              </div>
+            </AppSpotlightCard>
 
-            <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2">
-              <span className="text-xs font-mono font-bold text-[var(--red)]">STEP 03</span>
-              <h3 className="font-heading font-bold text-sm text-[var(--text)]">Waybill Photo on WhatsApp</h3>
-              <p className="text-xs text-[var(--text-muted)]">You receive instant photo proof of the bus parcel receipt and tracking code.</p>
-            </div>
+            <AppSpotlightCard
+              spotlightColor="rgba(184, 134, 43, 0.14)"
+              className="rounded-2xl bg-[var(--surface-2)]/85 border border-[var(--border)]"
+            >
+              <div className="p-5 space-y-2">
+                <span className="text-xs font-mono font-bold text-[var(--red)]">STEP 03</span>
+                <h3 className="font-heading font-bold text-sm text-[var(--text)]">Waybill Photo on WhatsApp</h3>
+                <p className="text-xs text-[var(--text-muted)]">You receive instant photo proof of the bus parcel receipt and tracking code.</p>
+              </div>
+            </AppSpotlightCard>
 
-            <div className="p-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2">
-              <span className="text-xs font-mono font-bold text-[var(--red)]">STEP 04</span>
-              <h3 className="font-heading font-bold text-sm text-[var(--text)]">Collection at Terminal</h3>
-              <p className="text-xs text-[var(--text-muted)]">Present your ID and SMS tracking number at your town's bus office to claim your parcel.</p>
-            </div>
+            <AppSpotlightCard
+              spotlightColor="rgba(184, 134, 43, 0.14)"
+              className="rounded-2xl bg-[var(--surface-2)]/85 border border-[var(--border)]"
+            >
+              <div className="p-5 space-y-2">
+                <span className="text-xs font-mono font-bold text-[var(--red)]">STEP 04</span>
+                <h3 className="font-heading font-bold text-sm text-[var(--text)]">Collection at Terminal</h3>
+                <p className="text-xs text-[var(--text-muted)]">Present your ID and SMS tracking number at your town's bus office to claim your parcel.</p>
+              </div>
+            </AppSpotlightCard>
           </div>
         </div>
       </section>
@@ -149,63 +170,59 @@ export const ShippingGuidePage: React.FC = () => {
           </div>
 
           {/* Zone Filters */}
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'all', label: 'All Regions' },
-              { id: 'lake', label: 'Lake Zone' },
-              { id: 'northern', label: 'Northern Zone' },
-              { id: 'highlands', label: 'Southern Highlands' },
-              { id: 'coastal', label: 'Coastal Zone' },
-              { id: 'central', label: 'Central Zone' },
-              { id: 'western', label: 'Western Zone' },
-              { id: 'islands', label: 'Zanzibar' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setSelectedZone(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  selectedZone === tab.id
-                    ? 'bg-[var(--surface-1)] text-[var(--gold)] border border-[var(--gold)]/40 shadow-xs'
-                    : 'bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border)] hover:text-[var(--text)]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="overflow-x-auto pb-1">
+            <AppSegmentedTabs
+              layoutId="shipping-zone-tabs"
+              size="sm"
+              value={selectedZone}
+              onChange={(next) => setSelectedZone(next)}
+              items={[
+                { id: 'all', label: 'All Regions' },
+                { id: 'lake', label: 'Lake Zone' },
+                { id: 'northern', label: 'Northern Zone' },
+                { id: 'highlands', label: 'Southern Highlands' },
+                { id: 'coastal', label: 'Coastal Zone' },
+                { id: 'central', label: 'Central Zone' },
+                { id: 'western', label: 'Western Zone' },
+                { id: 'islands', label: 'Zanzibar' },
+              ]}
+            />
           </div>
 
           {/* Table / Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredRegions.map((region, idx) => (
-              <div
+              <AppSpotlightCard
                 key={idx}
-                className="p-5 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-[var(--gold)]/50 transition-all space-y-3 shadow-xs"
+                spotlightColor="rgba(184, 134, 43, 0.12)"
+                className="rounded-2xl bg-[var(--surface-1)]/92 backdrop-blur-md border border-[var(--border)] hover:border-[var(--gold)]/50 transition-all shadow-xs"
               >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-heading font-bold text-base text-[var(--text)]">
-                    {region.name}
-                  </h3>
-                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)]">
-                    {region.zone}
-                  </span>
-                </div>
+                <div className="p-5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-heading font-bold text-base text-[var(--text)]">
+                      {region.name}
+                    </h3>
+                    <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)]">
+                      {region.zone}
+                    </span>
+                  </div>
 
-                <div className="space-y-1.5 text-xs text-[var(--text-muted)]">
-                  <div className="flex items-start gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[var(--red)] shrink-0 mt-0.5" />
-                    <span className="leading-snug">{region.terminal}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Truck className="w-3.5 h-3.5 text-[var(--text)] shrink-0" />
-                    <span>{region.buses}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                    <span className="font-semibold text-emerald-500">{region.transit}</span>
+                  <div className="space-y-1.5 text-xs text-[var(--text-muted)]">
+                    <div className="flex items-start gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[var(--red)] shrink-0 mt-0.5" />
+                      <span className="leading-snug">{region.terminal}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Truck className="w-3.5 h-3.5 text-[var(--text)] shrink-0" />
+                      <span>{region.buses}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <span className="font-semibold text-emerald-500 tabular-nums">{region.transit}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </AppSpotlightCard>
             ))}
           </div>
         </div>

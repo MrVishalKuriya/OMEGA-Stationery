@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Filter, RotateCcw, X, Check } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 
 interface FilterOption {
   id: string;
@@ -67,6 +68,17 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
   currency,
   language,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isMobileOpen || !onCloseMobile) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseMobile();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMobileOpen, onCloseMobile]);
+
   const content = (
     <div className="space-y-6">
       {/* Header */}
@@ -247,25 +259,55 @@ export const CatalogFilterSidebar: React.FC<CatalogFilterSidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 bg-[var(--surface-1)] p-5 rounded-2xl border border-[var(--border)] shadow-xs h-fit sticky top-24 transition-colors duration-200">
+      <aside className="hidden lg:block w-64 shrink-0 bg-[var(--surface-1)]/92 backdrop-blur-xl p-5 rounded-2xl border border-[var(--border)] shadow-sm h-fit sticky top-24 transition-colors duration-200">
         {content}
       </aside>
 
-      {/* Mobile Drawer Modal */}
-      {isMobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={onCloseMobile} />
-          <div className="relative ml-auto w-full max-w-xs bg-[var(--surface-1)] text-[var(--text)] h-full p-5 shadow-2xl overflow-y-auto z-10 border-l border-[var(--border)]">
-            <div className="flex justify-between items-center pb-4 mb-4 border-b border-[var(--border)]">
-              <span className="font-heading font-bold text-base text-[var(--text)]">Filter Catalog</span>
-              <button type="button" onClick={onCloseMobile} className="p-1 rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-2)]">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            {content}
-          </div>
-        </div>
-      )}
+      {/* Mobile Filter Drawer (React Bits Pro Spring Slide-Over) */}
+      <AnimatePresence>
+        {isMobileOpen && (
+          <motion.div
+            key="catalog-filter-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter Catalog"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex lg:hidden"
+          >
+            <div
+              className="fixed inset-0 bg-black/55 backdrop-blur-sm"
+              onClick={onCloseMobile}
+            />
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 0 } : { x: '100%' }}
+              animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { x: '100%' }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0.15 }
+                  : { type: 'spring', stiffness: 360, damping: 34 }
+              }
+              className="relative ml-auto w-full max-w-xs bg-[var(--surface-1)]/96 backdrop-blur-2xl text-[var(--text)] h-full p-5 shadow-2xl overflow-y-auto z-10 border-l border-[var(--border)]"
+            >
+              <div className="flex justify-between items-center pb-4 mb-4 border-b border-[var(--border)]">
+                <span className="font-heading font-bold text-base text-[var(--text)]">Filter Catalog</span>
+                <button
+                  type="button"
+                  onClick={onCloseMobile}
+                  aria-label="Close filters"
+                  className="p-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              {content}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

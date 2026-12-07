@@ -38,11 +38,11 @@ html.light {
   --whatsapp: #25D366;
   --whatsapp-hover: #16a34a;
 
-  /* Architectural Radii (Fluid with clamp() and min()/max()) */
-  --radius-sm: clamp(8px, 1vw, 12px);
-  --radius-md: clamp(12px, 1.5vw, 16px);
-  --radius-card: clamp(16px, min(2.2vw, 22px), 22px);
-  --radius-hero: clamp(20px, min(3vw, 30px), 30px);
+  /* Architectural Radii (Reduced crisp card border-radius) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-card: 8px;
+  --radius-hero: 10px;
   --radius-pill: 999px;
 
   /* Fluid Typography & Text Sizing Tokens using clamp() */
@@ -244,7 +244,7 @@ textarea,
 @container product-card (max-width: 190px) {
   .omega-card-inner {
     padding: clamp(0.65rem, 3.5cqi, 0.8rem);
-    border-radius: clamp(14px, 7cqi, 18px);
+    border-radius: 6px;
   }
   .omega-card-title {
     font-size: clamp(0.76rem, 4.2cqi, 0.82rem);
@@ -256,7 +256,7 @@ textarea,
   .omega-card-bag-btn {
     width: 2.1rem;
     height: 2.1rem;
-    border-radius: clamp(8px, 4.5cqi, 10px);
+    border-radius: 6px;
   }
 }
 
@@ -275,7 +275,7 @@ textarea,
   .omega-card-bag-btn {
     width: 2.35rem;
     height: 2.35rem;
-    border-radius: clamp(10px, 4cqi, 12px);
+    border-radius: 6px;
   }
 }
 

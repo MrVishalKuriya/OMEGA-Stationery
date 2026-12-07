@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { SEOHead } from '@/components/SEOHead';
+import { AppSpotlightCard, AppSegmentedTabs } from '@/components/ui/ReactBitsAppUI';
 
 export const RegisterPage: React.FC = () => {
   const { register, isBackendOnline } = useStore();
@@ -92,9 +93,12 @@ export const RegisterPage: React.FC = () => {
 
       <div className="max-w-xl w-full">
         {/* Main Registration Card */}
-        <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--border)] shadow-xl overflow-hidden">
+        <AppSpotlightCard
+          spotlightColor="rgba(184, 134, 43, 0.14)"
+          className="bg-[var(--surface-1)]/94 backdrop-blur-xl rounded-2xl border border-[var(--border)] shadow-xl"
+        >
           {/* Header */}
-          <div className="bg-[var(--surface-2)] text-[var(--text)] p-6 sm:p-8 border-b border-[var(--border)]">
+          <div className="bg-[var(--surface-2)]/85 text-[var(--text)] p-6 sm:p-8 border-b border-[var(--border)]">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-[11px] font-mono tracking-widest text-[var(--gold)] uppercase font-bold">
@@ -104,7 +108,7 @@ export const RegisterPage: React.FC = () => {
                   Join OMEGA Stationery
                 </h1>
               </div>
-              <div className="w-12 h-12 rounded-full bg-[var(--surface-1)] flex items-center justify-center text-[var(--gold)] border border-[var(--border)]">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-1)] flex items-center justify-center text-[var(--gold)] border border-[var(--gold)]/30 shadow-xs">
                 <UserPlus className="w-6 h-6" />
               </div>
             </div>
@@ -112,65 +116,50 @@ export const RegisterPage: React.FC = () => {
               Select your account type below to receive tailored commercial discounts, tax receipts, and order tracking.
             </p>
 
-            {/* Backend connection status pill */}
-            <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-[var(--surface-1)] border border-[var(--border)] text-[var(--text-muted)]">
-              <span className={`w-2 h-2 rounded-full ${isBackendOnline ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+            {/* Backend connection status badge */}
+            <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-mono font-medium bg-[var(--surface-1)] border border-[var(--border)] text-[var(--text-muted)]">
+              <CheckCircle2 className={`w-3 h-3 ${isBackendOnline ? 'text-emerald-500' : 'text-amber-500'}`} />
               <span>{isBackendOnline ? 'MongoDB Account Sync: Ready' : 'Instant Resilient Local Storage'}</span>
             </div>
           </div>
 
           <div className="p-6 sm:p-8 space-y-5">
             {/* Account Type Selector */}
-            <div>
-              <label className="block text-xs font-bold text-[var(--text)] mb-2 uppercase tracking-wider font-mono">
+            <div className="space-y-2.5">
+              <label className="block text-xs font-bold text-[var(--text)] uppercase tracking-wider font-mono">
                 1. Select Account Category
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {/* Individual */}
-                <button
-                  type="button"
-                  onClick={() => setAccountType('individual')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                    accountType === 'individual'
-                      ? 'border-[var(--red)] bg-[var(--surface-2)] shadow-xs ring-1 ring-[var(--red)]'
-                      : 'border-[var(--border)] hover:border-[var(--gold)] bg-[var(--surface-2)]/60'
-                  }`}
-                >
-                  <ShoppingBag className={`w-5 h-5 mb-1.5 ${accountType === 'individual' ? 'text-[var(--red)]' : 'text-[var(--text-muted)]'}`} />
-                  <div className="font-bold text-xs text-[var(--text)]">Individual</div>
-                  <div className="text-[10px] text-[var(--text-muted)] mt-0.5">Personal &amp; Retail</div>
-                </button>
-
-                {/* Wholesale */}
-                <button
-                  type="button"
-                  onClick={() => setAccountType('wholesale')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                    accountType === 'wholesale'
-                      ? 'border-[var(--red)] bg-[var(--surface-2)] shadow-xs ring-1 ring-[var(--red)]'
-                      : 'border-[var(--border)] hover:border-[var(--gold)] bg-[var(--surface-2)]/60'
-                  }`}
-                >
-                  <Building2 className={`w-5 h-5 mb-1.5 ${accountType === 'wholesale' ? 'text-[var(--red)]' : 'text-[var(--text-muted)]'}`} />
-                  <div className="font-bold text-xs text-[var(--text)]">Wholesale</div>
-                  <div className="text-[10px] text-[var(--text-muted)] mt-0.5">Bulk / Corporate</div>
-                </button>
-
-                {/* School */}
-                <button
-                  type="button"
-                  onClick={() => setAccountType('school')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                    accountType === 'school'
-                      ? 'border-[var(--red)] bg-[var(--surface-2)] shadow-xs ring-1 ring-[var(--red)]'
-                      : 'border-[var(--border)] hover:border-[var(--gold)] bg-[var(--surface-2)]/60'
-                  }`}
-                >
-                  <GraduationCap className={`w-5 h-5 mb-1.5 ${accountType === 'school' ? 'text-[var(--red)]' : 'text-[var(--text-muted)]'}`} />
-                  <div className="font-bold text-xs text-[var(--text)]">School / Inst.</div>
-                  <div className="text-[10px] text-[var(--text-muted)] mt-0.5">Educational Quotas</div>
-                </button>
-              </div>
+              <AppSegmentedTabs
+                layoutId="register-account-type"
+                fullWidth
+                variant="crimson"
+                value={accountType}
+                onChange={(next) => setAccountType(next)}
+                items={[
+                  {
+                    id: 'individual',
+                    label: 'Individual',
+                    icon: <ShoppingBag className="w-3.5 h-3.5" />,
+                  },
+                  {
+                    id: 'wholesale',
+                    label: 'Wholesale',
+                    icon: <Building2 className="w-3.5 h-3.5" />,
+                  },
+                  {
+                    id: 'school',
+                    label: 'School / Inst.',
+                    icon: <GraduationCap className="w-3.5 h-3.5" />,
+                  },
+                ]}
+              />
+              <p className="text-[11px] text-[var(--text-muted)] font-mono">
+                {accountType === 'individual'
+                  ? 'Personal & Retail'
+                  : accountType === 'wholesale'
+                  ? 'Bulk / Corporate'
+                  : 'Educational Quotas'}
+              </p>
             </div>
 
             {/* Error Message */}
@@ -348,7 +337,7 @@ export const RegisterPage: React.FC = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </AppSpotlightCard>
       </div>
     </div>
   );

@@ -12,6 +12,7 @@ import {
   ArrowLeftRight,
   Sparkles,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import {
   getRecentSearches,
   addRecentSearch,
@@ -317,31 +318,47 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
             )}
           </button>
 
-          {/* View Mode Toggle */}
+          {/* ReactBits Pro Segmented View Mode Toggle */}
           <div className="flex items-center bg-[var(--surface-2)] p-1 rounded-xl border border-[var(--border)] shadow-2xs">
             <button
               type="button"
               onClick={() => onViewModeChange('grid')}
               aria-label="Grid View"
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+              aria-pressed={viewMode === 'grid'}
+              className={`relative p-1.5 rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-[var(--surface-1)] shadow-xs text-[var(--red)] font-bold'
+                  ? 'text-[var(--red)] font-bold'
                   : 'text-[var(--text-muted)] hover:text-[var(--text)]'
               }`}
             >
-              <LayoutGrid className="w-4 h-4" />
+              {viewMode === 'grid' && (
+                <motion.span
+                  layoutId="catalog-view-mode-pill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                  className="absolute inset-0 rounded-lg bg-[var(--surface-1)] shadow-xs border border-[var(--border)]/60"
+                />
+              )}
+              <LayoutGrid className="w-4 h-4 relative z-10" />
             </button>
             <button
               type="button"
               onClick={() => onViewModeChange('list')}
               aria-label="List View"
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+              aria-pressed={viewMode === 'list'}
+              className={`relative p-1.5 rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-[var(--surface-1)] shadow-xs text-[var(--red)] font-bold'
+                  ? 'text-[var(--red)] font-bold'
                   : 'text-[var(--text-muted)] hover:text-[var(--text)]'
               }`}
             >
-              <List className="w-4 h-4" />
+              {viewMode === 'list' && (
+                <motion.span
+                  layoutId="catalog-view-mode-pill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                  className="absolute inset-0 rounded-lg bg-[var(--surface-1)] shadow-xs border border-[var(--border)]/60"
+                />
+              )}
+              <List className="w-4 h-4 relative z-10" />
             </button>
           </div>
         </div>

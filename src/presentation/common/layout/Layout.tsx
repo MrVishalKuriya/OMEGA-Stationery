@@ -3,16 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   X,
   CheckCircle2,
-  Truck,
   ShieldCheck,
   Tag,
   MessageCircle,
   ArrowUp,
-  MapPin,
   Phone,
   WifiOff,
   Mail,
-  Clock,
   Building2,
   ArrowUpRight,
 } from 'lucide-react';
@@ -24,7 +21,6 @@ import { AuthModal } from '@/presentation/features/auth';
 import { CookieBanner } from '../components/CookieBanner';
 import { BackendStatusModal } from '../components/BackendStatusModal';
 import { Navbar } from './navbar';
-import { BrandLogo } from '@/components/BrandLogo';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
@@ -172,219 +168,548 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       </main>
 
       {/* ========================================================================= */}
-      {/* FOOTER SECTION: Slim Icon Strip + Surface-1 Card with Gold Hairline */}
+      {/* FLIPKART-STYLE EDITORIAL & FAQ DIRECTORY + DARK 6-COLUMN E-COMMERCE FOOTER */}
       {/* ========================================================================= */}
-      <footer className="w-full max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pb-32 sm:pb-24 pt-8 space-y-6">
-        
-        {/* Slim Icon Strip */}
-        <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--border)] p-4 sm:p-6 shadow-xs">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
-            
-            {/* 1. Delivery */}
-            <div className="flex items-center gap-3 pt-2 sm:pt-0 sm:px-4">
-              <div className="w-10 h-10 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--red)] shrink-0">
-                <Truck size={18} strokeWidth={2} />
-              </div>
-              <div className="text-left">
-                <h4 className="text-xs font-bold text-[var(--text)] font-sans">Fast Delivery</h4>
-                <p className="text-[10.5px] text-[var(--text-muted)] font-mono">All 31 regions in Tanzania</p>
-              </div>
-            </div>
-
-            {/* 2. Quality */}
-            <div className="flex items-center gap-3 pt-2 sm:pt-0 sm:px-4">
-              <div className="w-10 h-10 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--gold)] shrink-0">
-                <ShieldCheck size={18} strokeWidth={2} />
-              </div>
-              <div className="text-left">
-                <h4 className="text-xs font-bold text-[var(--text)] font-sans">100% Quality</h4>
-                <p className="text-[10.5px] text-[var(--text-muted)] font-mono">70 GSM bleed-proof bond</p>
+      <footer className="w-full mt-8 font-sans">
+        {location.pathname !== '/' && (
+          <>
+            {/* 1. Storefront Editorial Intro Strip */}
+            <div className="w-full bg-[#F5F5F5] border-t border-b border-zinc-200/90 py-5 px-4 sm:px-6 lg:px-8 text-left">
+              <div className="max-w-[1360px] mx-auto text-[11.5px] sm:text-xs text-zinc-600 leading-relaxed">
+                <p>
+                  Thanks to <strong className="text-zinc-800 font-bold">OMEGA Stationery Tanzania&apos;s</strong> official online factory storefront, schools, wholesale stationers, corporate accountants, and families across all 31 regions no longer have to rely on middlemen for authentic stationery procurement. You can use your desktop or mobile phone to browse all available{' '}
+                  <strong className="text-zinc-800 font-bold">Smyth-sewn Counter Books (Quire 2, Quire 3, Quire 4)</strong>,{' '}
+                  <strong className="text-zinc-800 font-bold">Classroom Exercise Books (32P to 200P)</strong>,{' '}
+                  <strong className="text-zinc-800 font-bold">Heavy Kraft Bahasha Envelopes (A3 to A6)</strong>, and{' '}
+                  <strong className="text-zinc-800 font-bold">Institutional Office Registers</strong> at transparent factory-direct prices. Most of our catalog collections offer up to 20% off on wholesale cartons, official TRA EFD tax receipts, and same-day upcountry bus parcel dispatch so your institution stays within budget. The information you are reading has been last updated on 07-Dec-26.
+                </p>
               </div>
             </div>
 
-            {/* 3. Fair Price */}
-            <div className="flex items-center gap-3 pt-2 sm:pt-0 sm:px-4">
-              <div className="w-10 h-10 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--red)] shrink-0">
-                <Tag size={18} strokeWidth={2} />
-              </div>
-              <div className="text-left">
-                <h4 className="text-xs font-bold text-[var(--text)] font-sans">Fair Price</h4>
-                <p className="text-[10.5px] text-[var(--text-muted)] font-mono">Factory-direct wholesale</p>
+            {/* 2. Comprehensive Q&A Directory & Editorial Guide Block */}
+            <div className="w-full bg-white border-b border-zinc-200 py-7 px-4 sm:px-6 lg:px-8 text-left">
+              <div className="max-w-[1360px] mx-auto space-y-5 text-[11.5px] sm:text-xs text-zinc-600 leading-[1.65]">
+                {/* Q&A Section */}
+                <div className="space-y-1.5">
+                  <p className="text-zinc-700 font-medium">
+                    If equipping your school, retail stationery shop, or corporate office is on your checklist, you can start your procurement journey by ordering directly from OMEGA Stationery online. Here are a few FAQs that can help you clear any doubts about ordering books and stationery from OMEGA Tanzania:
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> Why should I order Counter Books &amp; Exercise Books online from OMEGA Stationery Tanzania?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> Ordering directly from OMEGA gives you factory-direct carton and unit rates, guaranteed 70 GSM pure white archival bond paper, authentic 180° lay-flat Smyth-sewn binding, official TRA EFD fiscal receipts, and daily bus cargo delivery across all 31 regions.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> What is the difference between Quire 2 (Q2), Quire 3 (Q3), and Quire 4 (Q4) Counter Books?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> Quire 2 (Q2) features 192 pages ideal for daily subject notes and shop records; Quire 3 (Q3) is our flagship 288-page hardcover ledger standard for secondary schools and commercial accountants; Quire 4 (Q4) provides 384 pages for heavy annual institutional archives.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> How can I order wholesale cartons or submit a School Tender RFQ online?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> Within a few clicks, you can order retail units or full wholesale cartons online. Simply select your required Counter Books, Exercise Books, or Kraft Bahasha boxes, add them to your cart, or visit our{' '}
+                    <Link to="/school-tenders" className="text-[#D63A3A] hover:underline font-semibold">
+                      School Tenders page
+                    </Link>{' '}
+                    to generate an instant Proforma Invoice with volume discounts up to 20% off.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> When should schools and wholesalers place bulk orders before the academic term opens?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> For standard factory stock (Counter Books Q2–Q4, Exercise Books 80P–200P, and Kraft Bahasha), we dispatch within 24 hours. For custom-branded school covers bearing your school emblem and motto, we recommend booking 2 to 3 weeks ahead of term opening.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> Can I get an official TRA EFD receipt and commercial invoice on my order?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> Yes, every retail and wholesale order is issued with a verified TRA EFD fiscal receipt and itemised tax invoice compliant with corporate, NGO, and government auditing standards. Check our full policy on the{' '}
+                    <Link to="/customer-care" className="text-[#D63A3A] hover:underline font-semibold">
+                      24x7 Customer Care page
+                    </Link>
+                    .
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> What paper weight (GSM) and ruling options are available across OMEGA books?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> All OMEGA Counter Books and Exercise Books use pure 70 GSM high-opacity white bond paper that prevents fountain pen and gel ink bleed-through. Ruling styles include Single Line (Feint Ruled with margin), Double Line, 5mm Square Grid, and Plain Unruled.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> What sizes of Kraft Bahasha envelopes are stocked in wholesale boxes?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> We manufacture tear-resistant virgin Kraft Bahasha document mailers with self-adhesive Peel &amp; Seal strips in A3 (Box of 250), A4 (Box of 500), A5, and A6 waybill sizes.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> How many cartons can I book in a single wholesale order?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> On OMEGA Stationery, you can order anywhere from 1 carton up to full Fuso or semi-trailer truckloads dispatched directly from our Mkuranga Dar es Salaam manufacturing plant or our Mbeya and Mwanza regional hubs.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> How much time does it take to receive my upcountry bus parcel confirmation?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> Orders confirmed before 2:00 PM EAT are handed over to verified upcountry bus cargo terminals the same day, and your official waybill photo and driver contact are sent to your WhatsApp and email within minutes of dispatch.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> Can I order custom school cover printing using my institutional account?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> Yes, you can. At the time of ordering on our{' '}
+                    <Link to="/custom-printing" className="text-[#D63A3A] hover:underline font-semibold">
+                      Custom School Branding page
+                    </Link>
+                    , submit your school crest, colours, and page count specifications.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> How can I track my dispatched stationery cartons across Tanzania&apos;s 31 regions?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> By entering your Order ID on our{' '}
+                    <Link to="/tracking" className="text-[#D63A3A] hover:underline font-semibold">
+                      Order Tracking page
+                    </Link>{' '}
+                    or messaging our dispatch desk on WhatsApp (+255 624 265 480), you can view live transit updates from factory loading to regional arrival.
+                  </p>
+
+                  <p>
+                    <strong className="text-zinc-800">Q.</strong> What payment options are supported for retail and wholesale stationery orders?
+                    <br />
+                    <strong className="text-zinc-800">Ans:</strong> We support M-Pesa, Tigo Pesa, Airtel Money, CRDB Bank, NMB Bank corporate transfers, institutional LPOs for approved tenders, and Cash on Delivery for verified dispatches.
+                  </p>
+                </div>
+
+                {/* Editorial Section 1 */}
+                <div className="space-y-2 pt-1">
+                  <h3 className="text-xs sm:text-[13px] font-bold text-zinc-800">
+                    Counter Book &amp; Stationery Ordering on OMEGA Tanzania
+                  </h3>
+                  <p>
+                    Have you been looking for durable hardcover Counter Books and classroom Exercise Books that never shed pages or bleed ink, but struggled with inconsistent market quality? Now you can order authentic <strong className="text-zinc-800">factory-direct stationery</strong> on OMEGA Stationery Tanzania at transparent wholesale and retail prices. Whether you are stocking a regional bookshop in Mwanza, preparing a secondary school tender in Arusha, or equipping an accounting department in Dar es Salaam, our platform has an easy-to-use interface that lets you compare quires, page counts, and carton rates in seconds.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-800">Order Books &amp; Envelopes Online</strong>
+                    <br />
+                    Gone are the days when upcountry stationers and school bursars had to travel to Dar es Salaam just to verify paper GSM and negotiate carton pricing. Apart from letting you buy individual notebooks and bulk cartons at factory prices, OMEGA Stationery takes care of your complete logistics—from TRA EFD fiscal invoicing to shrink-wrapped waterproof carton packaging.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-800">Shop Wholesale &amp; Retail Stationery</strong>
+                    <br />
+                    If you have never ordered from our storefront before, you can navigate through our departments in no time:
+                    <br />
+                    Top Deals: In the &quot;Widest Collection&quot; and &quot;Offer Zone&quot; sections, you will find up to 20% off on full cartons of Quire 2, Quire 3, and Quire 4 Counter Books.
+                    <br />
+                    Specification Checklist: Every product page displays certified technical specifications including 70 GSM bond paper weight, Smyth-sewn thread binding, ruling style, and exact carton pack count.
+                    <br />
+                    OMEGA Plus Rewards: If you are a recurring wholesale partner or school procurement officer, you earn OMEGA Plus Zone credits on every carton ordered, redeemable against future school term supplies.
+                  </p>
+                </div>
+
+                {/* Editorial Section 2 */}
+                <div className="space-y-2 pt-1">
+                  <h3 className="text-xs sm:text-[13px] font-bold text-zinc-800">
+                    Hassle-Free Wholesale &amp; Institutional Stationery Procurement
+                  </h3>
+                  <p>
+                    You can now procure your complete stationery inventory for all 31 regions of Tanzania—from Dar es Salaam, Mbeya, and Mwanza to Dodoma, Arusha, Tanga, and Zanzibar—at factory-direct rates. Once you place your order on the OMEGA site or via our direct WhatsApp desk, our warehouse team prepares, straps, and dispatches your cartons without third-party brokerage fees.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-800">Pure 70 GSM Archival Paper &amp; Smyth-Sewn Binding</strong>
+                    <br />
+                    As mentioned above, every OMEGA book is engineered to institutional benchmarks. Our Counter Books open 180° lay-flat thanks to industrial Smyth-sewn thread stitching and rigid black-and-red hardcover boards, ensuring ledger entries near the spine are effortless to write and photocopy.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-800">Affordable Wholesale Carton Rates</strong>
+                    <br />
+                    Now that you know how to go about your online stationery procurement, do not wait until the school term rush begins. Whether you need 200-page Single Line Exercise Books, A4 Peel &amp; Seal Kraft Bahasha mailers, or foil-stamped Visitor Gate Registers, you can lock in factory carton rates today and receive instant dispatch confirmation.
+                  </p>
+                </div>
+
+                {/* Editorial Section 3 */}
+                <div className="space-y-2 pt-1">
+                  <h3 className="text-xs sm:text-[13px] font-bold text-zinc-800">
+                    Nationwide 31 Regions Stationery Delivery Made Convenient
+                  </h3>
+                  <p>
+                    We all want our schools, offices, and stationery shops to run smoothly without stockouts or overpriced middlemen. By ordering directly from Indigo Printed Limited&apos;s OMEGA Stationery portal, you can compare individual unit prices against bulk carton rates, download the official 2026 TSh price list, and schedule direct bus cargo delivery to your nearest regional terminal.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-800">Try Online Stationery Ordering</strong>
+                    <br />
+                    Avoid hidden broker markups by booking your Counter Books, Exercise Books, and Kraft Bahasha directly from the manufacturer. With online and WhatsApp ordering, you can verify live stock availability and receive your TRA fiscal receipt immediately.
+                  </p>
+                  <p>
+                    <strong className="text-zinc-800">Book Your School &amp; Office Supplies in Advance</strong>
+                    <br />
+                    Planning ahead for academic terms or annual corporate audits saves your institution significant budget. Order wholesale cartons in advance on OMEGA Stationery Tanzania and enjoy priority factory dispatch and guaranteed carton savings.
+                  </p>
+                </div>
               </div>
             </div>
+          </>
+        )}
 
-            {/* 4. WhatsApp Support */}
-            <div className="flex items-center gap-3 pt-2 sm:pt-0 sm:px-4">
-              <div className="w-10 h-10 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[#25D366] shrink-0">
-                <MessageCircle size={18} strokeWidth={2} />
-              </div>
-              <div className="text-left">
-                <h4 className="text-xs font-bold text-[var(--text)] font-sans">Direct Desk</h4>
-                <p className="text-[10.5px] text-[var(--text-muted)] font-mono">+255 746 268 391</p>
-              </div>
-            </div>
+        {/* 3. Dark 6-Column E-Commerce Footer with Official OMEGA Brand Logo */}
+        <div className="w-full bg-[#141416] text-white">
+          <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-8">
+            {/* Official OMEGA Brand Identity Row inside Footer */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-7 mb-7 border-b border-zinc-800/90">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-3 group select-none w-fit"
+                aria-label="OMEGA Stationery Tanzania Home"
+              >
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#1F1F23] flex items-center justify-center p-1.5 border border-white/15 group-hover:border-[#D63A3A] transition-colors shadow-sm">
+                  <img
+                    src="/logo-icon-white.png"
+                    alt="OMEGA Stationery Logo"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="flex flex-col text-left leading-none">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-heading font-black text-xl sm:text-2xl tracking-tight text-white group-hover:text-[#D63A3A] transition-colors">
+                      OMEGA
+                    </span>
+                    <span className="text-[10px] font-sans font-extrabold italic text-[#E9B44C]">
+                      Plus ✦
+                    </span>
+                  </div>
+                  <span className="text-[8.5px] sm:text-[9px] tracking-[0.18em] font-mono font-bold uppercase text-zinc-400 mt-1">
+                    STATIONERY TANZANIA · INDIGO PRINTED LTD
+                  </span>
+                </div>
+              </Link>
 
-          </div>
-        </div>
-
-        {/* Surface-1 Rounded Footer Card with Gold Hairline */}
-        <div className="bg-[var(--surface-1)] text-[var(--text)] rounded-2xl p-8 sm:p-12 shadow-2xl border border-[var(--border)] border-t border-t-[var(--gold)]/35 relative overflow-hidden">
-          
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start text-left">
-            
-            {/* Col 1: Wordmark & Address (4 cols) */}
-            <div className="md:col-span-4 space-y-4">
-              <BrandLogo size="lg" />
-              <p className="text-xs text-[var(--text-muted)] leading-relaxed max-w-sm font-sans">
-                Tanzania&apos;s premier benchmark manufacturer of authentic Counter Books (Q2, Q3, Q4), Exercise Books, Kraft Bahasha, and educational paper products.
-              </p>
-              <div className="pt-2 flex items-start gap-2 text-xs text-[var(--text)]/90">
-                <MapPin size={16} strokeWidth={2} className="shrink-0 text-[var(--red)] mt-0.5" />
-                <span className="font-sans leading-snug">
-                  Soweto SIDO Viwandani, Mbeya · Main Factory: Plot 30, Block F Kilwa Rd, Mkuranga, Dar es Salaam
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-zinc-300">
+                <span className="px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-zinc-200 font-semibold">
+                  70 GSM Archival Paper
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/10 text-zinc-200 font-semibold">
+                  180° Smyth-Sewn Binding
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-[#D63A3A]/15 border border-[#D63A3A]/35 text-[#F5B7B1] font-semibold">
+                  31 Regions Direct Dispatch
                 </span>
               </div>
             </div>
 
-            {/* Col 2: Quick Links (3 cols) */}
-            <div className="md:col-span-3 space-y-3">
-              <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--gold)]">
-                Collections
-              </h4>
-              <ul className="space-y-2 text-xs text-[var(--text-muted)] font-sans">
-                <li>
-                  <Link to="/catalog?category=Counter+Books" className="hover:text-[var(--text)] transition-colors">
-                    Counter Books (Q2-Q4)
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/catalog?category=Exercise+Books" className="hover:text-[var(--text)] transition-colors">
-                    Exercise Books (Single &amp; Double)
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/catalog?category=Bahasha+%26+Envelopes" className="hover:text-[var(--text)] transition-colors">
-                    Kraft Bahasha (A3–A6)
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/catalog?category=Registers" className="hover:text-[var(--text)] transition-colors">
-                    Office Registers &amp; Ruled Paper
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/wholesale" className="hover:text-[var(--text)] transition-colors">
-                    Wholesale Carton Rates
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-6 lg:gap-5 text-left text-xs">
+              {/* Col 1: ABOUT */}
+              <div className="lg:col-span-2 space-y-2.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  ABOUT
+                </h4>
+                <ul className="space-y-1.5 text-xs font-semibold text-white">
+                  <li>
+                    <Link to="/contact" className="hover:text-[#E9B44C] transition-colors">
+                      Contact Us
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/about" className="hover:text-[#E9B44C] transition-colors">
+                      About Us
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/school-tenders" className="hover:text-[#E9B44C] transition-colors">
+                      School Tenders
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/about" className="hover:text-[#E9B44C] transition-colors">
+                      OMEGA Factory Stories
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/wholesale" className="hover:text-[#E9B44C] transition-colors">
+                      Wholesale Cartons
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/about" className="hover:text-[#E9B44C] transition-colors">
+                      Corporate Information
+                    </Link>
+                  </li>
+                </ul>
+              </div>
 
-            {/* Col 3: Direct WhatsApp & Phone Hotline (5 cols for full single-line executive names) */}
-            <div className="md:col-span-5 space-y-3">
-              <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--gold)]">
-                Sales &amp; Dispatch Desk
-              </h4>
-              <p className="text-xs text-[var(--text-muted)] font-sans">
-                Contact our factory representatives directly for bulk tenders or immediate upcountry bus parcel delivery.
-              </p>
-              
-              <div className="pt-2 space-y-2.5">
-                <a
-                  href="https://wa.me/255624265480?text=Habari%20OMEGA%20Stationery,%20nahitaji%20bei%20za%20jumla."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#16a34a] text-white text-xs font-bold font-mono transition-transform active:scale-95 shadow-md"
-                >
-                  <MessageCircle size={16} strokeWidth={2} />
-                  <span>WhatsApp: +255 624 265 480</span>
-                </a>
-                
-                {/* Direct Phone Numbers List — Single-Line Role + Name Guaranteed */}
-                <div className="space-y-2.5 pt-1">
-                  {/* 1. Co-Founder & Executive Director · Kanti Bhai K. Halai (+255 715 268 391) */}
-                  <div className="flex items-start gap-2 text-xs">
-                    <Phone size={14} strokeWidth={2} className="shrink-0 text-[var(--red)] mt-0.5" />
-                    <div className="leading-snug min-w-0 flex-1">
-                      <div className="flex items-baseline gap-1 whitespace-nowrap text-[10.5px] sm:text-xs font-sans text-[var(--text-muted)]">
-                        <span>Co-Founder &amp; Executive Director ·</span>
-                        <strong className="text-[var(--text)] font-bold whitespace-nowrap">Kanti&nbsp;Bhai&nbsp;K.&nbsp;Halai</strong>
-                      </div>
-                      <a href="tel:+255715268391" className="hover:underline font-mono font-semibold text-[var(--text)] block">
-                        +255 715 268 391
-                      </a>
-                    </div>
+              {/* Col 2: STATIONERY DIVISIONS */}
+              <div className="lg:col-span-2 space-y-2.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  STATIONERY SERIES
+                </h4>
+                <ul className="space-y-1.5 text-xs font-semibold text-white">
+                  <li>
+                    <Link
+                      to="/catalog?category=Counter+Books"
+                      className="hover:text-[#E9B44C] transition-colors"
+                    >
+                      Counter Books (Q2–Q4)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/catalog?category=Exercise+Books"
+                      className="hover:text-[#E9B44C] transition-colors"
+                    >
+                      Exercise Books (32P–200P)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/catalog?category=Bahasha+%26+Envelopes"
+                      className="hover:text-[#E9B44C] transition-colors"
+                    >
+                      Kraft Bahasha (A3–A6)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/catalog?category=Registers"
+                      className="hover:text-[#E9B44C] transition-colors"
+                    >
+                      Office Registers &amp; Ledgers
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Col 3: HELP */}
+              <div className="lg:col-span-2 space-y-2.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  HELP
+                </h4>
+                <ul className="space-y-1.5 text-xs font-semibold text-white">
+                  <li>
+                    <Link to="/customer-care" className="hover:text-[#E9B44C] transition-colors">
+                      Payments &amp; M-Pesa
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/shipping-guide" className="hover:text-[#E9B44C] transition-colors">
+                      31 Regions Shipping
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/tracking" className="hover:text-[#E9B44C] transition-colors">
+                      Track Bus Parcel
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/customer-care" className="hover:text-[#E9B44C] transition-colors">
+                      FAQ &amp; 24x7 Care
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/download-catalog" className="hover:text-[#E9B44C] transition-colors">
+                      2026 Price List PDF
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Col 4: CONSUMER POLICY */}
+              <div className="lg:col-span-2 space-y-2.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  CONSUMER POLICY
+                </h4>
+                <ul className="space-y-1.5 text-xs font-semibold text-white">
+                  <li>
+                    <Link to="/customer-care" className="hover:text-[#E9B44C] transition-colors">
+                      Replacement &amp; Returns
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/about" className="hover:text-[#E9B44C] transition-colors">
+                      Terms Of Use
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/customer-care" className="hover:text-[#E9B44C] transition-colors">
+                      70 GSM Quality Guarantee
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/notifications" className="hover:text-[#E9B44C] transition-colors">
+                      Notification Preferences
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/catalog" className="hover:text-[#E9B44C] transition-colors">
+                      Complete Sitemap
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/rewards" className="hover:text-[#E9B44C] transition-colors">
+                      OMEGA Plus Zone
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/custom-printing" className="hover:text-[#E9B44C] transition-colors">
+                      Custom School Branding
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Col 5: Mail Us & Social (With Left Divider on Desktop) */}
+              <div className="col-span-2 sm:col-span-2 lg:col-span-2 lg:border-l lg:border-zinc-800 lg:pl-5 space-y-2.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Mail Us:
+                </h4>
+                <div className="text-[11.5px] text-zinc-300 leading-relaxed space-y-1">
+                  <p className="font-semibold text-white">
+                    OMEGA Stationery Tanzania (Indigo Printed Limited),
+                  </p>
+                  <p>Main Factory: Plot 30, Block F Kilwa Road,</p>
+                  <p>Mkuranga, Dar es Salaam, Tanzania</p>
+                  <p>Regional Hub: Soweto SIDO Viwandani, Mbeya</p>
+                </div>
+
+                <div className="pt-2 space-y-2">
+                  <h5 className="text-[11px] font-bold text-zinc-400">Social:</h5>
+                  <div className="flex items-center gap-2.5">
+                    <a
+                      href="https://wa.me/255624265480"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="WhatsApp"
+                      className="w-7 h-7 rounded-full border border-zinc-700 hover:border-[#25D366] hover:text-[#25D366] flex items-center justify-center text-zinc-300 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                    </a>
+                    <Link
+                      to="/contact"
+                      aria-label="Email Desk"
+                      className="w-7 h-7 rounded-full border border-zinc-700 hover:border-[#D63A3A] hover:text-[#D63A3A] flex items-center justify-center text-zinc-300 transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                    </Link>
+                    <a
+                      href="tel:+255624265480"
+                      aria-label="Call Factory Desk"
+                      className="w-7 h-7 rounded-full border border-zinc-700 hover:border-[#E9B44C] hover:text-[#E9B44C] flex items-center justify-center text-zinc-300 transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                    </a>
                   </div>
+                </div>
+              </div>
 
-                  {/* 2. Co-Founder & Managing Director · Vijesh K. Halai (+255 624 265 480) */}
-                  <div className="flex items-start gap-2 text-xs">
-                    <Phone size={14} strokeWidth={2} className="shrink-0 text-[var(--red)] mt-0.5" />
-                    <div className="leading-snug min-w-0 flex-1">
-                      <div className="flex items-baseline gap-1 whitespace-nowrap text-[10.5px] sm:text-xs font-sans text-[var(--text-muted)]">
-                        <span>Co-Founder &amp; Managing Director ·</span>
-                        <strong className="text-[var(--text)] font-bold whitespace-nowrap">Vijesh&nbsp;K.&nbsp;Halai</strong>
-                      </div>
-                      <a href="tel:+255624265480" className="hover:underline font-mono font-semibold text-[var(--text)] block">
+              {/* Col 6: Registered Office & All 4 Official Representatives (100% Preserved) */}
+              <div className="col-span-2 sm:col-span-2 lg:col-span-2 space-y-2.5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Registered Office Address:
+                </h4>
+                <div className="text-[11.5px] text-zinc-300 leading-relaxed space-y-1.5">
+                  <p className="font-semibold text-white">
+                    Indigo Printed Limited — OMEGA Stationery,
+                  </p>
+                  <p>Plot 30, Block F Kilwa Rd, Mkuranga, Dar es Salaam &amp; Soweto SIDO Viwandani, Mbeya, Tanzania</p>
+                  <div className="pt-1 space-y-1 text-[11px]">
+                    <p>
+                      <span className="text-zinc-400">Vijesh K. Halai (MD): </span>
+                      <a href="tel:+255624265480" className="text-[#E9B44C] hover:underline font-mono font-bold">
                         +255 624 265 480
                       </a>
-                    </div>
-                  </div>
-
-                  {/* 3. Mbeya Branch Manager · Gupta Vivek (+255 746 268 391) */}
-                  <div className="flex items-start gap-2 text-xs">
-                    <Phone size={14} strokeWidth={2} className="shrink-0 text-[var(--red)] mt-0.5" />
-                    <div className="leading-snug min-w-0 flex-1">
-                      <div className="flex items-baseline gap-1 whitespace-nowrap text-[10.5px] sm:text-xs font-sans text-[var(--text-muted)]">
-                        <span>Mbeya Branch Manager ·</span>
-                        <strong className="text-[var(--text)] font-bold whitespace-nowrap">Gupta&nbsp;Vivek</strong>
-                      </div>
-                      <a href="tel:+255746268391" className="hover:underline font-mono font-semibold text-[var(--text)] block">
+                    </p>
+                    <p>
+                      <span className="text-zinc-400">Kanti Bhai K. Halai (ED): </span>
+                      <a href="tel:+255715268391" className="text-[#E9B44C] hover:underline font-mono font-bold">
+                        +255 715 268 391
+                      </a>
+                    </p>
+                    <p>
+                      <span className="text-zinc-400">Gupta Vivek (Mbeya): </span>
+                      <a href="tel:+255746268391" className="text-[#E9B44C] hover:underline font-mono font-bold">
                         +255 746 268 391
                       </a>
-                    </div>
-                  </div>
-
-                  {/* 4. Mwanza Branch Manager · Gupta Alok (+255 699 032 777) */}
-                  <div className="flex items-start gap-2 text-xs">
-                    <Phone size={14} strokeWidth={2} className="shrink-0 text-[var(--red)] mt-0.5" />
-                    <div className="leading-snug min-w-0 flex-1">
-                      <div className="flex items-baseline gap-1 whitespace-nowrap text-[10.5px] sm:text-xs font-sans text-[var(--text-muted)]">
-                        <span>Mwanza Branch Manager ·</span>
-                        <strong className="text-[var(--text)] font-bold whitespace-nowrap">Gupta&nbsp;Alok</strong>
-                      </div>
-                      <a href="tel:+255699032777" className="hover:underline font-mono font-semibold text-[var(--text)] block">
+                    </p>
+                    <p>
+                      <span className="text-zinc-400">Gupta Alok (Mwanza): </span>
+                      <a href="tel:+255699032777" className="text-[#E9B44C] hover:underline font-mono font-bold">
                         +255 699 032 777
                       </a>
-                    </div>
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
 
-          {/* Bottom Bar inside Card */}
-          <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[var(--text-muted)] font-mono">
-            <p>
-              &copy; {new Date().getFullYear()} OMEGA Stationery Tanzania. Manufactured by Indigo Printed Limited.
-            </p>
-            <div className="flex items-center gap-4">
-              <Link to="/tracking" className="hover:text-[var(--gold)] transition-colors">
-                Track Parcel
-              </Link>
-              <span>·</span>
-              <Link to="/about" className="hover:text-[var(--gold)] transition-colors">
-                About Us
-              </Link>
-              <span>·</span>
-              <Link to="/contact" className="hover:text-[var(--gold)] transition-colors">
-                Contact
-              </Link>
+          {/* Bottom Bar: Action Shortcuts + Brand Emblem Copyright + Payment Badges */}
+          <div className="w-full border-t border-zinc-800 py-5 pb-24 sm:pb-5">
+            <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-zinc-300">
+              <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 font-semibold">
+                <Link
+                  to="/school-tenders"
+                  className="inline-flex items-center gap-2 hover:text-[#E9B44C] transition-colors"
+                >
+                  <Building2 className="w-4 h-4 text-[#E9B44C]" />
+                  <span>Become a Partner</span>
+                </Link>
+                <Link
+                  to="/custom-printing"
+                  className="inline-flex items-center gap-2 hover:text-[#E9B44C] transition-colors"
+                >
+                  <Tag className="w-4 h-4 text-[#E9B44C]" />
+                  <span>Custom Branding</span>
+                </Link>
+                <Link
+                  to="/gift-cards"
+                  className="inline-flex items-center gap-2 hover:text-[#E9B44C] transition-colors"
+                >
+                  <ShieldCheck className="w-4 h-4 text-[#E9B44C]" />
+                  <span>Gift Cards</span>
+                </Link>
+                <Link
+                  to="/customer-care"
+                  className="inline-flex items-center gap-2 hover:text-[#E9B44C] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#E9B44C]" />
+                  <span>Help Center</span>
+                </Link>
+              </div>
+
+              <div className="flex items-center justify-center gap-2 text-zinc-400 text-center">
+                <img
+                  src="/logo-icon-white.png"
+                  alt="OMEGA"
+                  className="w-4 h-4 object-contain opacity-90"
+                />
+                <span>
+                  &copy; 2007–{new Date().getFullYear()} OMEGA Stationery Tanzania
+                </span>
+              </div>
+
+              {/* Payment Method Badges */}
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                {[
+                  'M-PESA',
+                  'TIGO PESA',
+                  'AIRTEL',
+                  'CRDB',
+                  'NMB',
+                  'VISA',
+                  'CASH ON DELIVERY',
+                ].map((badge) => (
+                  <span
+                    key={badge}
+                    className="px-2 py-0.5 rounded bg-white text-[#141416] font-mono text-[9.5px] font-extrabold tracking-tight shadow-2xs"
+                  >
+                    {badge}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
-
         </div>
-
       </footer>
 
       {/* Floating Back to Top Button (> 600px) */}

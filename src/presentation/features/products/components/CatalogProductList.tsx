@@ -5,17 +5,15 @@ import {
   ChevronLeft,
   ChevronRight,
   ShoppingBag,
-  Eye,
   BellRing,
   Check,
-  ArrowLeftRight,
 } from 'lucide-react';
 import { Product, formatPrice } from '@/types/store';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductImage } from '@/components/ProductImage';
 import { StarRatingBadge } from '@/components/StarRatingBadge';
-import { useStore } from '@/context/StoreContext';
 import { isProductSubscribedForAlert } from '@/services/api';
+import { AppEmptyState } from '@/components/ui/ReactBitsAppUI';
 
 interface CatalogProductListProps {
   products: Product[];
@@ -41,30 +39,27 @@ export const CatalogProductList: React.FC<CatalogProductListProps> = ({
   onAddToCart,
   onResetFilters,
 }) => {
-  const { setQuickViewProduct, openCompareWithProduct, isInCompare } = useStore();
-
   if (products.length === 0) {
     return (
-      <div className="bg-[var(--surface-1)] border border-[var(--border)] rounded-2xl p-12 text-center space-y-4 shadow-xs transition-colors duration-200">
-        <div className="w-16 h-16 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center mx-auto text-[var(--gold)]">
-          <Search className="w-7 h-7" />
-        </div>
-        <h3 className="font-heading text-xl font-bold text-[var(--text)]">
-          {language === 'sw' ? 'Hakuna Bidhaa Iliyopatikana' : 'No Notebooks or Products Found'}
-        </h3>
-        <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md mx-auto">
-          {language === 'sw'
+      <AppEmptyState
+        icon={<Search className="w-7 h-7 stroke-[1.75]" />}
+        eyebrow={language === 'sw' ? 'MATOKEO YA UTAFUTAJI' : 'CATALOG FILTER'}
+        title={language === 'sw' ? 'Hakuna Bidhaa Iliyopatikana' : 'No Notebooks or Products Found'}
+        description={
+          language === 'sw'
             ? 'Jaribu kubadilisha vichujio au neno la utafutaji ili kuona bidhaa zilizopo kwenye katalogi yetu.'
-            : 'Try clearing some filters or searching with a different keyword to browse our complete stationery inventory.'}
-        </p>
-        <button
-          type="button"
-          onClick={onResetFilters}
-          className="px-6 py-2.5 rounded-full bg-[var(--red)] hover:bg-[var(--red-hover)] text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
-        >
-          Clear All Filters
-        </button>
-      </div>
+            : 'Try clearing some filters or searching with a different keyword to browse our complete stationery inventory.'
+        }
+        primaryAction={
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="px-6 py-2.5 rounded-full bg-[var(--red)] hover:bg-[var(--red-hover)] text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+          >
+            Clear All Filters
+          </button>
+        }
+      />
     );
   }
 
@@ -86,18 +81,16 @@ export const CatalogProductList: React.FC<CatalogProductListProps> = ({
               p.stockStatus === 'Out of Stock' ||
               (typeof p.stockQuantity === 'number' && p.stockQuantity <= 0);
             const hasAlert = Boolean(isProductSubscribedForAlert(p.id));
-            const isCompared = isInCompare ? isInCompare(p.id) : false;
 
             return (
               <div
                 key={p.id}
-                className="bg-white rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-5 transition-all border-0 shadow-none"
+                className="bg-white rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-5 transition-all border border-zinc-200/70 hover:border-zinc-300 shadow-2xs"
               >
-                {/* Image Thumbnail - Click to Open Quick View Modal */}
-                <button
-                  type="button"
-                  onClick={() => setQuickViewProduct(p)}
-                  title="Click image for Quick View"
+                {/* Image Thumbnail - Click to Open Full Product Page */}
+                <Link
+                  to={`/product/${p.id}`}
+                  title={p.name}
                   className="group/thumb w-full md:w-36 h-36 rounded-xl shrink-0 overflow-hidden relative bg-white flex items-center justify-center cursor-pointer"
                 >
                   {p.badge && (
@@ -112,11 +105,7 @@ export const CatalogProductList: React.FC<CatalogProductListProps> = ({
                     bg="white"
                     className="w-full h-full mix-blend-multiply transition-transform duration-300 group-hover/thumb:scale-105"
                   />
-                  <span className="absolute bottom-2 inset-x-2 z-10 inline-flex items-center justify-center gap-1 py-1 px-2 rounded-full bg-zinc-900/85 text-white text-[9.5px] font-mono font-bold uppercase tracking-wider opacity-0 group-hover/thumb:opacity-100 transition-opacity">
-                    <Eye className="w-3 h-3" />
-                    <span>Quick View</span>
-                  </span>
-                </button>
+                </Link>
 
                 {/* Info Column */}
                 <div className="flex-1 space-y-2 w-full text-left">
@@ -190,24 +179,9 @@ export const CatalogProductList: React.FC<CatalogProductListProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => openCompareWithProduct(p.id)}
-                      title="Compare specifications side-by-side"
-                      className={`px-3 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 border transition-colors cursor-pointer ${
-                        isCompared
-                          ? 'bg-[#D63A3A]/10 text-[#D63A3A] border-[#D63A3A]/30'
-                          : 'bg-zinc-50 hover:bg-zinc-100 text-zinc-700 border-zinc-200'
-                      }`}
-                    >
-                      <ArrowLeftRight className="w-3.5 h-3.5" />
-                      <span>{language === 'sw' ? 'Linganisha' : 'Compare'}</span>
-                    </button>
-
                     {isOutOfStock ? (
-                      <button
-                        type="button"
-                        onClick={() => setQuickViewProduct(p)}
+                      <Link
+                        to={`/product/${p.id}`}
                         className="px-3.5 py-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Notify me on WhatsApp when back in stock"
                       >
@@ -222,16 +196,16 @@ export const CatalogProductList: React.FC<CatalogProductListProps> = ({
                             <span>Notify Me</span>
                           </>
                         )}
-                      </button>
+                      </Link>
                     ) : (
                       <button
                         type="button"
                         onClick={() => onAddToCart(p.id, 1, true)}
-                        className="px-3.5 py-2 rounded-full bg-[var(--red)] hover:bg-[var(--red-hover)] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-full bg-[var(--red)] hover:bg-[var(--red-hover)] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                         title="Add to Bag"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
-                        <span>Add</span>
+                        <span>Add to Cart</span>
                       </button>
                     )}
                   </div>

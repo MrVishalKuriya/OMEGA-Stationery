@@ -17,6 +17,7 @@ import {
 import { useStore } from '@/context/StoreContext';
 import { SEOHead } from '@/components/SEOHead';
 import { TRANSLATIONS } from '@/data/translations';
+import { AppSpotlightCard, AppAccordion } from '@/components/ui/ReactBitsAppUI';
 
 export const ContactPage: React.FC = () => {
   const { storeConfig, language } = useStore();
@@ -28,9 +29,6 @@ export const ContactPage: React.FC = () => {
   const [inquirySubject, setInquirySubject] = useState('B2B Wholesale Carton Pricing');
   const [inquiryMessage, setInquiryMessage] = useState('');
   const [selectedDesk, setSelectedDesk] = useState<string>('255715268391');
-
-  // FAQ accordion state
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const formattedInquiryText = [
     `*OMEGA STATIONERY & BOOKS — INQUIRY*`,
@@ -178,55 +176,57 @@ export const ContactPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {salesDesks.map((desk) => (
-              <div
+              <AppSpotlightCard
                 key={desk.id}
-                className="p-6 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--gold)]/50 transition-all space-y-4 shadow-xs flex flex-col justify-between"
+                spotlightColor="rgba(184, 134, 43, 0.14)"
+                className="rounded-2xl bg-[var(--surface-2)]/85 border border-[var(--border)] hover:border-[var(--gold)]/55 transition-all shadow-xs flex flex-col"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--surface-1)] text-[var(--gold)] border border-[var(--border)]">
-                      {desk.tag}
-                    </span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" title="Online" />
+                <div className="p-6 space-y-4 flex flex-col justify-between h-full">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[var(--surface-1)] text-[var(--gold)] border border-[var(--border)]">
+                        {desk.tag}
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading font-bold text-base text-[var(--text)]">
+                      {desk.title}
+                    </h3>
+
+                    <p className="font-mono tabular-nums text-lg font-bold text-[var(--text)]">
+                      {desk.phone}
+                    </p>
+
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                      {desk.desc}
+                    </p>
                   </div>
 
-                  <h3 className="font-heading font-bold text-base text-[var(--text)]">
-                    {desk.title}
-                  </h3>
+                  <div className="pt-4 border-t border-[var(--border)] grid grid-cols-2 gap-2">
+                    <a
+                      href={`tel:${desk.numberDigits}`}
+                      className="py-2.5 px-3 rounded-full bg-[var(--surface-1)] hover:bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[var(--text)]" />
+                      <span>Call Desk</span>
+                    </a>
 
-                  <p className="font-mono text-lg font-bold text-[var(--text)]">
-                    {desk.phone}
-                  </p>
-
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                    {desk.desc}
-                  </p>
+                    <a
+                      href={`https://wa.me/${desk.numberDigits}?text=${encodeURIComponent(
+                        language === 'sw'
+                          ? `Habari OMEGA Tanzania, ninahitaji msaada wa kuweka oda ya madaftari.`
+                          : `Hello OMEGA Stationery, I would like to inquire about placing a notebook order.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2.5 px-3 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold text-center transition-all inline-flex items-center justify-center gap-1.5 shadow-xs"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 fill-white text-white" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
-
-                <div className="pt-4 border-t border-[var(--border)] grid grid-cols-2 gap-2">
-                  <a
-                    href={`tel:${desk.numberDigits}`}
-                    className="py-2.5 px-3 rounded-full bg-[var(--surface-1)] hover:bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[var(--text)]" />
-                    <span>Call Desk</span>
-                  </a>
-
-                  <a
-                    href={`https://wa.me/${desk.numberDigits}?text=${encodeURIComponent(
-                      language === 'sw'
-                        ? `Habari OMEGA Tanzania, ninahitaji msaada wa kuweka oda ya madaftari.`
-                        : `Hello OMEGA Stationery, I would like to inquire about placing a notebook order.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-2.5 px-3 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold text-center transition-all inline-flex items-center justify-center gap-1.5 shadow-xs"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 fill-white text-white" />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-              </div>
+              </AppSpotlightCard>
             ))}
           </div>
         </div>
@@ -420,32 +420,15 @@ export const ContactPage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="space-y-3">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-[var(--border)] overflow-hidden bg-[var(--surface-2)] transition-all"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full px-5 py-4 text-left font-heading font-bold text-sm text-[var(--text)] flex items-center justify-between gap-4 hover:text-[var(--red)] transition-colors"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[var(--red)] shrink-0 transition-transform duration-200 ${
-                      openFaq === idx ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-5 pb-5 pt-1 text-xs text-[var(--text-muted)] leading-relaxed border-t border-[var(--border)]">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+          <AppAccordion
+            defaultOpenId="faq-0"
+            items={faqs.map((faq, idx) => ({
+              id: `faq-${idx}`,
+              title: faq.q,
+              icon: <HelpCircle className="w-4 h-4" />,
+              content: faq.a,
+            }))}
+          />
         </div>
       </section>
     </div>

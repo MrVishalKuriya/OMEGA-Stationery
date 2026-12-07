@@ -6,13 +6,13 @@ import {
   ErrorBoundary,
   RouteLoader,
   ServerWakingBanner,
-  ProtectedRoute,
   AdminRoute,
   GuestRoute,
 } from './presentation/common';
 
 // Eager load Home Page from Marketing Feature
 import { HomePage } from './presentation/features/marketing';
+import { AppSpotlightCard } from '@/components/ui/ReactBitsAppUI';
 
 // Lazy-load other routes from their respective Domain Features
 const CatalogPage = lazy(() =>
@@ -42,6 +42,24 @@ const SchoolTendersPage = lazy(() =>
 const ShippingGuidePage = lazy(() =>
   import('./presentation/features/marketing').then((m) => ({ default: m.ShippingGuidePage }))
 );
+const RewardsPage = lazy(() =>
+  import('./presentation/features/marketing').then((m) => ({ default: m.RewardsPage }))
+);
+const GiftCardsPage = lazy(() =>
+  import('./presentation/features/marketing').then((m) => ({ default: m.GiftCardsPage }))
+);
+const NotificationsPage = lazy(() =>
+  import('./presentation/features/marketing').then((m) => ({ default: m.NotificationsPage }))
+);
+const CustomerCarePage = lazy(() =>
+  import('./presentation/features/marketing').then((m) => ({ default: m.CustomerCarePage }))
+);
+const CustomPrintingPage = lazy(() =>
+  import('./presentation/features/marketing').then((m) => ({ default: m.CustomPrintingPage }))
+);
+const DownloadCatalogPage = lazy(() =>
+  import('./presentation/features/marketing').then((m) => ({ default: m.DownloadCatalogPage }))
+);
 const OrderTrackingPage = lazy(() =>
   import('./presentation/features/cart').then((m) => ({ default: m.OrderTrackingPage }))
 );
@@ -69,28 +87,35 @@ const ScrollToTop: React.FC = () => {
 };
 
 const NotFoundPage: React.FC = () => (
-  <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
-    <div className="w-16 h-16 rounded-[16px] bg-[#f4f4f5] text-[#111113] flex items-center justify-center mx-auto border border-[#E7E5E0]">
-      <span className="font-heading text-xl font-bold">404</span>
-    </div>
-    <h1 className="text-3xl font-bold text-[#111113] font-heading">Page Not Found</h1>
-    <p className="text-xs text-[#6E6B66] max-w-md mx-auto leading-relaxed">
-      The requested stationery catalogue destination does not exist. Use the shortcuts below to continue browsing.
-    </p>
-    <div className="pt-2 flex justify-center gap-3">
-      <Link
-        to="/"
-        className="px-6 py-2.5 rounded-full bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all"
-      >
-        Return Home
-      </Link>
-      <Link
-        to="/catalog"
-        className="px-6 py-2.5 rounded-full bg-[#111113] hover:bg-[#27272a] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all"
-      >
-        Browse Catalog
-      </Link>
-    </div>
+  <div className="max-w-xl mx-auto px-4 py-20">
+    <AppSpotlightCard
+      spotlightColor="rgba(214, 58, 58, 0.1)"
+      className="rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xl p-8 sm:p-10 text-center"
+    >
+      <div className="space-y-4">
+        <div className="w-16 h-16 rounded-2xl bg-[var(--surface-2)] text-[var(--text)] flex items-center justify-center mx-auto border border-[var(--border)] shadow-xs">
+          <span className="font-mono text-xl font-black text-[var(--red)]">404</span>
+        </div>
+        <h1 className="text-3xl font-bold text-[var(--text)] font-heading">Page Not Found</h1>
+        <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
+          The requested stationery catalogue destination does not exist. Use the shortcuts below to continue browsing.
+        </p>
+        <div className="pt-3 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/"
+            className="px-6 py-2.5 rounded-full bg-[var(--red)] hover:opacity-90 text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm transition-all"
+          >
+            Return Home
+          </Link>
+          <Link
+            to="/catalog"
+            className="px-6 py-2.5 rounded-full bg-[var(--surface-2)] hover:border-[var(--gold)] text-[var(--text)] border border-[var(--border)] text-xs font-mono font-bold uppercase tracking-wider shadow-xs transition-all"
+          >
+            Browse Catalog
+          </Link>
+        </div>
+      </div>
+    </AppSpotlightCard>
   </div>
 );
 
@@ -137,6 +162,18 @@ export default function App() {
                 <Route path="/tracking" element={<OrderTrackingPage />} />
                 <Route path="/order-tracking" element={<OrderTrackingPage />} />
                 <Route path="/track-order" element={<OrderTrackingPage />} />
+                <Route path="/rewards" element={<RewardsPage />} />
+                <Route path="/plus-zone" element={<RewardsPage />} />
+                <Route path="/gift-cards" element={<GiftCardsPage />} />
+                <Route path="/vouchers" element={<GiftCardsPage />} />
+                <Route path="/notifications" element={<NotificationsPage />} />
+                <Route path="/notification-preferences" element={<NotificationsPage />} />
+                <Route path="/customer-care" element={<CustomerCarePage />} />
+                <Route path="/help-center" element={<CustomerCarePage />} />
+                <Route path="/custom-printing" element={<CustomPrintingPage />} />
+                <Route path="/advertise" element={<CustomPrintingPage />} />
+                <Route path="/download-catalog" element={<DownloadCatalogPage />} />
+                <Route path="/download-app" element={<DownloadCatalogPage />} />
 
                 {/* Guest-only Authentication Routes */}
                 <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
@@ -148,11 +185,11 @@ export default function App() {
                 <Route path="/signup" element={<GuestRoute><RegisterPage /></GuestRoute>} />
                 <Route path="/sign-up" element={<GuestRoute><RegisterPage /></GuestRoute>} />
 
-                {/* Protected Customer Account Routes */}
-                <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
-                <Route path="/my-account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
-                <Route path="/profile" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
-                <Route path="/orders" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
+                {/* Customer Account Routes */}
+                <Route path="/account" element={<AccountPage />} />
+                <Route path="/my-account" element={<AccountPage />} />
+                <Route path="/profile" element={<AccountPage />} />
+                <Route path="/orders" element={<OrderTrackingPage />} />
 
                 {/* Protected Administrative Portal */}
                 <Route path="/omega-hq-portal-2026" element={<AdminRoute><AdminDashboardPage /></AdminRoute>} />

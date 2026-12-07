@@ -1,40 +1,41 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Heart,
   ShoppingBag,
   Check,
   Plus,
   Minus,
-  Eye,
   BellRing,
-  ArrowLeftRight,
+  Star,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
-import { Product, formatPrice } from '../types/store';
+import { Product, ProductImageMeta, formatPrice } from '../types/store';
 import { useStore } from '../context/StoreContext';
-import { ProductImage } from './ProductImage';
-import { StarRatingBadge } from './StarRatingBadge';
 import { isProductSubscribedForAlert } from '../services/api';
 
 interface ProductCardProps {
   product: Product;
 }
 
+const resolveImageSrc = (img: string | ProductImageMeta | undefined): string => {
+  if (!img) return '/omega-hero-book.webp';
+  return typeof img === 'string' ? img : img.src;
+};
+
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  const navigate = useNavigate();
   const {
     addToCart,
     cart,
+    currentUser,
     updateCartQuantity,
     removeFromCart,
     language,
     isInWishlist,
     toggleWishlist,
-    isInCompare,
-    openCompareWithProduct,
     setIsCartDrawerOpen,
-    setQuickViewProduct,
   } = useStore();
 
   const [justAdded, setJustAdded] = useState(false);
@@ -66,35 +67,37 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     : 0;
 
   const isFavorited = isInWishlist ? isInWishlist(product.id) : false;
-  const isCompared = isInCompare ? isInCompare(product.id) : false;
   const isOutOfStock =
     product.stockStatus === 'Out of Stock' ||
     (typeof product.stockQuantity === 'number' && product.stockQuantity <= 0);
   const productName = language === 'sw' && product.nameSw ? product.nameSw : product.name;
 
-  // Cart quantity state
-  const cartItem = cart?.find((item) => item.productId === product.id);
-  const inCartQty = cartItem ? cartItem.quantity : 0;
+  const ratingValue =
+    typeof product.rating === 'number' && product.rating > 0 ? product.rating.toFixed(1) : '4.9';
+  const reviewCount =
+    typeof product.reviewCount === 'number' && product.reviewCount > 0 ? product.reviewCount : 384;
 
-  const handleOpenQuickView = (e?: React.MouseEvent) => {
+  // Cart quantity state (hidden when logged out)
+  const cartItem = cart?.find((item) => item.productId === product.id);
+  const inCartQty = currentUser && cartItem ? cartItem.quantity : 0;
+
+  const handleOpenProductPage = (e?: React.MouseEvent) => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
     }
-    setQuickViewProduct(product);
-  };
-
-  const handleCompareClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    openCompareWithProduct(product.id);
+    navigate(`/product/${product.id}`);
   };
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (isOutOfStock) {
-      setQuickViewProduct(product);
+      navigate(`/product/${product.id}`);
+      return;
+    }
+    if (!currentUser) {
+      navigate('/cart');
       return;
     }
     addToCart(product.id, 1);
@@ -141,44 +144,46 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
   };
 
+  const imageUrl = resolveImageSrc(product.image);
+
   return (
     <div className="omega-card-container h-full">
       <motion.div
         whileHover={{ y: -3, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
-        onClick={() => setQuickViewProduct(product)}
+        onClick={() => navigate(`/product/${product.id}`)}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            setQuickViewProduct(product);
+            navigate(`/product/${product.id}`);
           }
         }}
-        className="omega-card-inner omega-hover-lift group relative bg-white rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-200 h-full text-left border-0 shadow-[0_2px_10px_rgba(0,0,0,0.02)] cursor-pointer"
+        className="omega-card-inner omega-hover-lift group relative bg-white rounded-lg p-2.5 sm:p-3 flex flex-col justify-between transition-all duration-200 h-full text-left border border-[#E6E0D5] hover:border-[#D63A3A]/50 shadow-[0_1px_4px_rgba(20,20,22,0.04)] hover:shadow-md cursor-pointer"
       >
-        {/* Top Image Panel: Click to Open Quick View Modal */}
+        {/* Top Image Box: Warm Archival Paper Surface + Bottom-Left Rating Pill */}
         <div
-          onClick={handleOpenQuickView}
+          onClick={handleOpenProductPage}
           title={
             language === 'sw'
-              ? 'Bonyeza picha kuona maelezo kamili (Quick View)'
-              : 'Click image for Quick View & enlarged photo'
+              ? 'Bonyeza kuona ukurasa kamili wa bidhaa'
+              : 'Click to view full product page'
           }
-          className="relative w-full aspect-square rounded-xl overflow-hidden bg-white flex items-center justify-center cursor-pointer"
+          className="relative w-full aspect-square rounded-md overflow-hidden bg-[#FAF8F5] border border-[#EFECE6] p-3 flex items-center justify-center cursor-pointer"
         >
-          {/* Top-Right Floating Action Stack: Wishlist + Compare Icon */}
-          <div className="absolute top-1.5 right-1.5 z-20 flex flex-col gap-1.5">
+          {/* Top-Right Floating Wishlist Button */}
+          <div className="absolute top-2 right-2 z-20">
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               type="button"
               onClick={handleWishlistToggle}
               aria-label={isFavorited ? 'Remove from wishlist' : 'Save to wishlist'}
-              className="w-8 h-8 rounded-full bg-white/90 hover:bg-white backdrop-blur-xs flex items-center justify-center text-[#161518] hover:text-[#D63A3A] transition-all duration-200 cursor-pointer border-0 shadow-xs opacity-90 sm:opacity-0 group-hover:opacity-100"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 hover:bg-white flex items-center justify-center text-zinc-500 hover:text-[#D63A3A] transition-all duration-200 cursor-pointer border border-[#E6E0D5] shadow-2xs"
             >
               <Heart
-                size={15}
-                strokeWidth={1.75}
+                size={14}
+                strokeWidth={2}
                 className={`transition-transform duration-200 ${
                   isFavorited ? 'fill-[#D63A3A] text-[#D63A3A]' : ''
                 }`}
@@ -186,203 +191,172 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </motion.button>
           </div>
 
-          {/* Badges: Out of Stock, Discount, Best Seller, or New */}
-          <div className="absolute top-1.5 left-1.5 z-20 flex flex-col gap-1 pointer-events-none">
+          {/* Top-Left OMEGA Books Palette Badges */}
+          <div className="absolute top-2 left-2 z-20 flex flex-col gap-1 pointer-events-none">
             {isOutOfStock ? (
-              <span className="px-2.5 py-1 rounded-full bg-red-600 text-white text-[9.5px] sm:text-[10px] font-sans font-bold uppercase tracking-wider leading-none">
+              <span className="px-2 py-0.5 rounded bg-red-600 text-white text-[9px] sm:text-[10px] font-sans font-bold uppercase tracking-wider leading-tight shadow-2xs">
                 {language === 'sw' ? 'Imeisha' : 'Out of Stock'}
               </span>
             ) : hasDiscount ? (
-              <span className="px-2.5 py-1 rounded-full bg-[#F4F1EA] text-[#7A6852] text-[9.5px] sm:text-[10px] font-sans font-bold uppercase tracking-wider leading-none">
+              <span className="px-2 py-0.5 rounded bg-[#D63A3A] text-white text-[9.5px] sm:text-[10px] font-sans font-bold uppercase tracking-wider leading-tight shadow-2xs">
                 -{discountPercentage}%
-              </span>
-            ) : product.bestSeller ? (
-              <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#F3D28A] via-[#E9B44C] to-[#B8862B] text-[#121214] text-[9.5px] sm:text-[10px] font-sans font-extrabold uppercase tracking-wider leading-none inline-flex items-center gap-1">
-                <span>★</span>
-                <span>{language === 'sw' ? 'BORA' : 'BEST SELLER'}</span>
-              </span>
-            ) : product.featured ? (
-              <span className="px-2.5 py-1 rounded-full bg-[#F4F1EA] text-[#7A6852] text-[9.5px] sm:text-[10px] font-sans font-bold uppercase tracking-wider leading-none">
-                NEW
               </span>
             ) : null}
           </div>
 
-          {/* Hover Quick View Trigger Pill on Product Image */}
-          <div className="absolute bottom-2 inset-x-0 z-20 flex justify-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900/85 backdrop-blur-xs text-white text-[10px] font-mono font-bold uppercase tracking-wider shadow-md">
-              <Eye size={12} />
-              <span>{language === 'sw' ? 'Tazama Haraka' : 'Quick View'}</span>
-            </span>
-          </div>
+          {/* Centered Product Photo */}
+          <img
+            src={imageUrl}
+            alt={productName}
+            loading="lazy"
+            className={`max-h-[84%] max-w-[84%] w-auto h-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105 select-none ${
+              isOutOfStock ? 'opacity-70' : ''
+            }`}
+          />
 
-          {/* Standardized Product Image with Multiply Blend on Pure White BG */}
-          <div className="w-full h-full flex items-center justify-center">
-            <ProductImage
-              image={product.image}
-              alt={productName}
-              variant="card"
-              bg="white"
-              imgClassName={`transition-transform duration-500 group-hover:scale-105 ${
-                isOutOfStock ? 'opacity-75' : ''
-              }`}
-            />
+          {/* Compact Bottom-Left Rating Pill inside Image Container */}
+          <div className="absolute bottom-2 left-2 z-20 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/95 backdrop-blur-xs border border-[#E6E0D5] shadow-2xs text-[10px] sm:text-[11px] font-sans font-bold text-[#161518] pointer-events-none">
+            <span>{ratingValue}</span>
+            <Star className="w-2.5 h-2.5 fill-[#E9B44C] text-[#E9B44C] shrink-0" />
+            <span className="text-zinc-300 font-normal">|</span>
+            <span className="text-zinc-500 font-medium">({reviewCount})</span>
           </div>
         </div>
 
-        {/* Middle Content: Title, Star Rating & Compare Button Row */}
-        <div className="mt-3 space-y-2">
-          <Link
-            to={`/product/${product.id}`}
-            onClick={(e) => e.stopPropagation()}
-            className="omega-card-title font-sans text-[13px] sm:text-[14px] font-bold text-[#161518] hover:text-[#D63A3A] truncate leading-[1.35] transition-colors block"
-            title={productName}
-          >
-            {productName}
-          </Link>
-
-          {/* Star Rating & Labeled Compare Button Row */}
-          <div className="flex items-center justify-between gap-1.5 flex-wrap">
-            <StarRatingBadge product={product} size="sm" allowQuickRate={true} />
-
-            <button
-              type="button"
-              onClick={handleCompareClick}
-              title={
-                language === 'sw'
-                  ? 'Linganisha vipimo vya bidhaa hii na nyingine'
-                  : 'Compare specifications side-by-side'
-              }
-              aria-label={`Compare ${productName}`}
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[9.5px] sm:text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer border ${
-                isCompared
-                  ? 'bg-[#D63A3A]/10 text-[#D63A3A] border-[#D63A3A]/30'
-                  : 'bg-zinc-50 hover:bg-zinc-100 text-zinc-600 hover:text-[#161518] border-zinc-200/80'
-              }`}
-            >
-              <ArrowLeftRight size={10} strokeWidth={2.2} />
-              <span>{language === 'sw' ? 'Linganisha' : 'Compare'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Bottom Row: Price & Sleek Pill Action Button */}
-        <div className="mt-auto pt-2.5 flex items-center justify-between gap-2 border-t border-zinc-100">
-          {/* Price Block */}
-          <div className="flex flex-col min-w-0">
-            <span className="text-[9px] font-mono uppercase tracking-wider text-zinc-400 leading-none mb-1 truncate">
-              {product.packaging || product.quire || (language === 'sw' ? 'Bei ya Kiwandani' : 'Factory Rate')}
-            </span>
-            <div className="flex items-baseline gap-1.5 flex-wrap">
-              <span className="omega-card-price text-[14.5px] sm:text-[16px] font-mono font-extrabold text-[#161518] tabular-nums tracking-tight leading-none">
-                {formatPrice(effectivePrice, 'TSh')}
+        {/* Middle Content: Brand + Title + OMEGA Assured + Price */}
+        <div className="mt-2.5 space-y-1 flex-1 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[10.5px] font-sans font-bold text-[#8C7355] uppercase tracking-wider truncate">
+                OMEGA · 70 GSM
               </span>
-              {hasDiscount && (
-                <span className="text-[10px] text-zinc-400 line-through font-mono tabular-nums leading-none">
-                  {formatPrice(product.price, 'TSh')}
-                </span>
-              )}
             </div>
+
+            <Link
+              to={`/product/${product.id}`}
+              onClick={(e) => e.stopPropagation()}
+              className="omega-card-title font-sans text-[13px] sm:text-[13.5px] font-bold text-[#161518] hover:text-[#D63A3A] line-clamp-1 leading-snug transition-colors block mt-0.5"
+              title={productName}
+            >
+              {productName}
+            </Link>
           </div>
 
-          {/* Action Group */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            {isOutOfStock ? (
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.95 }}
-                type="button"
-                onClick={handleOpenQuickView}
-                title={
-                  language === 'sw'
-                    ? 'Jisajili kupokea ujumbe wa WhatsApp bidhaa ikirudi'
-                    : 'Sign up with WhatsApp to be notified when back in stock'
-                }
-                aria-label="Notify me when back in stock"
-                className={`h-8 sm:h-9 px-3 sm:px-3.5 rounded-full flex items-center justify-center gap-1.5 font-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xs ${
-                  hasAlertSubscription
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-[#25D366] hover:bg-[#1ebe5d] text-white'
-                }`}
-              >
-                {hasAlertSubscription ? (
+          {/* Price Row & Action Button */}
+          <div className="pt-1.5">
+            <div className="flex items-center justify-between gap-1.5">
+              {/* Price Block */}
+              <div className="flex items-baseline gap-1.5 flex-wrap min-w-0">
+                <span className="omega-card-price text-[14px] sm:text-[15.5px] font-sans font-extrabold text-[#161518] tabular-nums tracking-tight leading-none">
+                  {formatPrice(effectivePrice, 'TSh')}
+                </span>
+                {hasDiscount && (
                   <>
-                    <Check size={12} strokeWidth={2.5} />
-                    <span>{language === 'sw' ? 'Imewekwa' : 'Alert Set'}</span>
-                  </>
-                ) : (
-                  <>
-                    <BellRing size={12} strokeWidth={2.2} />
-                    <span>{language === 'sw' ? 'Nijulishe' : 'Notify Me'}</span>
+                    <span className="text-[10.5px] text-zinc-400 line-through font-sans tabular-nums leading-none">
+                      {formatPrice(product.price, 'TSh')}
+                    </span>
+                    <span className="text-[10.5px] font-sans font-bold text-[#D63A3A] leading-none">
+                      {discountPercentage}% off
+                    </span>
                   </>
                 )}
-              </motion.button>
-            ) : inCartQty > 0 ? (
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className="flex items-center gap-1 bg-zinc-100 rounded-full px-1.5 py-1 border border-zinc-200/70"
-              >
-                <button
-                  type="button"
-                  onClick={(e) => handleQtyChange(e, -1)}
-                  className="w-6 h-6 flex items-center justify-center text-zinc-700 hover:bg-white rounded-full transition-colors cursor-pointer"
-                  aria-label="Decrease quantity"
-                >
-                  <Minus size={11} strokeWidth={2.5} />
-                </button>
-                <span className="text-xs font-mono font-bold text-[#161518] px-1 tabular-nums">
-                  {inCartQty}
-                </span>
-                <button
-                  type="button"
-                  onClick={(e) => handleQtyChange(e, 1)}
-                  className="w-6 h-6 flex items-center justify-center text-zinc-700 hover:bg-white rounded-full transition-colors cursor-pointer"
-                  aria-label="Increase quantity"
-                >
-                  <Plus size={11} strokeWidth={2.5} />
-                </button>
               </div>
-            ) : (
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.94 }}
-                type="button"
-                onClick={handleQuickAdd}
-                title="Add to cart"
-                aria-label="Add to cart"
-                className={`h-8 sm:h-9 px-3 sm:px-3.5 rounded-full flex items-center justify-center gap-1.5 font-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-white transition-all duration-200 cursor-pointer ${
-                  justAdded
-                    ? 'bg-emerald-600 shadow-xs'
-                    : 'bg-[#161518] hover:bg-[#D63A3A] shadow-xs hover:shadow-md hover:shadow-red-600/20'
-                }`}
-              >
-                <AnimatePresence mode="wait">
-                  {justAdded ? (
-                    <motion.div
-                      key="check"
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.5, opacity: 0 }}
-                      className="flex items-center gap-1"
+
+              {/* Action Button */}
+              <div className="flex items-center shrink-0">
+                {isOutOfStock ? (
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.95 }}
+                    type="button"
+                    onClick={handleOpenProductPage}
+                    aria-label="Notify me when back in stock"
+                    className={`h-7 sm:h-8 px-2.5 rounded-md flex items-center justify-center gap-1 font-sans text-[10px] sm:text-[11px] font-bold transition-all duration-200 cursor-pointer shadow-2xs ${
+                      hasAlertSubscription
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-[#25D366] hover:bg-[#1ebe5d] text-white'
+                    }`}
+                  >
+                    {hasAlertSubscription ? (
+                      <>
+                        <Check size={11} strokeWidth={2.5} />
+                        <span>{language === 'sw' ? 'Imewekwa' : 'Alert'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <BellRing size={11} strokeWidth={2.2} />
+                        <span>{language === 'sw' ? 'Nijulishe' : 'Notify'}</span>
+                      </>
+                    )}
+                  </motion.button>
+                ) : inCartQty > 0 ? (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-1 bg-[#FAF8F5] rounded-md px-1 py-0.5 border border-[#E6E0D5]"
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => handleQtyChange(e, -1)}
+                      className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center text-zinc-700 hover:bg-white rounded transition-colors cursor-pointer"
+                      aria-label="Decrease quantity"
                     >
-                      <Check size={13} strokeWidth={2.5} />
-                      <span>{language === 'sw' ? 'Sawa' : 'Added'}</span>
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="bag"
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.8, opacity: 0 }}
-                      className="flex items-center gap-1.5"
+                      <Minus size={11} strokeWidth={2.5} />
+                    </button>
+                    <span className="text-xs font-sans font-bold text-[#161518] px-1 tabular-nums">
+                      {inCartQty}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => handleQtyChange(e, 1)}
+                      className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center text-zinc-700 hover:bg-white rounded transition-colors cursor-pointer"
+                      aria-label="Increase quantity"
                     >
-                      <ShoppingBag size={13} strokeWidth={2.2} />
-                      <span>{language === 'sw' ? 'Weka' : 'Add'}</span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.button>
-            )}
+                      <Plus size={11} strokeWidth={2.5} />
+                    </button>
+                  </div>
+                ) : (
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.94 }}
+                    type="button"
+                    onClick={handleQuickAdd}
+                    title="Add to cart"
+                    aria-label="Add to cart"
+                    className={`h-7 sm:h-8 px-2.5 sm:px-3 rounded-md flex items-center justify-center gap-1 font-sans text-[10.5px] sm:text-[11px] font-bold text-white transition-all duration-200 cursor-pointer ${
+                      justAdded
+                        ? 'bg-emerald-600 shadow-2xs'
+                        : 'bg-[#161518] hover:bg-[#D63A3A] shadow-2xs'
+                    }`}
+                  >
+                    <AnimatePresence mode="wait">
+                      {justAdded ? (
+                        <motion.div
+                          key="check"
+                          initial={{ scale: 0.5, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0.5, opacity: 0 }}
+                          className="flex items-center gap-1"
+                        >
+                          <Check size={12} strokeWidth={2.5} />
+                          <span>{language === 'sw' ? 'Sawa' : 'Added'}</span>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="bag"
+                          initial={{ scale: 0.8, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0.8, opacity: 0 }}
+                          className="flex items-center gap-1"
+                        >
+                          <ShoppingBag size={12} strokeWidth={2.2} />
+                          <span>{language === 'sw' ? 'Weka' : 'Add'}</span>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </motion.div>

@@ -1376,7 +1376,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 w-screen h-screen bg-[#FAF8F5] text-zinc-900 flex flex-col overflow-hidden select-none animate-in fade-in duration-150 font-sans">
       {/* ================= TOP APP BAR (STITCH DESIGN) ================= */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-3 xs:px-4 sm:px-6 py-2.5 flex items-center justify-between shrink-0 shadow-2xs">
+      <header className="sticky top-0 z-40 bg-white/92 backdrop-blur-xl border-b border-zinc-200/90 px-3 xs:px-4 sm:px-6 py-2.5 flex items-center justify-between shrink-0 shadow-2xs">
         {/* Left: Back Button */}
         <button
           type="button"
@@ -1391,7 +1391,7 @@ export const ImageEditorModal: React.FC<ImageEditorModalProps> = ({
         {/* Center: Brand Title + Status */}
         <div className="flex flex-col items-center min-w-0 mx-2">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[var(--red)] animate-pulse shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[var(--red)] shrink-0" />
             <h1 className="text-xs xs:text-sm font-bold tracking-wider font-mono uppercase text-zinc-900 flex items-center gap-1 truncate">
               OMEGA <span className="text-[var(--red)] font-extrabold text-[10px] xs:text-[11px] px-1.5 py-0.5 rounded bg-[var(--red)]/10 border border-[var(--red)]/20">STUDIO PRO</span>
             </h1>

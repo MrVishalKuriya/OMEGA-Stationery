@@ -8,17 +8,14 @@ import {
   Package,
   MessageCircle,
   ShoppingBag,
-  Eye,
   Bell,
   CheckCircle2,
   Clock,
   Trash2,
   X,
   ArrowUpLeft,
-  ArrowLeftRight,
 } from 'lucide-react';
 import { formatPrice, Product } from '@/types/store';
-import { useStore } from '@/context/StoreContext';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductImage } from '@/components/ProductImage';
 import { isProductSubscribedForAlert } from '@/services/api';
@@ -29,6 +26,7 @@ import {
   clearRecentSearches,
   subscribeRecentSearches,
 } from '@/utils/recentSearches';
+import { AppSegmentedTabs, AppEmptyState } from '@/components/ui/ReactBitsAppUI';
 
 interface WholesaleCatalogViewProps {
   products: Product[];
@@ -45,7 +43,6 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
   onAddToCart,
   onExportCSV,
 }) => {
-  const { setQuickViewProduct, openCompareWithProduct, isInCompare } = useStore();
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -121,40 +118,22 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
 
         <div className="flex items-center gap-2.5 shrink-0">
           {/* View Switcher (Table vs Grid) */}
-          <div className="flex items-center bg-[var(--surface-2)] p-1 rounded-xl border border-[var(--border)] shadow-xs">
-            <button
-              type="button"
-              onClick={() => setViewMode('table')}
-              aria-label="Table View"
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
-                viewMode === 'table'
-                  ? 'bg-[var(--surface-1)] text-[var(--gold)] border border-[var(--gold)]/30 shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              <List className="w-3.5 h-3.5" />
-              <span>List</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('grid')}
-              aria-label="Grid View"
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
-                viewMode === 'grid'
-                  ? 'bg-[var(--surface-1)] text-[var(--gold)] border border-[var(--gold)]/30 shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              <Grid className="w-3.5 h-3.5" />
-              <span>Grid</span>
-            </button>
-          </div>
+          <AppSegmentedTabs
+            layoutId="wholesale-catalog-view-mode"
+            size="sm"
+            value={viewMode}
+            onChange={(next) => setViewMode(next)}
+            items={[
+              { id: 'table', label: 'List', icon: <List className="w-3.5 h-3.5" /> },
+              { id: 'grid', label: 'Grid', icon: <Grid className="w-3.5 h-3.5" /> },
+            ]}
+          />
 
           {/* Export CSV Button */}
           <button
             type="button"
             onClick={onExportCSV}
-            className="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--gold)] text-xs font-bold font-mono tracking-wider text-[var(--text)] inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-1)]/90 backdrop-blur-md hover:border-[var(--gold)] text-xs font-bold font-mono tracking-wider text-[var(--text)] inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-[var(--gold)]" />
             <span className="hidden min-[400px]:inline">Export CSV</span>
@@ -164,7 +143,7 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
       </div>
 
       {/* Search & Category Filter Controls */}
-      <div className="bg-[var(--surface-1)] p-3.5 sm:p-4 rounded-2xl border border-[var(--border)] shadow-xs mb-6 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div className="bg-[var(--surface-1)]/92 backdrop-blur-xl p-3.5 sm:p-4 rounded-2xl border border-[var(--border)] shadow-xs mb-6 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div ref={searchBoxRef} className="relative w-full md:w-80 shrink-0">
           <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -286,21 +265,25 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
 
       {/* Listing Display */}
       {wholesaleProducts.length === 0 ? (
-        <div className="bg-[var(--surface-1)] p-12 text-center rounded-2xl border border-[var(--border)] text-[var(--text-muted)] shadow-xs">
-          <Package className="w-10 h-10 text-[var(--text-muted)] mx-auto mb-3" />
-          <p className="text-sm font-semibold text-[var(--text)]">No wholesale products found matching your filter.</p>
-          <button
-            type="button"
-            onClick={() => {
-              setSearchTerm('');
-              setSelectedCategory('all');
-              setInStockOnly(false);
-            }}
-            className="mt-3 text-xs font-bold text-[var(--red)] underline font-mono tracking-wider cursor-pointer"
-          >
-            Reset Filters
-          </button>
-        </div>
+        <AppEmptyState
+          icon={<Package className="w-7 h-7 stroke-[1.75]" />}
+          eyebrow="WHOLESALE MASTER CATALOG"
+          title="No wholesale products found matching your filter."
+          description="Try clearing your search query, selecting All Products, or toggling off In Stock."
+          primaryAction={
+            <button
+              type="button"
+              onClick={() => {
+                setSearchTerm('');
+                setSelectedCategory('all');
+                setInStockOnly(false);
+              }}
+              className="px-6 py-2.5 rounded-full bg-[var(--red)] hover:opacity-90 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+            >
+              Reset Filters
+            </button>
+          }
+        />
       ) : viewMode === 'table' ? (
         <>
           {/* ======================================================== */}
@@ -333,17 +316,9 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
                 >
                   {/* Top: Image + Info */}
                   <div className="flex items-start gap-3">
-                    <div
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => setQuickViewProduct(p)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setQuickViewProduct(p);
-                        }
-                      }}
-                      title={`Quick View: ${p.name}`}
+                    <Link
+                      to={`/product/${p.id}`}
+                      title={p.name}
                       className="shrink-0 w-16 h-16 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] relative group/img cursor-pointer"
                     >
                       <ProductImage
@@ -352,10 +327,7 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
                         variant="thumb"
                         className="w-full h-full"
                       />
-                      <span className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
-                        <Eye className="w-4 h-4 text-white" />
-                      </span>
-                    </div>
+                    </Link>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap mb-1">
@@ -410,23 +382,9 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
 
                   {/* Bottom: Action Buttons */}
                   <div className="flex items-center gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => openCompareWithProduct(p.id)}
-                      title="Compare specifications side-by-side"
-                      className={`py-2.5 px-3 rounded-xl text-xs font-bold font-mono uppercase tracking-wider flex items-center justify-center gap-1 border transition-colors cursor-pointer ${
-                        isInCompare(p.id)
-                          ? 'bg-[#D63A3A]/10 text-[#D63A3A] border-[#D63A3A]/30'
-                          : 'bg-[var(--surface-2)] text-[var(--text)] border-[var(--border)] hover:border-[var(--red)]'
-                      }`}
-                    >
-                      <ArrowLeftRight className="w-3.5 h-3.5" />
-                      <span>Compare</span>
-                    </button>
                     {isOutOfStock ? (
-                      <button
-                        type="button"
-                        onClick={() => setQuickViewProduct(p)}
+                      <Link
+                        to={`/product/${p.id}`}
                         className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold font-mono uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer ${
                           hasAlert
                             ? 'bg-emerald-600/15 text-emerald-700 border border-emerald-500/30'
@@ -444,7 +402,7 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
                             <span>Notify Me on WhatsApp</span>
                           </>
                         )}
-                      </button>
+                      </Link>
                     ) : (
                       <>
                         <a
@@ -475,11 +433,11 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
           {/* ======================================================== */}
           {/* 2. DESKTOP RICH DATA TABLE (>= md)                       */}
           {/* ======================================================== */}
-          <div className="hidden md:block bg-[var(--surface-1)] rounded-2xl border border-[var(--border)] shadow-xs overflow-hidden" data-alert-v={alertVersion}>
+          <div className="hidden md:block bg-[var(--surface-1)]/94 backdrop-blur-xl rounded-2xl border border-[var(--border)] shadow-sm overflow-hidden" data-alert-v={alertVersion}>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[var(--surface-2)] text-[var(--text)] uppercase tracking-wider text-[11px] font-mono border-b border-[var(--border)]">
+                  <tr className="bg-[var(--surface-2)]/90 text-[var(--text)] uppercase tracking-wider text-[11px] font-mono border-b border-[var(--border)]">
                     <th className="py-4 px-5 font-bold">Product</th>
                     <th className="py-4 px-4 font-bold">Category</th>
                     <th className="py-4 px-4 font-bold text-[var(--text-muted)]">Retail MSRP</th>
@@ -510,20 +468,12 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
                     )}`;
 
                     return (
-                      <tr key={p.id} className="hover:bg-[var(--surface-2)]/50 transition-colors group">
+                      <tr key={p.id} className="hover:bg-[var(--surface-2)]/60 transition-colors group">
                         <td className="py-4 px-5 font-medium">
                           <div className="flex items-center gap-3.5 group/item">
-                            <div
-                              role="button"
-                              tabIndex={0}
-                              onClick={() => setQuickViewProduct(p)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                  e.preventDefault();
-                                  setQuickViewProduct(p);
-                                }
-                              }}
-                              title={`Quick View: ${p.name}`}
+                            <Link
+                              to={`/product/${p.id}`}
+                              title={p.name}
                               className="w-12 h-12 rounded-xl overflow-hidden border border-[var(--border)] shrink-0 hover:border-[var(--red)] transition-colors bg-[var(--surface-2)] relative group/img cursor-pointer"
                             >
                               <ProductImage
@@ -532,10 +482,7 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
                                 variant="thumb"
                                 className="w-full h-full"
                               />
-                              <span className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
-                                <Eye className="w-3.5 h-3.5 text-white" />
-                              </span>
-                            </div>
+                            </Link>
                             <div>
                               <Link
                                 to={`/product/${p.id}`}
@@ -554,41 +501,27 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
                             {p.category}
                           </span>
                         </td>
-                        <td className="py-4 px-4 font-mono font-medium text-[var(--text-muted)] line-through whitespace-nowrap">
+                        <td className="py-4 px-4 font-mono tabular-nums font-medium text-[var(--text-muted)] line-through whitespace-nowrap">
                           {formatPrice(p.price, currency)}
                         </td>
-                        <td className="py-4 px-4 font-mono font-black text-sm text-emerald-400 whitespace-nowrap">
+                        <td className="py-4 px-4 font-mono tabular-nums font-black text-sm text-emerald-500 whitespace-nowrap">
                           {formatPrice(wholesalePrice, currency)}
                         </td>
                         <td className="py-4 px-4 font-semibold text-[var(--text)] whitespace-nowrap">
-                          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--border)] text-[11px] font-mono">
+                          <span className="px-2.5 py-1 rounded-md bg-[var(--surface-2)] border border-[var(--border)] text-[11px] font-mono tabular-nums">
                             {minOrderQty}
                           </span>
                         </td>
                         <td className="py-4 px-4 whitespace-nowrap">
-                          <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md font-mono">
+                          <span className="text-xs font-bold text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md font-mono tabular-nums">
                             {savePct}% OFF
                           </span>
                         </td>
                         <td className="py-4 px-5 text-center whitespace-nowrap">
                           <div className="flex items-center justify-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => openCompareWithProduct(p.id)}
-                              title="Compare specifications side-by-side"
-                              className={`py-1.5 px-2.5 rounded-lg text-xs font-bold font-mono uppercase tracking-wider inline-flex items-center gap-1 border transition-colors cursor-pointer ${
-                                isInCompare(p.id)
-                                  ? 'bg-[#D63A3A]/10 text-[#D63A3A] border-[#D63A3A]/30'
-                                  : 'bg-[var(--surface-2)] text-[var(--text)] border-[var(--border)] hover:border-[var(--red)]'
-                              }`}
-                            >
-                              <ArrowLeftRight className="w-3.5 h-3.5" />
-                              <span>Compare</span>
-                            </button>
                             {isOutOfStock ? (
-                              <button
-                                type="button"
-                                onClick={() => setQuickViewProduct(p)}
+                              <Link
+                                to={`/product/${p.id}`}
                                 className={`py-1.5 px-3 rounded-lg transition-colors text-xs font-bold font-mono uppercase tracking-wider inline-flex items-center gap-1 shadow-xs cursor-pointer ${
                                   hasAlert
                                     ? 'bg-emerald-600/15 text-emerald-700 border border-emerald-500/30'
@@ -607,7 +540,7 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
                                     <span>Notify Me</span>
                                   </>
                                 )}
-                              </button>
+                              </Link>
                             ) : (
                               <>
                                 <a
