@@ -393,69 +393,82 @@ export const HomePage: React.FC = () => {
       />
 
       {/* ========================================================================= */}
-      {/* 2. "IN THE SPOTLIGHT" 3-CARD PROMOTIONAL ROW (Light Archival Version)     */}
+      {/* 2. "IN THE SPOTLIGHT" 3-CARD PROMOTIONAL ROW (Enhanced Split Editorial UI) */}
       {/* ========================================================================= */}
       <section
         aria-label="In The Spotlight"
-        className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-3"
+        className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-3"
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
+        <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 pb-1 md:pb-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible">
           {[
             {
               tag: 'IN THE SPOTLIGHT',
-              title: 'Counter Book Q2, Q3 & Q4',
-              subtitle: 'Smyth-Sewn 180° Lay-Flat Hardcover',
+              title: 'Counter Books Q2–Q4',
+              subtitle: 'Smyth-Sewn 180° Lay-Flat',
               offer: 'From TSh 6,500',
               to: '/product/prod-omega-cb-q3',
               bgImg: '/omega-products/counter-book-card-bg.jpg',
+              imgPos: 'object-[78%_center]',
             },
             {
-              tag: 'SCHOOL & COLLEGE SALE',
-              title: '200P Classroom Exercise Books',
-              subtitle: '70 GSM Pure White Bond · Single & Double Line',
+              tag: 'SCHOOL SALE',
+              title: '200P Exercise Books',
+              subtitle: '70 GSM Pure White Bond',
               offer: 'From TSh 2,500',
               to: '/product/prod-omega-ex-200p-purple',
               bgImg: '/omega-products/exercise-book-card-bg.jpg',
+              imgPos: 'object-[76%_center]',
             },
             {
               tag: 'WHOLESALE CARTONS',
-              title: 'Heavy Kraft Bahasha A3–A6',
-              subtitle: 'Tear-Resistant Peel & Seal Document Mailers',
+              title: 'Kraft Bahasha A3–A6',
+              subtitle: 'Peel & Seal Mailers',
               offer: 'Save 20% / Box',
               to: '/product/prod-omega-bahasha-a4-pack',
               bgImg: '/omega-products/kraft-bahasha-card-bg.jpg',
+              imgPos: 'object-[72%_center]',
             },
           ].map((spot, idx) => (
             <Link
               key={idx}
               to={spot.to}
-              className="group relative rounded-lg overflow-hidden border border-[#DFCBB5]/90 shadow-xs hover:shadow-md transition-all min-h-[155px] sm:min-h-[175px] flex flex-col justify-between p-4 sm:p-5 bg-[#F7F3EB]"
+              className="group relative rounded-2xl overflow-hidden border border-[#E5D7C3] hover:border-[#D63A3A]/45 bg-gradient-to-br from-[#FBF8F3] via-[#F7F1E7] to-[#F1E7D8] shadow-[0_2px_10px_rgba(20,20,22,0.04)] hover:shadow-[0_12px_28px_-8px_rgba(20,20,22,0.14)] hover:-translate-y-0.5 transition-all duration-300 h-[142px] sm:h-[158px] lg:h-[166px] w-[86vw] max-w-[360px] shrink-0 snap-start md:w-auto md:max-w-none grid grid-cols-[1.18fr_0.82fr]"
             >
-              <img
-                src={spot.bgImg}
-                alt={spot.title}
-                className="absolute inset-0 w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(250,247,242,0.96)_0%,rgba(250,247,242,0.85)_46%,rgba(250,247,242,0.22)_66%,transparent_78%)]" />
+              {/* LEFT ZONE: Dedicated Typography & CTA Column (Zero Overlap, Zero Truncation) */}
+              <div className="relative z-10 flex flex-col justify-between p-3.5 sm:p-4 lg:p-5 pr-2 text-left min-w-0">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#D63A3A] shrink-0" />
+                    <span className="font-mono text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8C6D46]">
+                      {spot.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-[15px] sm:text-[17px] lg:text-[18px] font-extrabold text-[#141416] group-hover:text-[#D63A3A] transition-colors leading-[1.2] tracking-tight">
+                    {spot.title}
+                  </h3>
+                  <p className="text-[11px] sm:text-[11.5px] text-zinc-600 font-medium leading-snug font-sans">
+                    {spot.subtitle}
+                  </p>
+                </div>
 
-              <div className="relative z-10 max-w-[66%] space-y-1 text-left">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-white/95 border border-[#E6DCD0] text-[#8C7355] font-mono text-[9px] font-bold uppercase tracking-wider shadow-2xs">
-                  {spot.tag}
-                </span>
-                <h3 className="text-sm sm:text-base font-sans font-extrabold text-[#141416] group-hover:text-[#D63A3A] transition-colors leading-snug">
-                  {spot.title}
-                </h3>
-                <p className="text-[11px] text-zinc-700 font-medium line-clamp-1 font-sans">
-                  {spot.subtitle}
-                </p>
+                <div className="pt-1.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg bg-[#D63A3A] group-hover:bg-[#B91C1C] text-white font-sans text-[11px] sm:text-xs font-extrabold shadow-xs transition-all whitespace-nowrap">
+                    <span>{spot.offer}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </div>
               </div>
 
-              <div className="relative z-10 pt-3 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#D63A3A] hover:bg-[#B91C1C] text-white font-sans text-xs font-extrabold shadow-xs transition-colors">
-                  {spot.offer}
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </span>
+              {/* RIGHT ZONE: Crisp Framed Studio Product Bay */}
+              <div className="relative h-full w-full overflow-hidden bg-[#EFE4D4]">
+                <img
+                  src={spot.bgImg}
+                  alt={spot.title}
+                  className={`w-full h-full object-cover ${spot.imgPos} group-hover:scale-105 transition-transform duration-500`}
+                  loading="lazy"
+                />
+                {/* Soft edge feather blending left panel seamlessly into studio bay */}
+                <div className="absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#F3E9DB] via-[#F3E9DB]/60 to-transparent pointer-events-none" />
               </div>
             </Link>
           ))}
@@ -463,19 +476,23 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. FRAMED E-COMMERCE COLLECTION CONTAINERS ("Widest collection" & "Interesting finds") */}
+      {/* 4. FRAMED E-COMMERCE COLLECTION CONTAINERS (OMEGA Dark Crimson-Obsidian Theme) */}
       {/* ========================================================================= */}
       <section
         aria-label="Curated Storefront Collections"
-        className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6"
+        className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-5"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div className="flex flex-col gap-5 sm:gap-6">
           {/* Block 1: Widest collection */}
-          <div className="rounded-lg bg-gradient-to-r from-[#D63A3A] via-[#EA580C] to-[#D63A3A] p-3 sm:p-4 shadow-sm">
-            <div className="flex items-center justify-between px-1 pb-2.5 sm:pb-3 text-white">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-200 shrink-0" />
-                <h2 className="text-base sm:text-lg font-sans font-extrabold tracking-tight">
+          <div className="relative overflow-hidden rounded-xl bg-[#111113] border border-[#dc2626]/30 p-3 sm:p-4 lg:p-5 shadow-xl">
+            {/* Ambient Deep Crimson Glows matching Wholesale Hero Theme */}
+            <div className="absolute -top-24 right-1/4 w-[420px] h-[420px] bg-[#dc2626]/20 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute -bottom-24 left-10 w-[360px] h-[360px] bg-[#b91c1c]/18 rounded-full blur-[110px] pointer-events-none" />
+
+            <div className="relative z-10 flex items-center justify-between gap-2 px-1 pb-3 sm:pb-3.5 text-white">
+              <div className="flex items-center gap-2 min-w-0">
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#e3bf9e] shrink-0" />
+                <h2 className="text-sm sm:text-lg font-sans font-extrabold tracking-tight leading-snug">
                   {language === 'sw'
                     ? 'Mkusanyiko Mpana · Counter & Exercise'
                     : 'Widest collection · Counter & Exercise Books'}
@@ -483,14 +500,14 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/catalog"
-                className="inline-flex items-center gap-1 text-xs font-sans font-bold text-white/95 hover:text-white bg-black/15 hover:bg-black/25 px-2.5 py-1 rounded-md transition-colors shrink-0"
+                className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-sans font-bold text-white bg-gradient-to-r from-[#dc2626]/25 via-[#dc2626]/15 to-transparent hover:from-[#dc2626]/40 border border-[#dc2626]/40 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-all shrink-0"
               >
                 <span>{language === 'sw' ? 'Zote' : 'View All'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="relative z-10 flex flex-nowrap overflow-x-auto snap-x snap-mandatory no-scrollbar gap-2.5 pb-1 sm:pb-0 sm:grid sm:grid-cols-4 sm:gap-3.5 sm:overflow-visible">
               {widestCollectionItems.map(({ product, kicker, offerLine }) => {
                 const pName =
                   language === 'sw' && product.nameSw ? product.nameSw : product.name;
@@ -502,9 +519,9 @@ export const HomePage: React.FC = () => {
                   <Link
                     key={product.id}
                     to={`/product/${product.id}`}
-                    className="group bg-white rounded-md p-2 sm:p-2.5 flex flex-col justify-between hover:shadow-md transition-all text-left border border-white"
+                    className="group bg-white rounded-xl p-2 sm:p-2.5 flex flex-col hover:shadow-lg transition-all text-left border border-white/95 w-[44vw] min-w-[152px] max-w-[190px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none"
                   >
-                    <div className="w-full aspect-square rounded overflow-hidden bg-[#f8f9fa] mb-2">
+                    <div className="w-full aspect-square rounded-lg overflow-hidden bg-[#f8f9fa] mb-2">
                       <img
                         src={imgSrc}
                         alt={pName}
@@ -512,14 +529,14 @@ export const HomePage: React.FC = () => {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <div>
-                      <span className="block text-[10px] font-sans text-zinc-500 truncate">
+                    <div className="flex flex-col flex-1">
+                      <span className="block text-[10.5px] font-sans text-zinc-500 truncate">
                         {kicker}
                       </span>
-                      <h3 className="text-[11.5px] sm:text-xs font-sans font-bold text-[#202124] truncate mt-0.5">
+                      <h3 className="text-[11.5px] sm:text-[13px] font-sans font-bold text-[#141416] line-clamp-2 leading-snug mt-0.5">
                         {pName}
                       </h3>
-                      <span className="block text-[11.5px] sm:text-xs font-sans font-extrabold text-[#D63A3A] mt-0.5 truncate">
+                      <span className="block text-[11.5px] sm:text-[13px] font-sans font-extrabold text-[#D63A3A] mt-auto pt-1 truncate">
                         {offerLine}
                       </span>
                     </div>
@@ -530,11 +547,15 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Block 2: Interesting finds */}
-          <div className="rounded-lg bg-gradient-to-r from-[#EA580C] via-[#D63A3A] to-[#B91C1C] p-3 sm:p-4 shadow-sm">
-            <div className="flex items-center justify-between px-1 pb-2.5 sm:pb-3 text-white">
-              <div className="flex items-center gap-2">
-                <Tag className="w-4 h-4 sm:w-5 sm:h-5 text-amber-200 shrink-0" />
-                <h2 className="text-base sm:text-lg font-sans font-extrabold tracking-tight">
+          <div className="relative overflow-hidden rounded-xl bg-[#111113] border border-[#dc2626]/30 p-3 sm:p-4 lg:p-5 shadow-xl">
+            {/* Ambient Deep Crimson Glows matching Wholesale Hero Theme */}
+            <div className="absolute -top-24 left-1/4 w-[420px] h-[420px] bg-[#dc2626]/18 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute -bottom-24 right-10 w-[360px] h-[360px] bg-[#b91c1c]/18 rounded-full blur-[110px] pointer-events-none" />
+
+            <div className="relative z-10 flex items-center justify-between gap-2 px-1 pb-3 sm:pb-3.5 text-white">
+              <div className="flex items-center gap-2 min-w-0">
+                <Tag className="w-4 h-4 sm:w-5 sm:h-5 text-[#e3bf9e] shrink-0" />
+                <h2 className="text-sm sm:text-lg font-sans font-extrabold tracking-tight leading-snug">
                   {language === 'sw'
                     ? 'Vifaa Maalum · Ofisi & Bahasha'
                     : 'Interesting finds · Registers & Kraft Bahasha'}
@@ -542,14 +563,14 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/wholesale"
-                className="inline-flex items-center gap-1 text-xs font-sans font-bold text-white/95 hover:text-white bg-black/15 hover:bg-black/25 px-2.5 py-1 rounded-md transition-colors shrink-0"
+                className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-sans font-bold text-white bg-gradient-to-r from-[#dc2626]/25 via-[#dc2626]/15 to-transparent hover:from-[#dc2626]/40 border border-[#dc2626]/40 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-all shrink-0"
               >
                 <span>{language === 'sw' ? 'Jumla' : 'Wholesale'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="relative z-10 flex flex-nowrap overflow-x-auto snap-x snap-mandatory no-scrollbar gap-2.5 pb-1 sm:pb-0 sm:grid sm:grid-cols-4 sm:gap-3.5 sm:overflow-visible">
               {interestingFindsItems.map(({ product, kicker, offerLine }) => {
                 const pName =
                   language === 'sw' && product.nameSw ? product.nameSw : product.name;
@@ -561,9 +582,9 @@ export const HomePage: React.FC = () => {
                   <Link
                     key={product.id}
                     to={`/product/${product.id}`}
-                    className="group bg-white rounded-md p-2 sm:p-2.5 flex flex-col justify-between hover:shadow-md transition-all text-left border border-white"
+                    className="group bg-white rounded-xl p-2 sm:p-2.5 flex flex-col hover:shadow-lg transition-all text-left border border-white/95 w-[44vw] min-w-[152px] max-w-[190px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none"
                   >
-                    <div className="w-full aspect-square rounded overflow-hidden bg-[#f8f9fa] mb-2">
+                    <div className="w-full aspect-square rounded-lg overflow-hidden bg-[#f8f9fa] mb-2">
                       <img
                         src={imgSrc}
                         alt={pName}
@@ -571,14 +592,14 @@ export const HomePage: React.FC = () => {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <div>
-                      <span className="block text-[10px] font-sans text-zinc-500 truncate">
+                    <div className="flex flex-col flex-1">
+                      <span className="block text-[10.5px] font-sans text-zinc-500 truncate">
                         {kicker}
                       </span>
-                      <h3 className="text-[11.5px] sm:text-xs font-sans font-bold text-[#202124] truncate mt-0.5">
+                      <h3 className="text-[11.5px] sm:text-[13px] font-sans font-bold text-[#141416] line-clamp-2 leading-snug mt-0.5">
                         {pName}
                       </h3>
-                      <span className="block text-[11.5px] sm:text-xs font-sans font-extrabold text-[#161518] mt-0.5 truncate">
+                      <span className="block text-[11.5px] sm:text-[13px] font-sans font-extrabold text-[#D63A3A] mt-auto pt-1 truncate">
                         {offerLine}
                       </span>
                     </div>
@@ -1066,30 +1087,32 @@ export const HomePage: React.FC = () => {
       </AnimatePresence>
 
       {/* ========================================================================= */}
-      {/* 8. PROMOTIONAL WHOLESALE CARTON RATES BANNER */}
+      {/* 8. PROMOTIONAL WHOLESALE CARTON RATES BANNER (OMEGA Dark Crimson-Obsidian Theme) */}
       {/* ========================================================================= */}
-      <section className="bg-[var(--surface-2)] text-[var(--text)] border-t border-b border-[var(--border)] py-8 sm:py-10 relative overflow-hidden transition-colors duration-200">
-        <HaikeiBlobGlow color="red" position="center" size="lg" className="opacity-25" />
+      <section className="bg-[#111113] text-white border-t border-b border-[#dc2626]/30 py-9 sm:py-11 relative overflow-hidden">
+        {/* Soft Ambient Deep Crimson Glows matching Wholesale Hero Theme */}
+        <div className="absolute -top-24 right-1/4 w-[420px] h-[420px] bg-[#dc2626]/20 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute -bottom-24 left-10 w-[360px] h-[360px] bg-[#b91c1c]/18 rounded-full blur-[110px] pointer-events-none" />
 
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="flex items-center gap-4 shrink-0">
-              <div className="font-serif font-black text-4xl sm:text-5xl lg:text-6xl text-[var(--red)] tracking-tight leading-none">
+              <div className="font-serif font-black text-4xl sm:text-5xl lg:text-6xl bg-gradient-to-r from-[#e3bf9e] via-[#dc2626] to-[#e3bf9e] bg-clip-text text-transparent tracking-tight leading-none">
                 20<span className="text-xl sm:text-2xl font-sans">%</span>
-                <span className="block text-[11px] font-mono font-bold tracking-widest uppercase text-[var(--gold)]">
+                <span className="block text-[11px] font-mono font-bold tracking-widest uppercase text-[#e3bf9e] mt-1">
                   OFF CARTONS
                 </span>
               </div>
-              <div className="w-px h-12 bg-[var(--border)] hidden sm:block" />
+              <div className="w-px h-12 bg-white/15 hidden md:block" />
             </div>
 
-            <div className="space-y-1 max-w-xl">
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-[var(--text)] tracking-wide">
+            <div className="space-y-1.5 max-w-xl w-full px-1 sm:px-0">
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-white tracking-wide leading-snug">
                 {language === 'sw'
                   ? 'Kwa sababu taasisi yako inastahili ubora usio na kifani.'
                   : 'Because your institution deserves genuine lasting quality.'}
               </h3>
-              <p className="text-xs text-[var(--text-muted)] font-sans">
+              <p className="text-xs sm:text-[13px] text-stone-300 font-sans leading-relaxed">
                 {language === 'sw'
                   ? 'Furahia punguzo la kiwandani kwa oda zote za jumla za katoni za vitabu na bahasha.'
                   : 'Enjoy special factory carton rates on all bulk counter books and exercise reams for schools and tenders.'}
@@ -1100,7 +1123,7 @@ export const HomePage: React.FC = () => {
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
                 <Link
                   to="/wholesale"
-                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[var(--red)] hover:bg-[var(--red-hover)] text-white text-xs font-mono font-bold tracking-wider uppercase transition-colors shadow-md shadow-red-950/40 cursor-pointer"
+                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-mono font-bold tracking-wider uppercase transition-colors shadow-lg shadow-red-950/50 border border-[#dc2626]/50 cursor-pointer"
                 >
                   <span>{language === 'sw' ? 'BEI ZA JUMLA' : 'SHOP WHOLESALE CARTONS'}</span>
                 </Link>
