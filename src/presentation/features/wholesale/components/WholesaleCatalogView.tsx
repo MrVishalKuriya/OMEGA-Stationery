@@ -163,7 +163,7 @@ export const WholesaleCatalogView: React.FC<WholesaleCatalogViewProps> = ({
                 setIsSearchDropdownOpen(false);
               }
             }}
-            placeholder="Search products, SKU, or specs..."
+            placeholder="Search"
             className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-[var(--border)] focus:outline-none focus:border-[var(--red)] bg-[var(--surface-2)] text-[var(--text)] placeholder:text-[var(--text-muted)] transition-all font-sans"
           />
           {searchTerm && (

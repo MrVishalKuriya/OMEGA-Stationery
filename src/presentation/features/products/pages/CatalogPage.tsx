@@ -485,7 +485,7 @@ export const CatalogPage: React.FC = () => {
                 type="text"
                 value={quireSearch}
                 onChange={(e) => setQuireSearch(e.target.value)}
-                placeholder="Search Quire or Ruling"
+                placeholder="Search"
                 className="w-full pl-7 pr-2 py-1 border-b border-[#E6E0D5] text-xs focus:outline-none focus:border-[#D63A3A]"
               />
             </div>

@@ -150,7 +150,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             <div className="flex items-center gap-3 min-w-0">
               <Search className="w-4 h-4 text-[var(--gold)] shrink-0 group-hover:scale-110 transition-transform stroke-[2]" />
               <span className="font-medium text-[var(--text-muted)] group-hover:text-[var(--text)] truncate">
-                {language === 'sw' ? 'Tafuta bidhaa, madaftari...' : 'Search notebooks, folios...'}
+                Search
               </span>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-[var(--surface-1)] border border-[var(--border)] group-hover:border-[var(--gold)] text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--gold)] shrink-0 transition-colors">

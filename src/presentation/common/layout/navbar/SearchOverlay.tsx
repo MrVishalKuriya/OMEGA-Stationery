@@ -297,11 +297,7 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose })
                 enterKeyHint="search"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder={
-                  language === 'sw'
-                    ? 'Tafuta madaftari, counter books, bahasha, kurasa...'
-                    : 'Search books, SKUs, or jump to any page...'
-                }
+                placeholder="Search"
                 className="flex-1 bg-transparent text-sm sm:text-[15px] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
               {searchTerm && (

@@ -160,11 +160,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               if (!isDropdownOpen) setIsDropdownOpen(true);
             }}
             onKeyDown={handleKeyDown}
-            placeholder={
-              language === 'sw'
-                ? 'Tafuta daftari, kurasa, au SKU...'
-                : 'Search notebooks, pages, SKU...'
-            }
+            placeholder="Search"
             aria-label="Search catalog products"
             aria-expanded={isDropdownOpen}
             className="w-full pl-9 pr-8 py-2 text-xs rounded-full border border-[var(--border)] focus:outline-none focus:border-[var(--red)] bg-[var(--surface-2)] text-[var(--text)] placeholder:text-[var(--text-muted)] transition-colors"
