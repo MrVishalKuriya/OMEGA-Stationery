@@ -811,135 +811,143 @@ export const ProductDetailsPage: React.FC = () => {
                 </div>
               </div>
             )}
-
-            {/* 5. Product-According Description, Color Swatches & Dynamic Specifications */}
-            <div className="pt-5 border-t border-[#e8eaed] space-y-5">
-              {(product.description || product.descriptionSw) && (
-                <div className="space-y-1.5">
-                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
-                    {language === 'sw' ? 'Maelezo ya Bidhaa' : 'Product Overview'}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#5f6368] leading-relaxed">
-                    {language === 'sw' && product.descriptionSw ? product.descriptionSw : product.description}
-                  </p>
-                </div>
-              )}
-
-              {Array.isArray(product.colorOptions) && product.colorOptions.length > 0 && (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
-                      {language === 'sw' ? 'Chagua Rangi / Jalada' : 'Select Cover / Color Option'}
-                    </h3>
-                    {selectedColor && (
-                      <span className="text-xs font-bold text-[#D63A3A]">{selectedColor}</span>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {product.colorOptions.map((c, idx) => {
-                      const isActive = selectedColor === c.name;
-                      return (
-                        <button
-                          key={`${c.name}-${idx}`}
-                          type="button"
-                          onClick={() => setSelectedColor(c.name)}
-                          className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
-                            isActive
-                              ? 'bg-red-50 border-[#D63A3A] text-[#D63A3A] ring-2 ring-[#D63A3A]/20'
-                              : 'bg-zinc-50 hover:bg-red-50/60 border-zinc-200 text-zinc-800'
-                          }`}
-                        >
-                          <span
-                            className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"
-                            style={{ backgroundColor: c.hex || '#D63A3A' }}
-                          />
-                          <span>{c.name}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Category-Specific Highlight Badges */}
-              {(() => {
-                const cat = (product.category || '').toLowerCase();
-                const badges = cat.includes('exercise')
-                  ? ['Smooth Writing Paper', 'Durable Stiff Cover', 'School & Bulk Ready']
-                  : cat.includes('bahasha') || cat.includes('envelope')
-                  ? ['Heavy Kraft Paper', 'Precision Die-Cut', 'Bulk Carton Savings']
-                  : cat.includes('register')
-                  ? ['Archival Hardcover', 'Numbered Ledger Format', 'Institutional Grade']
-                  : cat.includes('counter')
-                  ? ['70 GSM Bleed-Proof', 'Thread-Sewn Spine', 'Factory Carton Rate']
-                  : ['Genuine OMEGA Quality', 'Ready Stock Dispatch', 'Wholesale & Retail'];
-
-                return (
-                  <div className="flex flex-wrap gap-2">
-                    {badges.map((b) => (
-                      <span
-                        key={b}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-[11px] font-semibold"
-                      >
-                        <CheckCircle className="w-3.5 h-3.5 text-[#D63A3A]" />
-                        <span>{b}</span>
-                      </span>
-                    ))}
-                  </div>
-                );
-              })()}
-
-              {(() => {
-                const specItems: Array<{ label: string; value: string }> = [];
-                const seenLabels = new Set<string>();
-                const pushSpec = (label: string, value?: string | number | null) => {
-                  const valStr = value !== undefined && value !== null ? String(value).trim() : '';
-                  const key = label.trim().toLowerCase();
-                  if (!valStr || seenLabels.has(key)) return;
-                  seenLabels.add(key);
-                  specItems.push({ label, value: valStr });
-                };
-
-                if (Array.isArray(product.specifications)) {
-                  product.specifications.forEach((s) => pushSpec(s.label, s.value));
-                }
-                pushSpec(language === 'sw' ? 'Kategoria' : 'Category', product.category);
-                pushSpec(language === 'sw' ? 'Kurasa' : 'Pages / Capacity', product.pageCount);
-                pushSpec(language === 'sw' ? 'Quire' : 'Quire', product.quire);
-                pushSpec(language === 'sw' ? 'Aina ya Karatasi' : 'Paper Grade', product.paperType);
-                pushSpec(language === 'sw' ? 'Ufungaji / Mshono' : 'Binding', product.binding);
-                pushSpec(language === 'sw' ? 'Katoni / Pakiti' : 'Packaging', product.packaging);
-                pushSpec(language === 'sw' ? 'Usafirishaji' : 'Dispatch', product.dispatchTime);
-                pushSpec('Barcode (EAN-13)', product.barcode);
-
-                if (specItems.length === 0) return null;
-
-                return (
-                  <div className="space-y-2.5">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
-                      {language === 'sw' ? 'Vipimo vya Bidhaa' : 'Product Specifications'}
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {specItems.map((spec) => (
-                        <div
-                          key={spec.label}
-                          className="p-3 rounded-xl bg-red-50/40 border border-red-100/80 flex flex-col justify-center"
-                        >
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-                            {spec.label}
-                          </span>
-                          <span className="text-xs font-bold text-zinc-900 mt-0.5">
-                            {spec.value}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })()}
-            </div>
           </div>
         </div>
+
+        {/* ===================================================================== */}
+        {/* FULL-WIDTH BALANCED OVERVIEW & SPECIFICATIONS (NO EMPTY SPACE)        */}
+        {/* ===================================================================== */}
+        <section className="pt-8 border-t border-[#e8eaed] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Left (5 cols): Overview, Cover Selector & Category Highlights */}
+          <div className="lg:col-span-5 space-y-5">
+            {(product.description || product.descriptionSw) && (
+              <div className="space-y-2">
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
+                  {language === 'sw' ? 'Maelezo ya Bidhaa' : 'Product Overview'}
+                </h2>
+                <p className="text-sm text-[#5f6368] leading-relaxed">
+                  {language === 'sw' && product.descriptionSw ? product.descriptionSw : product.description}
+                </p>
+              </div>
+            )}
+
+            {Array.isArray(product.colorOptions) && product.colorOptions.length > 0 && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
+                    {language === 'sw' ? 'Chagua Rangi / Jalada' : 'Select Cover / Color Option'}
+                  </h3>
+                  {selectedColor && (
+                    <span className="text-xs font-bold text-[#D63A3A]">{selectedColor}</span>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {product.colorOptions.map((c, idx) => {
+                    const isActive = selectedColor === c.name;
+                    return (
+                      <button
+                        key={`${c.name}-${idx}`}
+                        type="button"
+                        onClick={() => setSelectedColor(c.name)}
+                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-red-50 border-[#D63A3A] text-[#D63A3A] ring-2 ring-[#D63A3A]/20'
+                            : 'bg-zinc-50 hover:bg-red-50/60 border-zinc-200 text-zinc-800'
+                        }`}
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"
+                          style={{ backgroundColor: c.hex || '#D63A3A' }}
+                        />
+                        <span>{c.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Category-Specific Highlight Badges */}
+            {(() => {
+              const cat = (product.category || '').toLowerCase();
+              const badges = cat.includes('exercise')
+                ? ['Smooth Writing Paper', 'Durable Stiff Cover', 'School & Bulk Ready']
+                : cat.includes('bahasha') || cat.includes('envelope')
+                ? ['Heavy Kraft Paper', 'Precision Die-Cut', 'Bulk Carton Savings']
+                : cat.includes('register')
+                ? ['Archival Hardcover', 'Numbered Ledger Format', 'Institutional Grade']
+                : cat.includes('counter')
+                ? ['70 GSM Bleed-Proof', 'Thread-Sewn Spine', 'Factory Carton Rate']
+                : ['Genuine OMEGA Quality', 'Ready Stock Dispatch', 'Wholesale & Retail'];
+
+              return (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {badges.map((b) => (
+                    <span
+                      key={b}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-100 text-zinc-700 text-[11px] font-semibold"
+                    >
+                      <CheckCircle className="w-3.5 h-3.5 text-[#D63A3A]" />
+                      <span>{b}</span>
+                    </span>
+                  ))}
+                </div>
+              );
+            })()}
+          </div>
+
+          {/* Right (7 cols): Full-Width Responsive Specifications Matrix */}
+          <div className="lg:col-span-7">
+            {(() => {
+              const specItems: Array<{ label: string; value: string }> = [];
+              const seenLabels = new Set<string>();
+              const pushSpec = (label: string, value?: string | number | null) => {
+                const valStr = value !== undefined && value !== null ? String(value).trim() : '';
+                const key = label.trim().toLowerCase();
+                if (!valStr || seenLabels.has(key)) return;
+                seenLabels.add(key);
+                specItems.push({ label, value: valStr });
+              };
+
+              if (Array.isArray(product.specifications)) {
+                product.specifications.forEach((s) => pushSpec(s.label, s.value));
+              }
+              pushSpec(language === 'sw' ? 'Kategoria' : 'Category', product.category);
+              pushSpec(language === 'sw' ? 'Kurasa' : 'Pages / Capacity', product.pageCount);
+              pushSpec(language === 'sw' ? 'Quire' : 'Quire', product.quire);
+              pushSpec(language === 'sw' ? 'Aina ya Karatasi' : 'Paper Grade', product.paperType);
+              pushSpec(language === 'sw' ? 'Ufungaji / Mshono' : 'Binding', product.binding);
+              pushSpec(language === 'sw' ? 'Katoni / Pakiti' : 'Packaging', product.packaging);
+              pushSpec(language === 'sw' ? 'Usafirishaji' : 'Dispatch', product.dispatchTime);
+              pushSpec('Barcode (EAN-13)', product.barcode);
+
+              if (specItems.length === 0) return null;
+
+              return (
+                <div className="space-y-3">
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
+                    {language === 'sw' ? 'Vipimo vya Bidhaa' : 'Product Specifications'}
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    {specItems.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="p-3.5 rounded-xl bg-red-50/40 border border-red-100/80 flex flex-col justify-center"
+                      >
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                          {spec.label}
+                        </span>
+                        <span className="text-xs font-bold text-zinc-900 mt-1">
+                          {spec.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        </section>
 
         {/* ===================================================================== */}
         {/* STAR-BASED PRODUCT RATINGS & CUSTOMER REVIEWS SECTION                 */}
