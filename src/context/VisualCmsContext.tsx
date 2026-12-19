@@ -152,20 +152,6 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       };
 
       try {
-        // Optimistically update state & localStorage immediately so the UI shows the new content right away
-        setContentMap((prev) => {
-          const next = { ...prev, [key]: entry };
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-          } catch {}
-          return next;
-        });
-
-        if (tableMissingRef.current) {
-          showToast('Saved locally! Create web_content table in Supabase SQL Editor for cloud sync.');
-          return true;
-        }
-
         const { error } = await supabase
           .from('web_content')
           .upsert(entry, { onConflict: 'key' });
@@ -173,18 +159,26 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         if (error) {
           if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
             tableMissingRef.current = true;
-            showToast('Saved locally! Run web_content SQL in Supabase to sync across all devices.');
+            showToast('Supabase table "web_content" missing! Run the SQL migration in Supabase Dashboard.');
           } else {
-            showToast(`Saved locally (DB sync warning: ${error.message})`);
+            showToast(`Failed to save to Supabase: ${error.message}`);
           }
-          return true;
+          return false;
         }
 
-        showToast('Web content saved to database!');
+        tableMissingRef.current = false;
+        setContentMap((prev) => {
+          const next = { ...prev, [key]: entry };
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+          } catch {}
+          return next;
+        });
+        showToast('Saved to Supabase! Synced across all devices.');
         return true;
       } catch (err: any) {
-        showToast(err?.message ? `Saved locally (${err.message})` : 'Saved locally.');
-        return true;
+        showToast(err?.message || 'Error saving to Supabase.');
+        return false;
       } finally {
         setIsSaving(false);
       }
@@ -197,6 +191,12 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       if (!isAdmin) return false;
       setIsSaving(true);
       try {
+        const { error } = await supabase.from('web_content').delete().eq('key', key);
+        if (error) {
+          showToast(`Failed to reset in Supabase: ${error.message}`);
+          return false;
+        }
+
         setContentMap((prev) => {
           const next = { ...prev };
           delete next[key];
@@ -205,18 +205,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           } catch {}
           return next;
         });
-
-        if (!tableMissingRef.current) {
-          const { error } = await supabase.from('web_content').delete().eq('key', key);
-          if (error) {
-            if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
-              tableMissingRef.current = true;
-            }
-            showToast('Restored original text locally.');
-            return true;
-          }
-        }
-        showToast('Restored original text.');
+        showToast('Restored original text in Supabase.');
         return true;
       } finally {
         setIsSaving(false);
