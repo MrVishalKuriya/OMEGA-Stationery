@@ -191,6 +191,7 @@ function mapSupabaseRecordToProduct(row: any): Product {
     gallery: images.length > 0 ? images : undefined,
     specifications: Array.isArray(row.specifications) ? row.specifications : undefined,
     colorOptions: Array.isArray(row.color_options) ? row.color_options : undefined,
+    isDemoData: false,
   };
 }
 
