@@ -24,6 +24,7 @@ interface VisualCmsContextValue {
 }
 
 const STORAGE_KEY = 'omega_web_content_cache_v1';
+const USE_SUPABASE_WEB_CONTENT = import.meta.env.VITE_ENABLE_WEB_CONTENT_TABLE === 'true';
 
 const VisualCmsContext = createContext<VisualCmsContextValue>({
   isAdmin: false,
@@ -74,7 +75,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [isAdmin, isEditMode]);
 
   const loadAllContent = useCallback(async () => {
-    if (tableMissingRef.current) return;
+    if (!USE_SUPABASE_WEB_CONTENT || tableMissingRef.current) return;
     try {
       const { data, error } = await supabase
         .from('web_content')
@@ -103,6 +104,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, []);
 
   useEffect(() => {
+    if (!USE_SUPABASE_WEB_CONTENT) return;
     loadAllContent();
 
     const channel = supabase
@@ -169,7 +171,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
       try {
         let savedToSupabase = false;
-        if (!tableMissingRef.current) {
+        if (USE_SUPABASE_WEB_CONTENT && !tableMissingRef.current) {
           const { error } = await supabase
             .from('web_content')
             .upsert(entry, { onConflict: 'key' });
@@ -215,7 +217,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
       try {
         let resetInSupabase = false;
-        if (!tableMissingRef.current) {
+        if (USE_SUPABASE_WEB_CONTENT && !tableMissingRef.current) {
           const { error } = await supabase.from('web_content').delete().eq('key', key);
           if (error) {
             if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
