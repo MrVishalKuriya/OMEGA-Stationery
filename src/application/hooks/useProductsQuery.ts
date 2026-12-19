@@ -174,7 +174,6 @@ function mapSupabaseRecordToProduct(row: any): Product {
     stockStatus: stockMap[row.stock_status] || 'In Stock',
     stockQuantity: typeof row.stock_quantity === 'number' ? row.stock_quantity : 100,
     featured: Boolean(row.is_featured),
-    isNew: Boolean(row.is_new),
     badge: meta.badge || undefined,
     quire: meta.quire || undefined,
     pageCount: meta.pageCount || row.quires_pages || undefined,
