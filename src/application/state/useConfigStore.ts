@@ -57,8 +57,11 @@ export const useConfigStore = create<ConfigState>()(
       syncConfigFromDb: async () => {
         try {
           const res = await fetchStoreConfigFromDb();
-          if (res && res.success && res.data) {
-            set({ storeConfig: { ...INITIAL_STORE_CONFIG, ...res.data } });
+          if (res && typeof res === 'object') {
+            const configData = res.success && res.data ? res.data : res;
+            if (configData && (configData.businessName || configData.visualCmsContent)) {
+              set({ storeConfig: { ...INITIAL_STORE_CONFIG, ...configData } });
+            }
           }
         } catch {
           // Keep current config

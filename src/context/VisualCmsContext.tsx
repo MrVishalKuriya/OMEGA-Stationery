@@ -24,7 +24,7 @@ interface VisualCmsContextValue {
 }
 
 const STORAGE_KEY = 'omega_web_content_cache_v1';
-const USE_SUPABASE_WEB_CONTENT = import.meta.env.VITE_ENABLE_WEB_CONTENT_TABLE === 'true';
+const USE_SUPABASE_WEB_CONTENT = true;
 
 const VisualCmsContext = createContext<VisualCmsContextValue>({
   isAdmin: false,
