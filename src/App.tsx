@@ -1,6 +1,8 @@
 import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { StoreProvider } from './application';
+import { VisualCmsProvider } from '@/context/VisualCmsContext';
+import { VisualCmsOverlay } from '@/components/admin/VisualCmsOverlay';
 import {
   Layout,
   ErrorBoundary,
@@ -140,10 +142,11 @@ export default function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <StoreProvider>
-          <ServerWakingBanner />
-          <BrowserRouter>
-            <ScrollToTop />
-            <Layout>
+          <VisualCmsProvider>
+            <ServerWakingBanner />
+            <BrowserRouter>
+              <ScrollToTop />
+              <Layout>
               <Suspense fallback={<RouteLoader />}>
               <Routes>
                 <Route path="/" element={<HomePage />} />
@@ -201,8 +204,10 @@ export default function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
-          </Layout>
-        </BrowserRouter>
+            </Layout>
+            <VisualCmsOverlay />
+          </BrowserRouter>
+        </VisualCmsProvider>
       </StoreProvider>
     </QueryClientProvider>
   </ErrorBoundary>

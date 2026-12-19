@@ -53,7 +53,9 @@ import {
   Image as ImageIcon,
   Crop,
   ArrowLeft,
+  Pencil,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import {
   AnimatedAllItemsIcon,
   AnimatedInStockIcon,
@@ -68,6 +70,7 @@ import { ImageEditorModal } from '@/components/admin/ImageEditorModal';
 import { AdminManagementPanel } from '@/components/admin/AdminManagementPanel';
 import { AdminOverviewPanel } from '@/components/admin/AdminOverviewPanel';
 import { useStore } from '@/context/StoreContext';
+import { useVisualCms } from '@/context/VisualCmsContext';
 import { isMainAdmin } from '@/application/state/useAuthStore';
 import { useProductCacheInvalidation } from '@/application/hooks/useProductCacheInvalidation';
 import {
@@ -140,6 +143,8 @@ const OMEGA_IMAGE_PRESETS = [
 ];
 
 export const AdminDashboardPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { setIsEditMode } = useVisualCms();
   const {
     currentUser,
     products,
@@ -4656,7 +4661,18 @@ export const AdminDashboardPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3 flex-wrap">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsEditMode(true);
+                  navigate('/');
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D63A3A] hover:bg-[#b91c1c] text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                <span>Launch Visual Web Editor</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
