@@ -21,6 +21,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { SEOHead } from '@/components/SEOHead';
 import { TRANSLATIONS } from '@/data/translations';
 import { formatPrice } from '@/types/store';
+import { DeferredSection } from '@/components/common/DeferredSection';
 import {
   HaikeiWaveDivider,
   HaikeiBlobGlow,
@@ -774,8 +775,10 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. SHOP BY COLLECTION (Interactive Studio Podium Cards) */}
+      {/* 7. BELOW-THE-FOLD SECTIONS (Progressive Lazy-Load on Scroll)              */}
       {/* ========================================================================= */}
+      <DeferredSection minHeight="320px">
+      {/* 7. SHOP BY COLLECTION (Interactive Studio Podium Cards) */}
       <section className="pt-6 sm:pt-10 pb-6 sm:pb-10 bg-[var(--bg)] border-t border-[var(--border)] relative overflow-hidden transition-colors duration-200">
         <HaikeiBlobGlow color="gold" position="top-right" size="md" className="opacity-20" />
         <HaikeiBlobGlow color="red" position="bottom-left" size="lg" className="opacity-15" />
@@ -1335,6 +1338,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       <HaikeiWaveDivider topFill="var(--surface-1)" fill="var(--bg)" />
+      </DeferredSection>
     </div>
   );
 };
