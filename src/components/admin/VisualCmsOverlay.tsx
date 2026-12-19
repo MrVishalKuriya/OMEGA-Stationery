@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Pencil, Check, X, RotateCcw, Loader2, Sparkles } from 'lucide-react';
 import { useVisualCms } from '@/context/VisualCmsContext';
@@ -58,38 +58,47 @@ export const VisualCmsOverlay: React.FC = () => {
   const [hoveredEl, setHoveredEl] = useState<HTMLElement | null>(null);
   const [editTarget, setEditTarget] = useState<EditTarget | null>(null);
   const [draftText, setDraftText] = useState('');
+  const isApplyingRef = useRef(false);
 
   // Apply all saved database overrides to matching DOM elements on current page
   const applyOverrides = useCallback(() => {
+    if (isApplyingRef.current) return;
     const entries = Object.values(contentMap);
     if (entries.length === 0) return;
 
-    const candidates = document.querySelectorAll<HTMLElement>(
-      'h1, h2, h3, h4, h5, p, span, a, button, li'
-    );
+    isApplyingRef.current = true;
+    try {
+      const candidates = document.querySelectorAll<HTMLElement>(
+        'h1, h2, h3, h4, h5, p, span, a, button, li'
+      );
 
-    candidates.forEach((el) => {
-      if (el.closest('[data-cms-ignore="true"]')) return;
-      const origAttr = el.getAttribute('data-cms-orig');
-      const currentText = getDirectText(el);
-      const baseText = origAttr || currentText;
-      if (!baseText) return;
+      candidates.forEach((el) => {
+        if (el.closest('[data-cms-ignore="true"]')) return;
+        const origAttr = el.getAttribute('data-cms-orig');
+        const currentText = getDirectText(el);
+        const baseText = origAttr || currentText;
+        if (!baseText) return;
 
-      const key = buildKey(el, baseText, pathname);
-      const saved = contentMap[key];
-      if (saved && saved.custom_text && el.textContent !== saved.custom_text) {
-        el.textContent = saved.custom_text;
-      }
-    });
+        const key = buildKey(el, baseText, pathname);
+        const saved = contentMap[key];
+        if (saved && saved.custom_text && (el.textContent || '').trim() !== saved.custom_text) {
+          el.textContent = saved.custom_text;
+        }
+      });
+    } finally {
+      isApplyingRef.current = false;
+    }
   }, [contentMap, pathname]);
 
   useEffect(() => {
     applyOverrides();
     const timer = setTimeout(applyOverrides, 350);
     const observer = new MutationObserver(() => {
-      applyOverrides();
+      if (!isApplyingRef.current) {
+        applyOverrides();
+      }
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 
     return () => {
       clearTimeout(timer);
@@ -190,8 +199,17 @@ export const VisualCmsOverlay: React.FC = () => {
 
     const ok = await saveContent(editTarget.key, editTarget.defaultText, trimmed, pathname);
     if (ok) {
-      editTarget.element.textContent = trimmed;
+      isApplyingRef.current = true;
+      try {
+        editTarget.element.setAttribute('data-cms-key', editTarget.key);
+        editTarget.element.setAttribute('data-cms-orig', editTarget.defaultText);
+        editTarget.element.textContent = trimmed;
+      } finally {
+        isApplyingRef.current = false;
+      }
       setEditTarget(null);
+      setHoverRect(null);
+      setHoveredEl(null);
     }
   };
 
@@ -199,8 +217,15 @@ export const VisualCmsOverlay: React.FC = () => {
     if (!editTarget) return;
     const ok = await resetContent(editTarget.key);
     if (ok) {
-      editTarget.element.textContent = editTarget.defaultText;
+      isApplyingRef.current = true;
+      try {
+        editTarget.element.textContent = editTarget.defaultText;
+      } finally {
+        isApplyingRef.current = false;
+      }
       setEditTarget(null);
+      setHoverRect(null);
+      setHoveredEl(null);
     }
   };
 

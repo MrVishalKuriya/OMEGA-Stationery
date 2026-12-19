@@ -117,15 +117,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       };
 
       try {
-        const { error } = await supabase
-          .from('web_content')
-          .upsert(entry, { onConflict: 'key' });
-
-        if (error) {
-          showToast(`Failed to save content: ${error.message}`);
-          return false;
-        }
-
+        // Optimistically update state & localStorage immediately so the UI shows the new content right away
         setContentMap((prev) => {
           const next = { ...prev, [key]: entry };
           try {
@@ -133,11 +125,25 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           } catch {}
           return next;
         });
+
+        const { error } = await supabase
+          .from('web_content')
+          .upsert(entry, { onConflict: 'key' });
+
+        if (error) {
+          if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
+            showToast('Saved locally! Run web_content SQL in Supabase to sync across all devices.');
+          } else {
+            showToast(`Saved locally (DB sync warning: ${error.message})`);
+          }
+          return true;
+        }
+
         showToast('Web content saved to database!');
         return true;
       } catch (err: any) {
-        showToast(err?.message || 'Error saving content.');
-        return false;
+        showToast(err?.message ? `Saved locally (${err.message})` : 'Saved locally.');
+        return true;
       } finally {
         setIsSaving(false);
       }
@@ -150,11 +156,6 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       if (!isAdmin) return false;
       setIsSaving(true);
       try {
-        const { error } = await supabase.from('web_content').delete().eq('key', key);
-        if (error) {
-          showToast(`Failed to reset: ${error.message}`);
-          return false;
-        }
         setContentMap((prev) => {
           const next = { ...prev };
           delete next[key];
@@ -163,6 +164,12 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           } catch {}
           return next;
         });
+
+        const { error } = await supabase.from('web_content').delete().eq('key', key);
+        if (error) {
+          showToast('Restored original text locally.');
+          return true;
+        }
         showToast('Restored original text.');
         return true;
       } finally {
