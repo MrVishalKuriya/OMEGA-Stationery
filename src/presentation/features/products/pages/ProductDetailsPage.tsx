@@ -61,6 +61,17 @@ export const ProductDetailsPage: React.FC = () => {
   const [imgError, setImgError] = useState<boolean>(false);
   const [selectedPhoneDesk, setSelectedPhoneDesk] = useState<string>('255715268391');
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
+  const [selectedColor, setSelectedColor] = useState<string>('');
+
+  useEffect(() => {
+    if (product?.colorOptions && product.colorOptions.length > 0) {
+      setSelectedColor((prev) =>
+        product.colorOptions!.some((c) => c.name === prev) ? prev : product.colorOptions![0].name
+      );
+    } else {
+      setSelectedColor('');
+    }
+  }, [product?.id]);
 
   // Track recently viewed products in localStorage
   useEffect(() => {
@@ -295,6 +306,7 @@ export const ProductDetailsPage: React.FC = () => {
     `Product: ${product.name}`,
     `SKU Code: ${product.sku}`,
     product.category ? `Category: ${product.category}` : null,
+    selectedColor ? `Selected Color / Cover: ${selectedColor}` : null,
     `Quantity: ${quantity} ${quantity > 1 ? 'Units' : 'Unit'}`,
     `Applied Unit Price: ${currency} ${unitPrice.toLocaleString()}`,
     `Estimated Total: ${currency} ${subtotal.toLocaleString()}`,
@@ -815,25 +827,67 @@ export const ProductDetailsPage: React.FC = () => {
 
               {Array.isArray(product.colorOptions) && product.colorOptions.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
-                    {language === 'sw' ? 'Rangi Zinazopatikana' : 'Available Cover / Color Options'}
-                  </h3>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
+                      {language === 'sw' ? 'Chagua Rangi / Jalada' : 'Select Cover / Color Option'}
+                    </h3>
+                    {selectedColor && (
+                      <span className="text-xs font-bold text-[#D63A3A]">{selectedColor}</span>
+                    )}
+                  </div>
                   <div className="flex flex-wrap gap-2">
-                    {product.colorOptions.map((c, idx) => (
-                      <span
-                        key={`${c.name}-${idx}`}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-50 border border-zinc-200 text-xs font-medium text-zinc-800"
-                      >
-                        <span
-                          className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"
-                          style={{ backgroundColor: c.hex || '#D63A3A' }}
-                        />
-                        <span>{c.name}</span>
-                      </span>
-                    ))}
+                    {product.colorOptions.map((c, idx) => {
+                      const isActive = selectedColor === c.name;
+                      return (
+                        <button
+                          key={`${c.name}-${idx}`}
+                          type="button"
+                          onClick={() => setSelectedColor(c.name)}
+                          className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-red-50 border-[#D63A3A] text-[#D63A3A] ring-2 ring-[#D63A3A]/20'
+                              : 'bg-zinc-50 hover:bg-red-50/60 border-zinc-200 text-zinc-800'
+                          }`}
+                        >
+                          <span
+                            className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"
+                            style={{ backgroundColor: c.hex || '#D63A3A' }}
+                          />
+                          <span>{c.name}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}
+
+              {/* Category-Specific Highlight Badges */}
+              {(() => {
+                const cat = (product.category || '').toLowerCase();
+                const badges = cat.includes('exercise')
+                  ? ['Smooth Writing Paper', 'Durable Stiff Cover', 'School & Bulk Ready']
+                  : cat.includes('bahasha') || cat.includes('envelope')
+                  ? ['Heavy Kraft Paper', 'Precision Die-Cut', 'Bulk Carton Savings']
+                  : cat.includes('register')
+                  ? ['Archival Hardcover', 'Numbered Ledger Format', 'Institutional Grade']
+                  : cat.includes('counter')
+                  ? ['70 GSM Bleed-Proof', 'Thread-Sewn Spine', 'Factory Carton Rate']
+                  : ['Genuine OMEGA Quality', 'Ready Stock Dispatch', 'Wholesale & Retail'];
+
+                return (
+                  <div className="flex flex-wrap gap-2">
+                    {badges.map((b) => (
+                      <span
+                        key={b}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-[11px] font-semibold"
+                      >
+                        <CheckCircle className="w-3.5 h-3.5 text-[#D63A3A]" />
+                        <span>{b}</span>
+                      </span>
+                    ))}
+                  </div>
+                );
+              })()}
 
               {(() => {
                 const specItems: Array<{ label: string; value: string }> = [];

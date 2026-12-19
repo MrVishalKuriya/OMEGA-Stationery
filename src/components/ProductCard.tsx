@@ -227,8 +227,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className="mt-2.5 space-y-1 flex-1 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-1">
-              <span className="text-[10.5px] font-sans font-bold text-[#8C7355] uppercase tracking-wider truncate">
-                OMEGA · 70 GSM
+              <span className="text-[10.5px] font-sans font-bold text-[#D63A3A] uppercase tracking-wider truncate">
+                {product.pageCount
+                  ? `${product.pageCount}${product.packaging ? ` · ${product.packaging}` : ''}`
+                  : product.packaging
+                  ? `${product.category} · ${product.packaging}`
+                  : product.category || 'OMEGA Stationery'}
               </span>
             </div>
 
@@ -292,7 +296,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 ) : inCartQty > 0 ? (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="flex items-center gap-1 bg-[#FAF8F5] rounded-md px-1 py-0.5 border border-[#E6E0D5]"
+                    className="flex items-center gap-1 bg-red-50 rounded-md px-1 py-0.5 border border-red-200"
                   >
                     <button
                       type="button"
