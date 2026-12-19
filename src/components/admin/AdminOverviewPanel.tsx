@@ -72,6 +72,21 @@ export const AdminOverviewPanel: React.FC<AdminOverviewPanelProps> = ({
 
   useEffect(() => {
     fetchEnquiries();
+
+    const channel = supabase
+      .channel('admin-enquiries-realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'enquiries' },
+        () => {
+          fetchEnquiries();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [fetchEnquiries]);
 
   const handleEnquiryStatus = async (id: string, nextStatus: string) => {

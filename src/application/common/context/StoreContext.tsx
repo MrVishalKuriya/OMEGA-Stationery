@@ -238,26 +238,62 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   useEffect(() => {
-    // Load site settings fast from always-on Supabase instead of waking Render free-tier on startup
-    const loadSupabaseSettings = async () => {
+    let channel: any = null;
+
+    // 1. Initial fast settings load from always-on Supabase
+    const initSupabaseAndRealtime = async () => {
       try {
         const { supabase } = await import('@/lib/supabase');
         const { data } = await supabase.from('site_settings').select('*').eq('id', 'default').maybeSingle();
         if (data) {
-          setStoreConfig((prev) => ({
-            ...prev,
-            whatsappNumber: data.whatsapp_number || prev.whatsappNumber,
-            contactEmail: data.email || prev.contactEmail,
-            officeAddress: data.address || prev.officeAddress,
-            tagline: data.tagline_en || prev.tagline,
-            taglineSw: data.tagline_sw || prev.taglineSw,
-          }));
+          updateStoreConfig({
+            whatsappNumber: data.whatsapp_number || storeConfig.whatsappNumber,
+            shopAddress: data.address || storeConfig.shopAddress,
+            tagline: data.tagline_en || storeConfig.tagline,
+            taglineSw: data.tagline_sw || storeConfig.taglineSw,
+          });
         }
+
+        // 2. Persistent WebSocket channel (Supabase Realtime) for live DB changes without polling
+        channel = supabase
+          .channel('omega-realtime-sync')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'products' },
+            () => {
+              refetchProducts();
+            }
+          )
+          .on(
+            'postgres_changes',
+            { event: 'UPDATE', schema: 'public', table: 'site_settings', filter: 'id=eq.default' },
+            (payload: any) => {
+              const row = payload?.new;
+              if (row) {
+                updateStoreConfig({
+                  whatsappNumber: row.whatsapp_number || storeConfig.whatsappNumber,
+                  shopAddress: row.address || storeConfig.shopAddress,
+                  tagline: row.tagline_en || storeConfig.tagline,
+                  taglineSw: row.tagline_sw || storeConfig.taglineSw,
+                });
+              }
+            }
+          )
+          .subscribe();
       } catch {
-        // use cached/default config
+        // graceful fallback to cached config
       }
     };
-    loadSupabaseSettings();
+
+    initSupabaseAndRealtime();
+
+    return () => {
+      if (channel) {
+        import('@/lib/supabase').then(({ supabase }) => {
+          supabase.removeChannel(channel);
+        });
+      }
+    };
   }, []);
 
   // Language toggle
