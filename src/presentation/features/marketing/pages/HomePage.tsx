@@ -442,14 +442,14 @@ export const HomePage: React.FC = () => {
             <Link
               key={idx}
               to={spot.to}
-              className="group relative rounded-2xl overflow-hidden border border-zinc-200/90 hover:border-[#D63A3A]/50 bg-gradient-to-br from-white via-white to-red-50/60 shadow-[0_2px_10px_rgba(20,20,22,0.04)] hover:shadow-[0_12px_28px_-8px_rgba(214,58,58,0.16)] hover:-translate-y-0.5 transition-all duration-300 min-h-[162px] sm:min-h-[174px] w-[86vw] max-w-[360px] shrink-0 snap-start md:w-auto md:max-w-none grid grid-cols-[1.28fr_0.72fr]"
+              className="group relative rounded-2xl overflow-hidden border border-[#E5D7C3] hover:border-[#D63A3A]/45 bg-gradient-to-br from-[#FBF8F3] via-[#F7F1E7] to-[#F1E7D8] shadow-[0_2px_10px_rgba(20,20,22,0.04)] hover:shadow-[0_12px_28px_-8px_rgba(20,20,22,0.14)] hover:-translate-y-0.5 transition-all duration-300 min-h-[158px] sm:min-h-[168px] w-[86vw] max-w-[360px] shrink-0 snap-start md:w-auto md:max-w-none grid grid-cols-[1.24fr_0.76fr]"
             >
-              {/* LEFT ZONE: Dedicated Typography & CTA Column */}
+              {/* LEFT ZONE: Dedicated Typography & CTA Column (Zero Overlap, Zero Truncation) */}
               <div className="relative z-10 flex flex-col justify-between p-3.5 sm:p-4 pr-2 text-left min-w-0">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5">
+                  <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#D63A3A] shrink-0" />
-                    <span className="font-mono text-[8.5px] sm:text-[9px] font-bold uppercase tracking-[0.1em] text-[#D63A3A] truncate">
+                    <span className="font-mono text-[8.5px] sm:text-[9px] font-bold uppercase tracking-[0.1em] text-[#8C6D46] truncate">
                       {spot.tag}
                     </span>
                   </div>
@@ -462,7 +462,7 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="pt-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D63A3A] group-hover:bg-[#B91C1C] text-white font-sans text-[11px] font-bold shadow-xs transition-all whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D63A3A] group-hover:bg-[#B91C1C] text-white font-sans text-[11px] font-extrabold shadow-xs transition-all whitespace-nowrap">
                     <span>{spot.offer}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
@@ -470,7 +470,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* RIGHT ZONE: Crisp Framed Studio Product Bay */}
-              <div className="relative h-full w-full overflow-hidden bg-red-50/40">
+              <div className="relative h-full w-full overflow-hidden bg-[#EFE4D4]">
                 <img
                   src={spot.bgImg}
                   alt={spot.title}
@@ -478,7 +478,7 @@ export const HomePage: React.FC = () => {
                   loading="lazy"
                 />
                 {/* Soft edge feather blending left panel seamlessly into studio bay */}
-                <div className="absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-white via-white/70 to-transparent pointer-events-none" />
+                <div className="absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#F3E9DB] via-[#F3E9DB]/60 to-transparent pointer-events-none" />
               </div>
             </Link>
           ))}
