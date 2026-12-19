@@ -96,7 +96,33 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'web_content' },
-        () => {
+        (payload) => {
+          if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
+            const row = payload.new as WebContentEntry;
+            if (row?.key) {
+              setContentMap((prev) => {
+                const next = { ...prev, [row.key]: row };
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+                } catch {}
+                return next;
+              });
+              return;
+            }
+          } else if (payload.eventType === 'DELETE') {
+            const oldRow = payload.old as Partial<WebContentEntry>;
+            if (oldRow?.key) {
+              setContentMap((prev) => {
+                const next = { ...prev };
+                delete next[oldRow.key!];
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+                } catch {}
+                return next;
+              });
+              return;
+            }
+          }
           loadAllContent();
         }
       )
