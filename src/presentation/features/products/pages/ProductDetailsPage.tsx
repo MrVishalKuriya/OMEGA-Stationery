@@ -96,24 +96,81 @@ export const ProductDetailsPage: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
 
-  // Fetch directly from DB for live prices/stock
+  // Fetch directly from Supabase only if product is not already in Store cache
   useEffect(() => {
-    if (id) {
-      const controller = new AbortController();
-      if (!productFromStore) {
-        setIsLoadingDirect(true);
-      }
-      fetchSingleProductFromDb(id, controller.signal)
-        .then((res) => {
-          if (res.success && res.data) {
+    if (!id || productFromStore) return;
+    let cancelled = false;
+    setIsLoadingDirect(true);
+
+    (async () => {
+      try {
+        const { supabase } = await import('@/lib/supabase');
+        const { data } = await supabase
+          .from('products')
+          .select('*')
+          .or(`slug.eq.${id},id.eq.${id}`)
+          .maybeSingle();
+
+        if (!cancelled && data) {
+          const meta = data.metadata || {};
+          const images: string[] = Array.isArray(data.images) ? data.images : [];
+          setDbProduct({
+            id: data.slug || data.id,
+            sku: data.code || data.slug || data.id,
+            name: data.name_en || '',
+            nameSw: data.name_sw || undefined,
+            subtitle: meta.subtitle || undefined,
+            category: meta.categoryOriginal || 'Stationery',
+            price: Number(data.retail_price_tzs ?? data.wholesale_price_tzs ?? 0),
+            discountPrice:
+              meta.discountPrice !== undefined && meta.discountPrice !== null
+                ? Number(meta.discountPrice)
+                : undefined,
+            wholesalePrice: Number(data.wholesale_price_tzs ?? data.retail_price_tzs ?? 0),
+            stockStatus:
+              data.stock_status === 'out'
+                ? 'Out of Stock'
+                : data.stock_status === 'low'
+                ? 'Low Stock'
+                : 'In Stock',
+            stockQuantity: typeof data.stock_quantity === 'number' ? data.stock_quantity : 100,
+            featured: Boolean(data.is_featured),
+            badge: meta.badge || undefined,
+            quire: meta.quire || undefined,
+            pageCount: meta.pageCount || data.quires_pages || undefined,
+            paperType: data.paper_type || undefined,
+            binding: data.binding || undefined,
+            packaging: data.packaging || undefined,
+            dispatchTime: data.dispatch_time || undefined,
+            barcode: data.barcode || undefined,
+            rating: typeof data.rating === 'number' ? data.rating : 4.8,
+            reviewCount: typeof data.review_count === 'number' ? data.review_count : 0,
+            freeDelivery: meta.freeDelivery !== false,
+            description: data.description_en || '',
+            descriptionSw: data.description_sw || undefined,
+            image: images[0] || '',
+            gallery: images.length > 0 ? images : undefined,
+            specifications: Array.isArray(data.specifications) ? data.specifications : undefined,
+            colorOptions: Array.isArray(data.color_options) ? data.color_options : undefined,
+            isDemoData: false,
+          });
+        } else if (!cancelled) {
+          const res = await fetchSingleProductFromDb(id);
+          if (!cancelled && res.success && res.data) {
             setDbProduct(res.data);
           }
-        })
-        .finally(() => setIsLoadingDirect(false));
+        }
+      } catch {
+        // ignore
+      } finally {
+        if (!cancelled) setIsLoadingDirect(false);
+      }
+    })();
 
-      return () => controller.abort();
-    }
-  }, [id]);
+    return () => {
+      cancelled = true;
+    };
+  }, [id, productFromStore]);
 
   if ((isCatalogLoading && !product) || isLoadingDirect) {
     return (
@@ -742,6 +799,91 @@ export const ProductDetailsPage: React.FC = () => {
                 </div>
               </div>
             )}
+
+            {/* 5. Product-According Description, Color Swatches & Dynamic Specifications */}
+            <div className="pt-5 border-t border-[#e8eaed] space-y-5">
+              {(product.description || product.descriptionSw) && (
+                <div className="space-y-1.5">
+                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
+                    {language === 'sw' ? 'Maelezo ya Bidhaa' : 'Product Overview'}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#5f6368] leading-relaxed">
+                    {language === 'sw' && product.descriptionSw ? product.descriptionSw : product.description}
+                  </p>
+                </div>
+              )}
+
+              {Array.isArray(product.colorOptions) && product.colorOptions.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
+                    {language === 'sw' ? 'Rangi Zinazopatikana' : 'Available Cover / Color Options'}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {product.colorOptions.map((c, idx) => (
+                      <span
+                        key={`${c.name}-${idx}`}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-50 border border-zinc-200 text-xs font-medium text-zinc-800"
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"
+                          style={{ backgroundColor: c.hex || '#D63A3A' }}
+                        />
+                        <span>{c.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {(() => {
+                const specItems: Array<{ label: string; value: string }> = [];
+                const seenLabels = new Set<string>();
+                const pushSpec = (label: string, value?: string | number | null) => {
+                  const valStr = value !== undefined && value !== null ? String(value).trim() : '';
+                  const key = label.trim().toLowerCase();
+                  if (!valStr || seenLabels.has(key)) return;
+                  seenLabels.add(key);
+                  specItems.push({ label, value: valStr });
+                };
+
+                if (Array.isArray(product.specifications)) {
+                  product.specifications.forEach((s) => pushSpec(s.label, s.value));
+                }
+                pushSpec(language === 'sw' ? 'Kategoria' : 'Category', product.category);
+                pushSpec(language === 'sw' ? 'Kurasa' : 'Pages / Capacity', product.pageCount);
+                pushSpec(language === 'sw' ? 'Quire' : 'Quire', product.quire);
+                pushSpec(language === 'sw' ? 'Aina ya Karatasi' : 'Paper Grade', product.paperType);
+                pushSpec(language === 'sw' ? 'Ufungaji / Mshono' : 'Binding', product.binding);
+                pushSpec(language === 'sw' ? 'Katoni / Pakiti' : 'Packaging', product.packaging);
+                pushSpec(language === 'sw' ? 'Usafirishaji' : 'Dispatch', product.dispatchTime);
+                pushSpec('Barcode (EAN-13)', product.barcode);
+
+                if (specItems.length === 0) return null;
+
+                return (
+                  <div className="space-y-2.5">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
+                      {language === 'sw' ? 'Vipimo vya Bidhaa' : 'Product Specifications'}
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {specItems.map((spec) => (
+                        <div
+                          key={spec.label}
+                          className="p-3 rounded-xl bg-red-50/40 border border-red-100/80 flex flex-col justify-center"
+                        >
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                            {spec.label}
+                          </span>
+                          <span className="text-xs font-bold text-zinc-900 mt-0.5">
+                            {spec.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
           </div>
         </div>
 

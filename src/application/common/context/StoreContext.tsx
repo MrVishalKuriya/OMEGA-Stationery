@@ -226,7 +226,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return unsub;
   }, []);
 
-  // Periodic Backend Health Check
+  // Only check Render backend health on demand (e.g. Admin Telemetry), not on every storefront page load
   const refreshBackendHealth = async () => {
     try {
       const res = await checkBackendHealth();
@@ -238,11 +238,26 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      refreshBackendHealth();
-      syncConfigFromDb();
-    }, 1800);
-    return () => clearTimeout(timer);
+    // Load site settings fast from always-on Supabase instead of waking Render free-tier on startup
+    const loadSupabaseSettings = async () => {
+      try {
+        const { supabase } = await import('@/lib/supabase');
+        const { data } = await supabase.from('site_settings').select('*').eq('id', 'default').maybeSingle();
+        if (data) {
+          setStoreConfig((prev) => ({
+            ...prev,
+            whatsappNumber: data.whatsapp_number || prev.whatsappNumber,
+            contactEmail: data.email || prev.contactEmail,
+            officeAddress: data.address || prev.officeAddress,
+            tagline: data.tagline_en || prev.tagline,
+            taglineSw: data.tagline_sw || prev.taglineSw,
+          }));
+        }
+      } catch {
+        // use cached/default config
+      }
+    };
+    loadSupabaseSettings();
   }, []);
 
   // Language toggle

@@ -278,20 +278,41 @@ export const useAuthStore = create<AuthState>()(
 
 // Synchronize Supabase OAuth session automatically on redirect / login
 if (typeof window !== 'undefined') {
-  const syncSupabaseUser = async (session: any) => {
-    if (session?.user && session.user.email) {
-      const email = session.user.email.toLowerCase();
-      let dbRole: string | undefined;
+  const roleCache = new Map<string, string>();
+  const inFlightRoleLookups = new Map<string, Promise<string | undefined>>();
+
+  const resolveDbRole = async (email: string): Promise<string | undefined> => {
+    if (email === MAIN_ADMIN_EMAIL) return 'MAIN_ADMIN';
+    if (roleCache.has(email)) return roleCache.get(email);
+    const existing = inFlightRoleLookups.get(email);
+    if (existing) return existing;
+
+    const promise = (async () => {
       try {
         const { data } = await supabase
           .from('users')
           .select('role')
           .eq('email', email)
           .maybeSingle();
-        dbRole = data?.role;
+        if (data?.role) {
+          roleCache.set(email, data.role);
+        }
+        return data?.role;
       } catch {
-        // fallback to local list
+        return undefined;
+      } finally {
+        inFlightRoleLookups.delete(email);
       }
+    })();
+
+    inFlightRoleLookups.set(email, promise);
+    return promise;
+  };
+
+  const syncSupabaseUser = async (session: any) => {
+    if (session?.user && session.user.email) {
+      const email = session.user.email.toLowerCase();
+      const dbRole = await resolveDbRole(email);
 
       const isMain = email === MAIN_ADMIN_EMAIL;
       const isAdmin = isMain || ADMIN_EMAILS.includes(email) || (dbRole || '').toUpperCase().includes('ADMIN');
