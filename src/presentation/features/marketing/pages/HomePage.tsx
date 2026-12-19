@@ -398,6 +398,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       <section
         aria-label="Promotional Banners"
+        data-cms-section="hero-banners"
         className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-3"
       >
         <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 pb-1 md:pb-0 md:grid md:grid-cols-2 xl:grid-cols-4 md:gap-4 md:overflow-visible">
@@ -490,6 +491,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       <section
         aria-label="Curated Storefront Collections"
+        data-cms-section="featured-collections"
         className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-5"
       >
         <div className="flex flex-col gap-5 sm:gap-6">
@@ -624,7 +626,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       {/* 5. FOUR-PILLAR HALLMARK TRUST STRIP */}
       {/* ========================================================================= */}
-      <section className="bg-[var(--surface-1)] border-t border-b border-[var(--border)] py-5 sm:py-6 relative z-10 transition-colors duration-200">
+      <section data-cms-section="trust-strip" className="bg-[var(--surface-1)] border-t border-b border-[var(--border)] py-5 sm:py-6 relative z-10 transition-colors duration-200">
         <div className="omega-fluid-container">
           <div className="omega-trust-grid">
             {/* 1. Pure 70 GSM Bond */}
@@ -717,7 +719,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       {/* 6.FEATURED STATIONERY CATALOG GRID (Main Storefront Product Grid) */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-14 bg-[var(--bg)] transition-colors duration-200">
+      <section data-cms-section="categories-grid" className="py-10 sm:py-14 bg-[var(--bg)] transition-colors duration-200">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
           {/* Header & Filter Row */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -788,7 +790,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       <DeferredSection minHeight="320px">
       {/* 7. SHOP BY COLLECTION (Interactive Studio Podium Cards) */}
-      <section className="pt-6 sm:pt-10 pb-6 sm:pb-10 bg-[var(--bg)] border-t border-[var(--border)] relative overflow-hidden transition-colors duration-200">
+      <section data-cms-section="catalog-showcase" className="pt-6 sm:pt-10 pb-6 sm:pb-10 bg-[var(--bg)] border-t border-[var(--border)] relative overflow-hidden transition-colors duration-200">
         <HaikeiBlobGlow color="gold" position="top-right" size="md" className="opacity-20" />
         <HaikeiBlobGlow color="red" position="bottom-left" size="lg" className="opacity-15" />
 
@@ -1101,7 +1103,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       {/* 8. PROMOTIONAL WHOLESALE CARTON RATES BANNER (OMEGA Dark Crimson-Obsidian Theme) */}
       {/* ========================================================================= */}
-      <section className="bg-[#111113] text-white border-t border-b border-[#dc2626]/30 py-9 sm:py-11 relative overflow-hidden">
+      <section data-cms-section="wholesale-cta" className="bg-[#111113] text-white border-t border-b border-[#dc2626]/30 py-9 sm:py-11 relative overflow-hidden">
         {/* Soft Ambient Deep Crimson Glows matching Wholesale Hero Theme */}
         <div className="absolute -top-24 right-1/4 w-[420px] h-[420px] bg-[#dc2626]/20 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute -bottom-24 left-10 w-[360px] h-[360px] bg-[#b91c1c]/18 rounded-full blur-[110px] pointer-events-none" />
@@ -1148,7 +1150,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       {/* 10. "LOVED BY OUR CLIENTS" */}
       {/* ========================================================================= */}
-      <section className="py-12 sm:py-16 bg-[var(--bg)] border-b border-[var(--border)] transition-colors duration-200">
+      <section data-cms-section="quality-standards" className="py-12 sm:py-16 bg-[var(--bg)] border-b border-[var(--border)] transition-colors duration-200">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1269,7 +1271,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       {/* 11. VIP CONCIERGE & PRICE ALERTS */}
       {/* ========================================================================= */}
-      <section className="py-12 sm:py-16 bg-[var(--surface-1)] text-[var(--text)] relative overflow-hidden transition-colors duration-200">
+      <section data-cms-section="brand-story" className="py-12 sm:py-16 bg-[var(--surface-1)] text-[var(--text)] relative overflow-hidden transition-colors duration-200">
         <HaikeiBlobGlow color="red" position="top-right" size="lg" className="opacity-25" />
 
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

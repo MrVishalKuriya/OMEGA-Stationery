@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Pencil, Check, X, RotateCcw, Loader2, Sparkles } from 'lucide-react';
+import { Pencil, Check, X, RotateCcw, Loader2, Sparkles, Tag, Download } from 'lucide-react';
 import { useVisualCms } from '@/context/VisualCmsContext';
 
 function hashText(str: string): string {
@@ -34,10 +34,47 @@ function buildKey(el: HTMLElement, origText: string, pathname: string): string {
   return key;
 }
 
+function slugifyTagPart(str: string, maxLen = 24): string {
+  return str
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, maxLen);
+}
+
+function resolveSectionAndTag(
+  el: HTMLElement,
+  origText: string,
+  pathname: string
+): { section: string; tag: string } {
+  const explicitTag = el.getAttribute('data-cms-tag');
+  const sectionEl = el.closest('[data-cms-section], section[id], header, footer, nav, main, aside') as HTMLElement | null;
+  const rawSection =
+    sectionEl?.getAttribute('data-cms-section') ||
+    sectionEl?.getAttribute('id') ||
+    sectionEl?.tagName.toLowerCase() ||
+    'general';
+  const section = slugifyTagPart(rawSection, 32) || 'general';
+
+  if (explicitTag) {
+    return { section, tag: explicitTag };
+  }
+
+  const pageSlug = pathname === '/' ? 'home' : slugifyTagPart(pathname, 24) || 'page';
+  const elTag = el.tagName.toLowerCase();
+  const textSlug = slugifyTagPart(origText, 24) || 'text';
+  return {
+    section,
+    tag: `${pageSlug}.${section}.${elTag}.${textSlug}`,
+  };
+}
+
 interface EditTarget {
   key: string;
   defaultText: string;
   currentText: string;
+  cmsTag: string;
+  section: string;
   element: HTMLElement;
 }
 
@@ -51,13 +88,16 @@ export const VisualCmsOverlay: React.FC = () => {
     contentMap,
     saveContent,
     resetContent,
+    exportChangesJson,
     isSaving,
   } = useVisualCms();
 
   const [hoverRect, setHoverRect] = useState<DOMRect | null>(null);
+  const [hoverTag, setHoverTag] = useState<string>('');
   const [hoveredEl, setHoveredEl] = useState<HTMLElement | null>(null);
   const [editTarget, setEditTarget] = useState<EditTarget | null>(null);
   const [draftText, setDraftText] = useState('');
+  const [draftTag, setDraftTag] = useState('');
   const isApplyingRef = useRef(false);
 
   // Apply all saved database overrides to matching DOM elements on current page
@@ -132,7 +172,12 @@ export const VisualCmsOverlay: React.FC = () => {
         return;
       }
 
+      const key = buildKey(editable, text, pathname);
+      const saved = contentMap[key];
+      const { tag } = resolveSectionAndTag(editable, text, pathname);
+
       setHoveredEl(editable);
+      setHoverTag(saved?.cms_tag || tag);
       setHoverRect(editable.getBoundingClientRect());
     };
 
@@ -153,14 +198,19 @@ export const VisualCmsOverlay: React.FC = () => {
       const key = buildKey(editable, origText, pathname);
       const saved = contentMap[key];
       const textToEdit = saved?.custom_text || currentText || origText;
+      const { section, tag } = resolveSectionAndTag(editable, origText, pathname);
+      const resolvedTag = saved?.cms_tag || tag;
 
       setEditTarget({
         key,
         defaultText: saved?.default_text || origText,
         currentText: textToEdit,
+        cmsTag: resolvedTag,
+        section: saved?.section || section,
         element: editable,
       });
       setDraftText(textToEdit);
+      setDraftTag(resolvedTag);
     };
 
     document.addEventListener('mousemove', handleMouseMove, true);
@@ -182,13 +232,18 @@ export const VisualCmsOverlay: React.FC = () => {
     const key = buildKey(hoveredEl, origText, pathname);
     const saved = contentMap[key];
     const textToEdit = saved?.custom_text || currentText || origText;
+    const { section, tag } = resolveSectionAndTag(hoveredEl, origText, pathname);
+    const resolvedTag = saved?.cms_tag || tag;
     setEditTarget({
       key,
       defaultText: saved?.default_text || origText,
       currentText: textToEdit,
+      cmsTag: resolvedTag,
+      section: saved?.section || section,
       element: hoveredEl,
     });
     setDraftText(textToEdit);
+    setDraftTag(resolvedTag);
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -196,8 +251,16 @@ export const VisualCmsOverlay: React.FC = () => {
     if (!editTarget) return;
     const trimmed = draftText.trim();
     if (!trimmed) return;
+    const cleanTag = draftTag.trim() || editTarget.cmsTag;
 
-    const ok = await saveContent(editTarget.key, editTarget.defaultText, trimmed, pathname);
+    const ok = await saveContent(
+      editTarget.key,
+      editTarget.defaultText,
+      trimmed,
+      pathname,
+      cleanTag,
+      editTarget.section
+    );
     if (ok) {
       isApplyingRef.current = true;
       try {
@@ -245,6 +308,12 @@ export const VisualCmsOverlay: React.FC = () => {
           }}
           className="rounded-lg border-2 border-dashed border-[#D63A3A] bg-red-500/5 transition-all duration-75"
         >
+          {hoverTag && (
+            <div className="absolute -top-6 left-0 px-2 py-0.5 rounded bg-zinc-900 text-white text-[10px] font-mono font-semibold shadow-md whitespace-nowrap flex items-center gap-1">
+              <Tag className="w-2.5 h-2.5 text-[#D63A3A]" />
+              <span>{hoverTag}</span>
+            </div>
+          )}
           <button
             type="button"
             onClick={handleOpenHoveredEdit}
@@ -283,10 +352,21 @@ export const VisualCmsOverlay: React.FC = () => {
         </button>
 
         {isEditMode && (
-          <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-red-200 text-xs font-semibold text-zinc-800 shadow-lg">
-            <Sparkles className="w-3.5 h-3.5 text-[#D63A3A]" />
-            <span>Highlight any text &amp; click the Pencil icon to edit</span>
-          </div>
+          <>
+            <button
+              type="button"
+              onClick={exportChangesJson}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white hover:bg-red-50 text-zinc-900 border border-red-200 text-xs font-bold shadow-lg transition-colors cursor-pointer"
+              title="Download all tagged client edits as JSON"
+            >
+              <Download className="w-3.5 h-3.5 text-[#D63A3A]" />
+              <span>Export ({Object.keys(contentMap).length})</span>
+            </button>
+            <div className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-red-200 text-xs font-semibold text-zinc-800 shadow-lg">
+              <Sparkles className="w-3.5 h-3.5 text-[#D63A3A]" />
+              <span>Highlight any text &amp; click Pencil to edit</span>
+            </div>
+          </>
         )}
       </div>
 
@@ -314,6 +394,19 @@ export const VisualCmsOverlay: React.FC = () => {
             </div>
 
             <form onSubmit={handleSave} className="p-5 space-y-4">
+              <div>
+                <label className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-zinc-500 mb-1.5">
+                  <Tag className="w-3 h-3 text-[#D63A3A]" />
+                  <span>Content Tag (Section: {editTarget.section})</span>
+                </label>
+                <input
+                  type="text"
+                  value={draftTag}
+                  onChange={(e) => setDraftTag(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 focus:bg-white focus:border-[#D63A3A] focus:outline-none text-xs font-mono text-zinc-800"
+                  placeholder="e.g. home.hero.title"
+                />
+              </div>
               <div>
                 <label className="block text-[11px] font-mono font-bold uppercase text-zinc-500 mb-1.5">
                   Content Text

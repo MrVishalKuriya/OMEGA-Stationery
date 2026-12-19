@@ -147,6 +147,7 @@ export const Navbar: React.FC = () => {
       <header
         ref={headerRef}
         role="banner"
+        data-cms-section="navbar"
         className="fixed top-0 left-0 right-0 z-40 w-full bg-white border-b border-[#E6E0D5] shadow-2xs"
       >
         {/* Tier 0: Slim Announcement Bar */}

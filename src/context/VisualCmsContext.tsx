@@ -8,6 +8,8 @@ export interface WebContentEntry {
   default_text: string;
   custom_text: string;
   page_path?: string;
+  cms_tag?: string;
+  section?: string;
   updated_by?: string;
   updated_at?: string;
 }
@@ -18,8 +20,16 @@ interface VisualCmsContextValue {
   setIsEditMode: (val: boolean) => void;
   toggleEditMode: () => void;
   contentMap: Record<string, WebContentEntry>;
-  saveContent: (key: string, defaultText: string, newText: string, pagePath?: string) => Promise<boolean>;
+  saveContent: (
+    key: string,
+    defaultText: string,
+    newText: string,
+    pagePath?: string,
+    cmsTag?: string,
+    section?: string
+  ) => Promise<boolean>;
   resetContent: (key: string) => Promise<boolean>;
+  exportChangesJson: () => void;
   isSaving: boolean;
 }
 
@@ -34,6 +44,7 @@ const VisualCmsContext = createContext<VisualCmsContextValue>({
   contentMap: {},
   saveContent: async () => false,
   resetContent: async () => false,
+  exportChangesJson: () => {},
   isSaving: false,
 });
 
@@ -155,7 +166,14 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [isAdmin]);
 
   const saveContent = useCallback(
-    async (key: string, defaultText: string, newText: string, pagePath = '/'): Promise<boolean> => {
+    async (
+      key: string,
+      defaultText: string,
+      newText: string,
+      pagePath = '/',
+      cmsTag?: string,
+      section?: string
+    ): Promise<boolean> => {
       if (!isAdmin) return false;
       setIsSaving(true);
       const entry: WebContentEntry = {
@@ -163,6 +181,8 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         default_text: defaultText,
         custom_text: newText,
         page_path: pagePath,
+        cms_tag: cmsTag,
+        section,
         updated_by: currentUser?.email || 'admin',
         updated_at: new Date().toISOString(),
       };
@@ -172,9 +192,18 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       try {
         let savedToSupabase = false;
         if (USE_SUPABASE_WEB_CONTENT && !tableMissingRef.current) {
+          // Only send columns guaranteed to exist on public.web_content
+          const dbRow = {
+            key: entry.key,
+            default_text: entry.default_text,
+            custom_text: entry.custom_text,
+            page_path: entry.page_path,
+            updated_by: entry.updated_by,
+            updated_at: entry.updated_at,
+          };
           const { error } = await supabase
             .from('web_content')
-            .upsert(entry, { onConflict: 'key' });
+            .upsert(dbRow, { onConflict: 'key' });
 
           if (error) {
             if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
@@ -243,6 +272,41 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     [isAdmin, contentMap, updateStoreConfig, showToast]
   );
 
+  const exportChangesJson = useCallback(() => {
+    const entries = Object.values(contentMap);
+    if (entries.length === 0) {
+      showToast('No saved content changes to export yet.');
+      return;
+    }
+
+    const payload = {
+      project: 'OMEGA Stationery',
+      exported_at: new Date().toISOString(),
+      total_changes: entries.length,
+      changes: entries.map((item) => ({
+        tag: item.cms_tag || item.key,
+        section: item.section || 'general',
+        page_path: item.page_path || '/',
+        key: item.key,
+        default_text: item.default_text,
+        custom_text: item.custom_text,
+        updated_by: item.updated_by || 'admin',
+        updated_at: item.updated_at || '',
+      })),
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `omega-cms-changes-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${entries.length} tagged content change(s) to JSON.`);
+  }, [contentMap, showToast]);
+
   return (
     <VisualCmsContext.Provider
       value={{
@@ -253,6 +317,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         contentMap,
         saveContent,
         resetContent,
+        exportChangesJson,
         isSaving,
       }}
     >

@@ -163,14 +163,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       )}
 
       {/* Main Page Content */}
-      <main className="flex-1 w-full max-w-full overflow-x-hidden">
+      <main data-cms-section="main-content" className="flex-1 w-full max-w-full overflow-x-hidden">
         {children}
       </main>
 
       {/* ========================================================================= */}
       {/* DARK 6-COLUMN E-COMMERCE FOOTER WITH OFFICIAL OMEGA BRAND LOGO            */}
       {/* ========================================================================= */}
-      <footer className="w-full mt-8 font-sans">
+      <footer data-cms-section="footer" className="w-full mt-8 font-sans">
         {/* Dark 6-Column E-Commerce Footer with Official OMEGA Brand Logo */}
         <div className="w-full bg-[#141416] text-white">
           <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-8">

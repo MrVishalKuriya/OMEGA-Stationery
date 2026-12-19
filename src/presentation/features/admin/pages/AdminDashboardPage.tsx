@@ -144,7 +144,7 @@ const OMEGA_IMAGE_PRESETS = [
 
 export const AdminDashboardPage: React.FC = () => {
   const navigate = useNavigate();
-  const { setIsEditMode } = useVisualCms();
+  const { setIsEditMode, exportChangesJson, contentMap } = useVisualCms();
   const {
     currentUser,
     products,
@@ -4672,6 +4672,14 @@ export const AdminDashboardPage: React.FC = () => {
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Launch Visual Web Editor</span>
+              </button>
+              <button
+                type="button"
+                onClick={exportChangesJson}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Export Client Edits ({Object.keys(contentMap).length})</span>
               </button>
               <button
                 type="button"
