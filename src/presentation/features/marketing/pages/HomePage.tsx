@@ -421,9 +421,9 @@ export const HomePage: React.FC = () => {
               imgPos: 'object-[76%_center]',
             },
             {
-              tag: 'ARCHIVAL PACKAGING',
-              title: 'Envelopes & Kraft Bahasha',
-              subtitle: 'Reliable Packaging Solutions',
+              tag: 'WHOLESALE CARTONS',
+              title: 'Omega Kraft Bahasha A3–A6',
+              subtitle: 'Strong Kraft Paper | Multiple Sizes',
               offer: 'Explore Collection',
               to: '/catalog?category=Bahasha+%26+Envelopes',
               bgImg: '/omega-products/kraft-bahasha-card-bg.jpg',
