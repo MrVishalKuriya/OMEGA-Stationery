@@ -514,7 +514,7 @@ export const HomePage: React.FC = () => {
                 to="/catalog"
                 className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-sans font-bold text-white bg-gradient-to-r from-[#dc2626]/25 via-[#dc2626]/15 to-transparent hover:from-[#dc2626]/40 border border-[#dc2626]/40 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-all shrink-0"
               >
-                <span>{language === 'sw' ? 'Zote' : 'View All'}</span>
+                <span>{language === 'sw' ? 'Zote' : 'All'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

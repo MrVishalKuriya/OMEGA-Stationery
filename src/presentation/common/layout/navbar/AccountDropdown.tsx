@@ -67,7 +67,7 @@ export const AccountDropdown: React.FC<AccountDropdownProps> = ({
 
   const menuItems = [
     {
-      label: 'My Profile',
+      label: 'Profile',
       to: '/profile',
       icon: UserCircle,
     },
