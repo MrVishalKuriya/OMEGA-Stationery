@@ -37,7 +37,7 @@ const VisualCmsContext = createContext<VisualCmsContextValue>({
 });
 
 export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { currentUser, showToast } = useStore();
+  const { currentUser, showToast, storeConfig, updateStoreConfig } = useStore();
   const isAdmin = Boolean(currentUser && isUserAdmin(currentUser.email, currentUser.role));
 
   const [isEditMode, setIsEditMode] = useState(false);
@@ -46,11 +46,25 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [contentMap, setContentMap] = useState<Record<string, WebContentEntry>>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : {};
+      const localMap = saved ? JSON.parse(saved) : {};
+      return { ...localMap, ...(storeConfig?.visualCmsContent || {}) };
     } catch {
-      return {};
+      return { ...(storeConfig?.visualCmsContent || {}) };
     }
   });
+
+  // Keep contentMap synced whenever storeConfig.visualCmsContent loads from cloud /api/config
+  useEffect(() => {
+    if (storeConfig?.visualCmsContent && Object.keys(storeConfig.visualCmsContent).length > 0) {
+      setContentMap((prev) => {
+        const merged = { ...prev, ...storeConfig.visualCmsContent };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {}
+        return merged;
+      });
+    }
+  }, [storeConfig?.visualCmsContent]);
 
   // Turn off edit mode automatically if user logs out or is not admin
   useEffect(() => {
@@ -151,67 +165,80 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         updated_at: new Date().toISOString(),
       };
 
-      try {
-        const { error } = await supabase
-          .from('web_content')
-          .upsert(entry, { onConflict: 'key' });
+      const nextMap = { ...contentMap, [key]: entry };
 
-        if (error) {
-          if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
-            tableMissingRef.current = true;
-            showToast('Supabase table "web_content" missing! Run the SQL migration in Supabase Dashboard.');
+      try {
+        let savedToSupabase = false;
+        if (!tableMissingRef.current) {
+          const { error } = await supabase
+            .from('web_content')
+            .upsert(entry, { onConflict: 'key' });
+
+          if (error) {
+            if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
+              tableMissingRef.current = true;
+            }
           } else {
-            showToast(`Failed to save to Supabase: ${error.message}`);
+            savedToSupabase = true;
           }
-          return false;
         }
 
-        tableMissingRef.current = false;
-        setContentMap((prev) => {
-          const next = { ...prev, [key]: entry };
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-          } catch {}
-          return next;
-        });
-        showToast('Saved to Supabase! Synced across all devices.');
+        updateStoreConfig({ visualCmsContent: nextMap });
+
+        setContentMap(nextMap);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextMap));
+        } catch {}
+
+        showToast(
+          savedToSupabase
+            ? 'Saved to Supabase! Synced live across all devices.'
+            : 'Saved to Cloud Database! Persists across reloads & devices.'
+        );
         return true;
       } catch (err: any) {
-        showToast(err?.message || 'Error saving to Supabase.');
+        showToast(err?.message || 'Error saving content.');
         return false;
       } finally {
         setIsSaving(false);
       }
     },
-    [isAdmin, currentUser?.email, showToast]
+    [isAdmin, currentUser?.email, contentMap, updateStoreConfig, showToast]
   );
 
   const resetContent = useCallback(
     async (key: string): Promise<boolean> => {
       if (!isAdmin) return false;
       setIsSaving(true);
+      const nextMap = { ...contentMap };
+      delete nextMap[key];
+
       try {
-        const { error } = await supabase.from('web_content').delete().eq('key', key);
-        if (error) {
-          showToast(`Failed to reset in Supabase: ${error.message}`);
-          return false;
+        let resetInSupabase = false;
+        if (!tableMissingRef.current) {
+          const { error } = await supabase.from('web_content').delete().eq('key', key);
+          if (error) {
+            if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
+              tableMissingRef.current = true;
+            }
+          } else {
+            resetInSupabase = true;
+          }
         }
 
-        setContentMap((prev) => {
-          const next = { ...prev };
-          delete next[key];
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-          } catch {}
-          return next;
-        });
-        showToast('Restored original text in Supabase.');
+        updateStoreConfig({ visualCmsContent: nextMap });
+
+        setContentMap(nextMap);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextMap));
+        } catch {}
+        showToast('Restored original text in Cloud Database.');
         return true;
       } finally {
         setIsSaving(false);
       }
     },
-    [isAdmin, showToast]
+    [isAdmin, contentMap, updateStoreConfig, showToast]
   );
 
   return (

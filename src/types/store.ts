@@ -153,6 +153,7 @@ export interface StoreConfig {
   aboutValues: string[];
   aboutValuesSw: string[];
   isPlaceholderConfig: boolean;
+  visualCmsContent?: Record<string, any>;
 }
 
 export interface CustomerOrderInput {
