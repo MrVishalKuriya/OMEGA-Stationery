@@ -227,11 +227,7 @@ export const Navbar: React.FC = () => {
                   onFocus={() => {
                     if (!quickQuery) setIsSearchOpen(true);
                   }}
-                  placeholder={
-                    language === 'sw'
-                      ? 'Tafuta Counter Books, Exercise Books, Bahasha...'
-                      : 'Search for Counter Books, Exercise Books, Kraft Bahasha and more'
-                  }
+                  placeholder="Search"
                   className="w-full h-10 pl-10 pr-8 rounded-md bg-[#FAF8F5] hover:bg-[#F3EFE6] focus:bg-white text-sm text-[#161518] placeholder:text-zinc-500 border border-[#E6E0D5] focus:border-[#D63A3A] focus:outline-none transition-all font-sans"
                 />
               </div>
@@ -418,11 +414,7 @@ export const Navbar: React.FC = () => {
                 onFocus={() => {
                   if (!quickQuery) setIsSearchOpen(true);
                 }}
-                placeholder={
-                  language === 'sw'
-                    ? 'Tafuta Counter Books, Exercise Books, Bahasha...'
-                    : 'Search for Counter Books, Exercise Books, Bahasha...'
-                }
+                placeholder="Search"
                 className="w-full h-9 pl-9 pr-4 rounded-lg bg-[#FAF8F5] focus:bg-white text-xs text-[#161518] placeholder:text-zinc-500 border border-[#E6E0D5] focus:border-[#D63A3A] focus:outline-none transition-all font-sans"
               />
             </div>
