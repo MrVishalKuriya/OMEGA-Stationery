@@ -34,6 +34,7 @@ interface VisualCmsContextValue {
 }
 
 const STORAGE_KEY = 'omega_web_content_cache_v1';
+const EDIT_MODE_STORAGE_KEY = 'omega_cms_edit_mode_v1';
 const USE_SUPABASE_WEB_CONTENT = true;
 
 const VisualCmsContext = createContext<VisualCmsContextValue>({
@@ -52,7 +53,20 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const { currentUser, showToast, storeConfig, updateStoreConfig } = useStore();
   const isAdmin = Boolean(currentUser && isUserAdmin(currentUser.email, currentUser.role));
 
-  const [isEditMode, setIsEditMode] = useState(false);
+  const [isEditMode, setIsEditModeState] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(EDIT_MODE_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const setIsEditMode = useCallback((val: boolean) => {
+    setIsEditModeState(val);
+    try {
+      if (val) sessionStorage.setItem(EDIT_MODE_STORAGE_KEY, 'true');
+      else sessionStorage.removeItem(EDIT_MODE_STORAGE_KEY);
+    } catch {}
+  }, []);
   const [isSaving, setIsSaving] = useState(false);
   const tableMissingRef = React.useRef(false);
   const [contentMap, setContentMap] = useState<Record<string, WebContentEntry>>(() => {
@@ -83,7 +97,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     if (!isAdmin && isEditMode) {
       setIsEditMode(false);
     }
-  }, [isAdmin, isEditMode]);
+  }, [isAdmin, isEditMode, setIsEditMode]);
 
   const loadAllContent = useCallback(async () => {
     if (!USE_SUPABASE_WEB_CONTENT || tableMissingRef.current) return;
@@ -162,8 +176,8 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const toggleEditMode = useCallback(() => {
     if (!isAdmin) return;
-    setIsEditMode((prev) => !prev);
-  }, [isAdmin]);
+    setIsEditMode(!isEditMode);
+  }, [isAdmin, isEditMode, setIsEditMode]);
 
   const saveContent = useCallback(
     async (
