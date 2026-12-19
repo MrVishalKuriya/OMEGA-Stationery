@@ -42,6 +42,7 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const [isEditMode, setIsEditMode] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const tableMissingRef = React.useRef(false);
   const [contentMap, setContentMap] = useState<Record<string, WebContentEntry>>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -59,12 +60,20 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [isAdmin, isEditMode]);
 
   const loadAllContent = useCallback(async () => {
+    if (tableMissingRef.current) return;
     try {
       const { data, error } = await supabase
         .from('web_content')
         .select('key, default_text, custom_text, page_path, updated_by, updated_at');
 
-      if (!error && Array.isArray(data)) {
+      if (error) {
+        if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
+          tableMissingRef.current = true;
+        }
+        return;
+      }
+
+      if (Array.isArray(data)) {
         const nextMap: Record<string, WebContentEntry> = {};
         data.forEach((row) => {
           if (row.key) nextMap[row.key] = row;
@@ -126,12 +135,18 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           return next;
         });
 
+        if (tableMissingRef.current) {
+          showToast('Saved locally! Create web_content table in Supabase SQL Editor for cloud sync.');
+          return true;
+        }
+
         const { error } = await supabase
           .from('web_content')
           .upsert(entry, { onConflict: 'key' });
 
         if (error) {
           if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
+            tableMissingRef.current = true;
             showToast('Saved locally! Run web_content SQL in Supabase to sync across all devices.');
           } else {
             showToast(`Saved locally (DB sync warning: ${error.message})`);
@@ -165,10 +180,15 @@ export const VisualCmsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           return next;
         });
 
-        const { error } = await supabase.from('web_content').delete().eq('key', key);
-        if (error) {
-          showToast('Restored original text locally.');
-          return true;
+        if (!tableMissingRef.current) {
+          const { error } = await supabase.from('web_content').delete().eq('key', key);
+          if (error) {
+            if (error.code === 'PGRST205' || error.message?.includes('web_content')) {
+              tableMissingRef.current = true;
+            }
+            showToast('Restored original text locally.');
+            return true;
+          }
         }
         showToast('Restored original text.');
         return true;
