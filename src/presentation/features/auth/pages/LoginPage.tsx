@@ -73,7 +73,7 @@ export const LoginPage: React.FC = () => {
   if (currentUser) {
     const userIsAdmin = isUserAdmin(currentUser.email, currentUser.role);
     return (
-      <div className="min-h-[70vh] flex items-center justify-center py-16 px-4 bg-[var(--bg)] text-[var(--text)]">
+      <div data-cms-section="login-active" className="min-h-[70vh] flex items-center justify-center py-16 px-4 bg-[var(--bg)] text-[var(--text)]">
         <SEOHead
           title="Account Active | OMEGA Stationery & Books"
           description="Manage your OMEGA account, order history and wholesale profile."
@@ -137,7 +137,7 @@ export const LoginPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 bg-[var(--bg)] text-[var(--text)]">
+    <div data-cms-section="login-form" className="min-h-[80vh] flex items-center justify-center py-12 px-4 bg-[var(--bg)] text-[var(--text)]">
       <SEOHead
         title="Sign In | OMEGA Stationery & Books Tanzania"
         description="Sign in to your OMEGA account to access order tracking, institutional quotas, and wholesale pricing."

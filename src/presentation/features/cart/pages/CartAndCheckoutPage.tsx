@@ -331,7 +331,7 @@ export const CartAndCheckoutPage: React.FC = () => {
   // ============================================================================
   if (!currentUser) {
     return (
-      <div className="bg-[#F1F3F6] min-h-[75vh] py-6 sm:py-10 px-3 sm:px-6 flex items-center justify-center font-sans">
+      <div data-cms-section="cart-empty" className="bg-[#F1F3F6] min-h-[75vh] py-6 sm:py-10 px-3 sm:px-6 flex items-center justify-center font-sans">
         <SEOHead
           title="Shopping Cart — Login to View Cart | OMEGA Stationery Tanzania"
           description="Sign in to view your saved OMEGA Stationery cart items and wholesale carton orders."
@@ -471,7 +471,7 @@ export const CartAndCheckoutPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F1F3F6] min-h-screen text-[#1F2024] py-4 sm:py-6 font-sans">
+    <div data-cms-section="cart-checkout" className="bg-[#F1F3F6] min-h-screen text-[#1F2024] py-4 sm:py-6 font-sans">
       <SEOHead
         title="Shopping Cart & Wholesale Order Summary | OMEGA Stationery Tanzania"
         description="Review your OMEGA Counter Books, Exercise Books, and Kraft Bahasha cart items, select your Tanzania delivery region, and place your order."

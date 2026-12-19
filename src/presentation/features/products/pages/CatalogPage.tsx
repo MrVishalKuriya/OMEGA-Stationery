@@ -697,7 +697,7 @@ export const CatalogPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F7F4EE] min-h-screen text-[#161518] pb-12 font-sans">
+    <div data-cms-section="catalog-page" className="bg-[#F7F4EE] min-h-screen text-[#161518] pb-12 font-sans">
       <SEOHead
         title="Official Stationery Catalog — Counter Books, Exercise Books & Kraft Bahasha | OMEGA Tanzania"
         description="Browse OMEGA Tanzania's complete catalog of 70 GSM Smyth-sewn Counter Books (Q2, Q3, Q4), Exercise Books, Kraft Bahasha envelopes, and Office Registers."

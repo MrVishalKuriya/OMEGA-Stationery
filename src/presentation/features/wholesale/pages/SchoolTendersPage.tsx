@@ -101,7 +101,7 @@ export const SchoolTendersPage: React.FC = () => {
   )}`;
 
   return (
-    <div className="bg-[var(--bg)] min-h-screen text-[var(--text)] transition-colors duration-200">
+    <div data-cms-section="school-tenders" className="bg-[var(--bg)] min-h-screen text-[var(--text)] transition-colors duration-200">
       <SEOHead
         title="School Booklist Tenders & Bulk Educational Procurement | OMEGA Tanzania"
         description="Official school tender portal for Tanzanian primary and secondary schools. Calculate exercise books, counter books, and exam pads with up to 20% tender discounts."

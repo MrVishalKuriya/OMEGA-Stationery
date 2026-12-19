@@ -33,7 +33,7 @@ export const WishlistPage: React.FC = () => {
   const shareWhatsappUrl = `https://wa.me/${cleanWhatsappDigits}?text=${shareText}`;
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div data-cms-section="wishlist-page" className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <SEOHead
         title="My Wishlist | OMEGA Stationery Tanzania"
         description="Your saved writing notebooks, counter books, and school stationery products."

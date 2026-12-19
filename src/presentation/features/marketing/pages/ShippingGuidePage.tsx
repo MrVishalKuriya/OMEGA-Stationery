@@ -51,7 +51,7 @@ export const ShippingGuidePage: React.FC = () => {
   });
 
   return (
-    <div className="bg-[var(--bg)] min-h-screen text-[var(--text)]">
+    <div data-cms-section="shipping-guide" className="bg-[var(--bg)] min-h-screen text-[var(--text)]">
       <SEOHead
         title="Nationwide Bus Parcel Shipping Guide & Waybill Tracking | OMEGA Tanzania"
         description="Comprehensive guide to OMEGA stationery bus parcel dispatch across all 31 regions of Tanzania via Shabiby, BM Coach, Abood, New Force, and Saibaba."

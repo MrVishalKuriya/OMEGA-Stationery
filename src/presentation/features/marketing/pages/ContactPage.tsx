@@ -124,7 +124,7 @@ export const ContactPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[var(--bg)] min-h-screen text-[var(--text)]">
+    <div data-cms-section="contact-page" className="bg-[var(--bg)] min-h-screen text-[var(--text)]">
       <SEOHead
         title="Contact Us & Official Sales Desks — OMEGA Stationery Tanzania"
         description="Official contact numbers: Kanti Bhai K. Halai (+255 715 268 391), Vijesh K. Halai (+255 624 265 480), Mbeya Branch (+255 746 268 391), Mwanza Branch (+255 699 032 777), WhatsApp ordering desks, factory depots in Mbeya and Kariakoo."

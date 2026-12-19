@@ -113,7 +113,7 @@ export const WholesalePage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[var(--bg)] min-h-screen font-sans text-[var(--text)] transition-colors duration-200">
+    <div data-cms-section="wholesale-page" className="bg-[var(--bg)] min-h-screen font-sans text-[var(--text)] transition-colors duration-200">
       <SEOHead
         title="Wholesale Stationery & School Tenders | OMEGA Tanzania Factory Direct"
         description="Buy genuine OMEGA Counter Books, Exercise Books, and Kraft Envelopes at wholesale carton prices direct from our Soweto SIDO factory in Mbeya. Daily parcel dispatch across Tanzania."

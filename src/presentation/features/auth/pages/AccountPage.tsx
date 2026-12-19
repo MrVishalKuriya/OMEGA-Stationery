@@ -58,7 +58,7 @@ export const AccountPage: React.FC = () => {
 
   if (!currentUser) {
     return (
-      <div className="min-h-[75vh] flex items-center justify-center py-16 px-4 bg-[var(--bg)] text-[var(--text)]">
+      <div data-cms-section="account-guest" className="min-h-[75vh] flex items-center justify-center py-16 px-4 bg-[var(--bg)] text-[var(--text)]">
         <SEOHead
           title="Account Portal | OMEGA Stationery & Books"
           description="Sign in or register to access your OMEGA member account, order history and wholesale pricing."
@@ -114,7 +114,7 @@ export const AccountPage: React.FC = () => {
   const userIsAdmin = isUserAdmin(currentUser.email, currentUser.role);
 
   return (
-    <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 bg-[var(--bg)] text-[var(--text)]">
+    <div data-cms-section="account-profile" className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 bg-[var(--bg)] text-[var(--text)]">
       <SEOHead
         title={`${currentUser.name} | Account Profile | OMEGA Stationery`}
         description="Manage your OMEGA account, real-time orders, and procurement discounts."

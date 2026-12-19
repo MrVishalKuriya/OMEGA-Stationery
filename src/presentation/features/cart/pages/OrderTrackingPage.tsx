@@ -22,7 +22,7 @@ export const OrderTrackingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div data-cms-section="order-tracking" className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <SEOHead
         title="Track Order Dispatch & Bus Waybills | OMEGA Stationery Tanzania"
         description="Track your real-time stationery orders, counter book bulk dispatches, and upcountry bus parcel waybills across Tanzania."

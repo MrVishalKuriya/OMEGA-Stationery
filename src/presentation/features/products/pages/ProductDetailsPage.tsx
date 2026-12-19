@@ -201,7 +201,7 @@ export const ProductDetailsPage: React.FC = () => {
 
   if (!product) {
     return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center space-y-5">
+      <div data-cms-section="product-not-found" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center space-y-5">
         <SEOHead
           title="Product Not Found"
           description="The requested stationery or book item could not be found in our catalog."
@@ -324,7 +324,7 @@ export const ProductDetailsPage: React.FC = () => {
   )}`;
 
   return (
-    <div className="bg-white min-h-screen text-[#202124]">
+    <div data-cms-section="product-details" className="bg-white min-h-screen text-[#202124]">
       <SEOHead
         title={`${product.name} (${currency} ${effectivePrice.toLocaleString()}) — OMEGA Stationery`}
         description={product.description}

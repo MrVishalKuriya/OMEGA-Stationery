@@ -3,6 +3,9 @@ import { useLocation } from 'react-router-dom';
 import { Pencil, Check, X, RotateCcw, Loader2, Sparkles, Tag, Download } from 'lucide-react';
 import { useVisualCms } from '@/context/VisualCmsContext';
 
+const CMS_SELECTOR =
+  'h1, h2, h3, h4, h5, h6, p, span, a, button, li, label, dt, dd, th, td, blockquote, figcaption, small, strong';
+
 function hashText(str: string): string {
   let hash = 5381;
   for (let i = 0; i < str.length; i++) {
@@ -108,9 +111,7 @@ export const VisualCmsOverlay: React.FC = () => {
 
     isApplyingRef.current = true;
     try {
-      const candidates = document.querySelectorAll<HTMLElement>(
-        'h1, h2, h3, h4, h5, p, span, a, button, li'
-      );
+      const candidates = document.querySelectorAll<HTMLElement>(CMS_SELECTOR);
 
       candidates.forEach((el) => {
         if (el.closest('[data-cms-ignore="true"]')) return;
@@ -160,7 +161,7 @@ export const VisualCmsOverlay: React.FC = () => {
         return;
       }
 
-      const editable = target.closest('h1, h2, h3, h4, h5, p, span, a, button, li') as HTMLElement | null;
+      const editable = target.closest(CMS_SELECTOR) as HTMLElement | null;
       if (!editable || editable.closest('[data-cms-ignore="true"]')) {
         setHoverRect(null);
         setHoveredEl(null);
@@ -185,7 +186,7 @@ export const VisualCmsOverlay: React.FC = () => {
       const target = e.target as HTMLElement | null;
       if (!target || target.closest('[data-cms-ignore="true"]')) return;
 
-      const editable = (target.closest('h1, h2, h3, h4, h5, p, span, a, button, li') as HTMLElement | null) || hoveredEl;
+      const editable = (target.closest(CMS_SELECTOR) as HTMLElement | null) || hoveredEl;
       if (!editable || editable.closest('[data-cms-ignore="true"]')) return;
 
       const currentText = getDirectText(editable);

@@ -85,7 +85,7 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 bg-[var(--bg)] text-[var(--text)]">
+    <div data-cms-section="register-page" className="min-h-[85vh] flex items-center justify-center py-12 px-4 bg-[var(--bg)] text-[var(--text)]">
       <SEOHead
         title="Create Account | OMEGA Stationery & Books Tanzania"
         description="Register for an OMEGA Stationery account: retail member, wholesale partner, or educational institution."

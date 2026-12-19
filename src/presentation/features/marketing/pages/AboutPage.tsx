@@ -91,7 +91,7 @@ export const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[var(--bg)] min-h-screen text-[var(--text)] transition-colors duration-200">
+    <div data-cms-section="about-page" className="bg-[var(--bg)] min-h-screen text-[var(--text)] transition-colors duration-200">
       <SEOHead
         title="About OMEGA Writing Notebooks & Stationery Tanzania | Our Heritage & Standards"
         description="Learn about OMEGA, Tanzania's benchmark manufacturer of Counter Books (Q2, Q3, Q4), Exercise Books, Kraft Bahasha, and educational paper goods since 1998."
