@@ -325,8 +325,8 @@ export async function checkBackendHealth(): Promise<{ online: boolean; data?: Ba
 
   const res = await apiFetch<BackendApiResponse<BackendHealthData>>('/api/health', {
     method: 'GET',
-    timeoutMs: 15000,
-    retries: 2,
+    timeoutMs: 3500,
+    retries: 0,
   });
 
   if (res.ok && res.data) {

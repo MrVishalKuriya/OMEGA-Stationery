@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Product, StockStatus } from '@/types/store';
 import { INITIAL_PRODUCTS } from '@/data/products';
+import { fetchSupabaseProducts } from '@/lib/supabase';
 import {
   fetchLiveProducts,
   createProductInDb,
@@ -144,6 +145,57 @@ function persistProductsToStorage(list: Product[]): void {
   } catch {}
 }
 
+function mapSupabaseRecordToProduct(row: any): Product {
+  const meta = row.metadata || {};
+  const images: string[] = Array.isArray(row.images) ? row.images : [];
+  const primaryImage = images[0] || '';
+  const stockMap: Record<string, StockStatus> = {
+    in_stock: 'In Stock',
+    low: 'Low Stock',
+    out: 'Out of Stock',
+  };
+  const retailPrice = Number(row.retail_price_tzs ?? row.wholesale_price_tzs ?? 0);
+  const wholesalePrice = Number(row.wholesale_price_tzs ?? retailPrice);
+  const discountPrice =
+    meta.discountPrice !== undefined && meta.discountPrice !== null
+      ? Number(meta.discountPrice)
+      : undefined;
+
+  return {
+    id: row.slug || row.id,
+    sku: row.code || row.slug || row.id,
+    name: row.name_en || '',
+    nameSw: row.name_sw || undefined,
+    subtitle: meta.subtitle || undefined,
+    category: meta.categoryOriginal || 'Counter Books',
+    price: retailPrice,
+    discountPrice,
+    wholesalePrice,
+    stockStatus: stockMap[row.stock_status] || 'In Stock',
+    stockQuantity: typeof row.stock_quantity === 'number' ? row.stock_quantity : 100,
+    minOrderQty: typeof row.min_order_qty === 'number' ? row.min_order_qty : 1,
+    featured: Boolean(row.is_featured),
+    isNew: Boolean(row.is_new),
+    badge: meta.badge || undefined,
+    quire: meta.quire || undefined,
+    pageCount: meta.pageCount || row.quires_pages || undefined,
+    paperType: row.paper_type || undefined,
+    binding: row.binding || undefined,
+    packaging: row.packaging || undefined,
+    dispatchTime: row.dispatch_time || undefined,
+    barcode: row.barcode || undefined,
+    rating: typeof row.rating === 'number' ? row.rating : 4.8,
+    reviewCount: typeof row.review_count === 'number' ? row.review_count : 0,
+    freeDelivery: meta.freeDelivery !== false,
+    description: row.description_en || '',
+    descriptionSw: row.description_sw || undefined,
+    image: primaryImage,
+    gallery: images.length > 0 ? images : undefined,
+    specifications: Array.isArray(row.specifications) ? row.specifications : undefined,
+    colorOptions: Array.isArray(row.color_options) ? row.color_options : undefined,
+  };
+}
+
 export const useProductsQuery = () => {
   const queryClient = useQueryClient();
   const { invalidateAndRefetchProducts } = useProductCacheInvalidation();
@@ -151,7 +203,17 @@ export const useProductsQuery = () => {
   const query = useQuery<Product[]>({
     queryKey: PRODUCTS_QUERY_KEY,
     queryFn: async () => {
-      const res = await fetchLiveProducts({ forceRefresh: true, retries: 1 });
+      // 1. Fast Always-On Supabase Fetch (~50-150ms, zero cold-start)
+      const supaRows = await fetchSupabaseProducts();
+      if (supaRows && supaRows.length > 0) {
+        const mapped = supaRows.map(mapSupabaseRecordToProduct);
+        const canonicalized = canonicalizeProducts(mapped);
+        persistProductsToStorage(canonicalized);
+        return canonicalized;
+      }
+
+      // 2. Optional Fallback to Render/Mongo Backend if Supabase returned empty
+      const res = await fetchLiveProducts({ forceRefresh: false, retries: 0 });
       if (res && res.length > 0) {
         const canonicalized = canonicalizeProducts(res);
         persistProductsToStorage(canonicalized);
@@ -160,9 +222,9 @@ export const useProductsQuery = () => {
       return getInitialProducts();
     },
     initialData: getInitialProducts,
-    staleTime: 1000 * 15,
+    staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 30,
-    refetchOnMount: true,
+    refetchOnMount: false,
     refetchOnWindowFocus: false,
   });
 

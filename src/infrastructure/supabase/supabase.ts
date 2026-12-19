@@ -62,7 +62,8 @@ export async function fetchSupabaseProducts(): Promise<SupabaseProductRecord[] |
       .from('products')
       .select('*')
       .eq('is_published', true)
-      .order('is_featured', { ascending: false });
+      .order('is_featured', { ascending: false })
+      .order('created_at', { ascending: true });
 
     if (error) {
       console.warn('Supabase products fetch note:', error.message);
