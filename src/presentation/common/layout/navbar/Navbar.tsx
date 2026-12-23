@@ -543,7 +543,7 @@ export const Navbar: React.FC = () => {
               },
               {
                 id: 'kraft-bahasha',
-                label: 'Kraft Bahasha',
+                label: 'Envelope Bahasha',
                 to: '/catalog?category=Bahasha+%26+Envelopes',
                 isActiveMatch: (_pathname: string, search: string) =>
                   search.includes('Bahasha'),

@@ -222,9 +222,9 @@ export const HomePage: React.FC = () => {
         title: language === 'sw' ? 'EXERCISE BOOKS' : 'EXERCISE BOOKS',
         subtitle: language === 'sw' ? 'Madaftari ya Shule na Vyuo' : 'School & Classroom Editions',
         features: [
-          language === 'sw' ? 'Kurasa 200, 100 & 80' : '200, 100 & 80 Pages',
+          language === 'sw' ? 'Kurasa 200, 100 & 80' : '200 Pages',
           language === 'sw' ? 'Mistari Moja na Miwili' : 'Single & Double Line Ruling',
-          language === 'sw' ? 'Jalada Ngumu lenye Ramani' : 'Durable Stiff Cover with Map',
+          language === 'sw' ? 'Jalada Ngumu lenye Ramani' : 'Exercise Book',
         ],
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
@@ -280,7 +280,7 @@ export const HomePage: React.FC = () => {
         productId: 'prod-omega-bahasha-a4-pack',
         badge: language === 'sw' ? 'USALAMA WA HATI' : 'PEEL & SEAL SECURITY',
         tag: 'TEAR-PROOF',
-        title: language === 'sw' ? 'KRAFT BAHASHA' : 'KRAFT BAHASHA',
+        title: language === 'sw' ? 'KRAFT BAHASHA' : 'ENVELOPE BAHASHA',
         subtitle: language === 'sw' ? 'Bahasha za Hati Zisizochanika' : 'Tear-Resistant Document Mailers',
         features: [
           language === 'sw' ? 'Vipimo vya A3, A4, A5 & A6' : 'A3, A4, A5 & A6 Standard Sizes',
@@ -335,11 +335,11 @@ export const HomePage: React.FC = () => {
         productId: 'prod-omega-visitors-reg',
         badge: language === 'sw' ? 'KUMBUKUMBU ZA OFISI' : 'OFFICE & INSTITUTION',
         tag: 'GOLD FOIL',
-        title: language === 'sw' ? 'OFFICE REGISTERS' : 'OFFICE REGISTERS',
+        title: language === 'sw' ? 'OFFICE REGISTERS' : 'STIFF COVER',
         subtitle: language === 'sw' ? 'Daftari za Wageni na Mahudhurio' : 'Institutional Ledger Folios',
         features: [
-          language === 'sw' ? 'Wageni Getini na Mahudhurio' : 'Visitor Gate & Student Attendance',
-          language === 'sw' ? 'Karatasi Maalum ya 70 GSM' : '70 GSM Pure White Bond Paper',
+          language === 'sw' ? 'Wageni Getini na Mahudhurio' : 'Stiff Cover 200 Pages',
+          language === 'sw' ? 'Karatasi Maalum ya 70 GSM' : 'SL, DL, SQ & 70 GSM Pure White Bond Paper',
           language === 'sw' ? 'Jalada Imara la Kudumu' : 'Rigid Foil Stamped Hardcover',
         ],
         brand: 'Brand: OMEGA',
@@ -642,10 +642,10 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--text)] font-heading leading-tight">
-                  PURE 70 GSM BOND
+                  Quality Products
                 </h4>
                 <p className="text-[11px] text-[var(--text-muted)] leading-tight mt-0.5 font-sans">
-                  Zero ink-bleed, smooth writing finish
+                  Carefully selected materials for dependable everyday use.
                 </p>
               </div>
             </motion.div>
@@ -663,10 +663,10 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--text)] font-heading leading-tight">
-                  THREAD-SEWN SPINES
+                  RELIABLE QUALITY &amp; FINISHING
                 </h4>
                 <p className="text-[11px] text-[var(--text-muted)] leading-tight mt-0.5 font-sans">
-                  Double-stitched for extreme durability
+                  Well-finished stationery products made for everyday needs.
                 </p>
               </div>
             </motion.div>
@@ -684,7 +684,7 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--text)] font-heading leading-tight">
-                  FACTORY DIRECT RATES
+                  FACTORY DIRECT WHOLESALE
                 </h4>
                 <p className="text-[11px] text-[var(--text-muted)] leading-tight mt-0.5 font-sans">
                   Transparent wholesale &amp; retail value
@@ -705,10 +705,10 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--text)] font-heading leading-tight">
-                  31 REGIONS CARGO
+                  TANZANIA-WIDE DELIVERY
                 </h4>
                 <p className="text-[11px] text-[var(--text-muted)] leading-tight mt-0.5 font-sans">
-                  Daily freight via verified bus parcels
+                  Convenient bus parcel dispatch options across Tanzania.
                 </p>
               </div>
             </motion.div>
@@ -739,7 +739,7 @@ export const HomePage: React.FC = () => {
                   { id: 'all', label: t.allProducts || 'All Products' },
                   { id: 'counter', label: 'Counter Books' },
                   { id: 'exercise', label: 'Exercise Books' },
-                  { id: 'bahasha', label: 'Kraft Bahasha' },
+                  { id: 'bahasha', label: 'Envelope Bahasha' },
                   { id: 'registers', label: 'Registers' },
                 ].map((tab) => {
                   const isActive = activeTab === tab.id;
@@ -1124,12 +1124,12 @@ export const HomePage: React.FC = () => {
               <h3 className="font-serif text-lg sm:text-xl font-bold text-white tracking-wide leading-snug">
                 {language === 'sw'
                   ? 'Kwa sababu taasisi yako inastahili ubora usio na kifani.'
-                  : 'Because your institution deserves genuine lasting quality.'}
+                  : 'Quality Products. Reliable Supply. Better Value.'}
               </h3>
               <p className="text-xs sm:text-[13px] text-stone-300 font-sans leading-relaxed">
                 {language === 'sw'
                   ? 'Furahia punguzo la kiwandani kwa oda zote za jumla za katoni za vitabu na bahasha.'
-                  : 'Enjoy special factory carton rates on all bulk counter books and exercise reams for schools and tenders.'}
+                  : 'Discover our complete range of Omega books and stationery, available for retailers, schools, businesses and bulk buyers.'}
               </p>
             </div>
 
@@ -1139,7 +1139,7 @@ export const HomePage: React.FC = () => {
                   to="/wholesale"
                   className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-mono font-bold tracking-wider uppercase transition-colors shadow-lg shadow-red-950/50 border border-[#dc2626]/50 cursor-pointer"
                 >
-                  <span>{language === 'sw' ? 'BEI ZA JUMLA' : 'SHOP WHOLESALE CARTONS'}</span>
+                  <span>{language === 'sw' ? 'BEI ZA JUMLA' : 'EXPLORE WHOLESALE PRODUCTS'}</span>
                 </Link>
               </motion.div>
             </div>
@@ -1160,10 +1160,10 @@ export const HomePage: React.FC = () => {
             className="text-center space-y-2"
           >
             <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-[var(--gold)] block">
-              ★ CLIENT TESTIMONIALS
+              CUSTOMER TESTIMONIALS
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
-              {language === 'sw' ? 'WATEJA WETU WANASEMAJE' : 'LOVED BY OUR CLIENTS'}
+              {language === 'sw' ? 'WATEJA WETU WANASEMAJE' : 'Trusted by Our Customers'}
             </h2>
             <div className="w-12 h-0.5 bg-[var(--gold)] mx-auto opacity-70" />
           </motion.div>
@@ -1183,7 +1183,7 @@ export const HomePage: React.FC = () => {
                     EK
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-xs font-bold text-[var(--text)] truncate">Emanuel Kiwanga</h4>
+                    <h4 className="text-xs font-bold text-[var(--text)] truncate">Retailer</h4>
                     <p className="text-[10.5px] text-[var(--text-muted)] font-mono truncate">
                       Chief Accountant · Dar es Salaam
                     </p>
@@ -1196,8 +1196,8 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text)] italic leading-relaxed font-sans text-left">
-                “Daftari la OMEGA Quire 3 lina karatasi ngumu sana na jalada lisilopinda. Linanisaidia
-                sana kwenye mahesabu ya kila mwezi bila wino kupenya kabisa.”
+                &ldquo;OMEGA books offer dependable quality and professional finishing. A reliable
+                choice for our stationery business.&rdquo;
               </p>
             </motion.div>
 
@@ -1215,7 +1215,7 @@ export const HomePage: React.FC = () => {
                     GM
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-xs font-bold text-[var(--text)] truncate">Grace Mhando</h4>
+                    <h4 className="text-xs font-bold text-[var(--text)] truncate">School</h4>
                     <p className="text-[10.5px] text-[var(--text-muted)] font-mono truncate">
                       Head of Academics · Arusha
                     </p>
@@ -1228,8 +1228,8 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text)] italic leading-relaxed font-sans text-left">
-                “The Smyth-sewn binding of OMEGA exercise books is truly unmatched. Our secondary
-                school orders 200-page single line books every term without fail.”
+                &ldquo;We appreciate the consistent quality and variety of OMEGA exercise books for
+                our students.&rdquo;
               </p>
             </motion.div>
 
@@ -1247,7 +1247,7 @@ export const HomePage: React.FC = () => {
                     JM
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-xs font-bold text-[var(--text)] truncate">Joseph Mollel</h4>
+                    <h4 className="text-xs font-bold text-[var(--text)] truncate">Wholesale Customer</h4>
                     <p className="text-[10.5px] text-[var(--text-muted)] font-mono truncate">
                       Stationery Store Owner · Mwanza
                     </p>
@@ -1260,8 +1260,8 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text)] italic leading-relaxed font-sans text-left">
-                “Fast bus parcel dispatch to Mwanza! The kraft envelopes and ruled reams arrived
-                safely packed in OMEGA branded cartons within 24 hours.”
+                &ldquo;Good product selection, convenient bulk ordering and reliable delivery
+                service.&rdquo;
               </p>
             </motion.div>
           </div>
@@ -1277,13 +1277,13 @@ export const HomePage: React.FC = () => {
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl mx-auto text-center space-y-4">
             <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[var(--text)] tracking-tight">
-              {language === 'sw' ? 'Ungana na OMEGA Stationery' : 'Connect with OMEGA Stationery'}
+              {language === 'sw' ? 'Ungana na OMEGA Stationery' : 'Stay Connected with OMEGA'}
             </h2>
 
             <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-lg mx-auto leading-relaxed font-sans">
               {language === 'sw'
                 ? 'Pata taarifa za bei mpya za jumla, katalogi ya 2026 na ofa maalum za vifaa vya shule na ofisi.'
-                : 'Receive official 2026 wholesale catalogs, bulk school tender announcements, and factory-direct price updates.'}
+                : 'Explore our latest books, stationery collections and wholesale updates. Stay informed about new products and company news.'}
             </p>
 
             {newsletterSubmitted ? (
