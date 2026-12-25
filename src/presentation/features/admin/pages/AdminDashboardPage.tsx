@@ -9,6 +9,7 @@ import {
   RefreshCw,
   Search,
   Plus,
+  Menu,
   Edit3,
   Trash2,
   RotateCcw,
@@ -186,6 +187,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   // Tabs: overview | inventory | orders | cms_handles | admins | architecture
   const [activeTab, setActiveTab] = useState<'overview' | 'inventory' | 'orders' | 'cms_handles' | 'admins' | 'architecture'>('overview');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Search, Filters & Sorting for ERP Inventory
   const [searchQuery, setSearchQuery] = useState('');
@@ -1870,179 +1872,183 @@ export const AdminDashboardPage: React.FC = () => {
     );
   }
 
+  const navItems: {
+    id: 'overview' | 'inventory' | 'orders' | 'cms_handles' | 'admins';
+    label: string;
+    desc: string;
+    icon: React.ComponentType<{ className?: string }>;
+    badge?: number;
+  }[] = [
+    { id: 'overview', label: 'Overview', desc: 'KPIs & live pulse', icon: BarChart3 },
+    { id: 'inventory', label: 'Inventory', desc: 'Products & stock', icon: Package, badge: products.length },
+    { id: 'orders', label: 'Orders', desc: 'Enquiries & waybills', icon: ShoppingBag, badge: allOrdersCombined.length },
+    { id: 'cms_handles', label: 'Website CMS', desc: 'Branding & content', icon: Globe },
+    { id: 'admins', label: 'Admins & Access', desc: 'Team permissions', icon: ShieldCheck },
+  ];
+  const currentNav = navItems.find((n) => n.id === activeTab) || navItems[0];
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 font-sans text-zinc-900">
+    <div className="min-h-screen bg-[#F7F6F3] font-sans text-zinc-900 flex">
       <SEOHead
         title="OMEGA HQ Enterprise ERP Portal | Central Management System"
         description="Comprehensive Enterprise Resource Planning (ERP) suite for OMEGA Stationery Tanzania: Direct Supabase CRUD operations, catalog handles, CMS web content, and logistics waybills."
       />
 
-      {/* Executive Admin Header & Identity Bar */}
-      <div className="bg-gradient-to-br from-white via-white to-red-50/70 border border-zinc-200/90 rounded-2xl p-6 shadow-xs space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-red-50 border border-red-200 text-[#D63A3A]">
-                OMEGA HQ ADMIN
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Supabase Cloud Live</span>
-              </span>
-              <button
-                type="button"
-                onClick={handleReloadCatalog}
-                disabled={isReloadingCatalog}
-                title="Reload latest catalog directly from database"
-                className="p-1 bg-white hover:bg-red-50 border border-zinc-200 hover:border-red-200 rounded-md text-zinc-600 hover:text-[#D63A3A] transition-colors cursor-pointer"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${isReloadingCatalog ? 'animate-spin' : ''}`} />
-              </button>
+      {/* Mobile Sidebar Backdrop */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[1px] lg:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
+      {/* Fixed Left Sidebar (SaaS Seller Hub Shell) */}
+      <aside
+        className={`fixed lg:sticky top-0 left-0 z-50 lg:z-20 h-screen w-64 bg-white border-r border-stone-200/90 flex flex-col justify-between transition-transform duration-200 shrink-0 ${
+          isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
+        }`}
+      >
+        <div className="flex flex-col min-h-0 flex-1">
+          {/* Brand Header */}
+          <div className="h-16 px-4 border-b border-stone-100 flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[#111113] text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
+                Ω
+              </div>
+              <div className="min-w-0 leading-tight">
+                <p className="text-sm font-black tracking-tight text-[#111113] truncate">OMEGA HQ</p>
+                <p className="text-[10px] font-semibold text-emerald-700 inline-flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Supabase Live
+                </p>
+              </div>
             </div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
-              Enterprise Store Operations &amp; Control Center
-            </h1>
-            <p className="text-xs sm:text-sm text-zinc-600 mt-1 max-w-2xl leading-relaxed">
-              Manage catalog inventory, live customer enquiries, orders &amp; waybills, website CMS, and administrator access directly on Supabase.
-            </p>
+            <button
+              type="button"
+              onClick={() => setIsSidebarOpen(false)}
+              className="lg:hidden p-1.5 rounded-lg hover:bg-stone-100 text-stone-500 cursor-pointer"
+              aria-label="Close navigation"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
 
-          {/* Logged-in Admin Profile + Quick Add Product */}
-          <div className="flex flex-wrap items-center gap-3">
-            {currentUser && (
-              <div className="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
-                <div className="w-9 h-9 rounded-full bg-red-50 text-[#D63A3A] border border-red-200 font-bold text-xs flex items-center justify-center font-mono overflow-hidden shrink-0">
-                  {currentUser.avatar ? (
-                    <img
-                      src={currentUser.avatar}
-                      alt={currentUser.name}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    currentUser.initials
-                  )}
-                </div>
-                <div className="leading-tight">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-bold text-zinc-900">{currentUser.name}</span>
+          {/* Labeled Navigation Links */}
+          <nav className="p-3 space-y-1 overflow-y-auto flex-1" aria-label="Admin navigation">
+            <p className="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-stone-400">
+              Workspace
+            </p>
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveTab(item.id);
+                    setIsSidebarOpen(false);
+                  }}
+                  className={`w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-left transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#111113] text-white shadow-xs'
+                      : 'text-stone-600 hover:bg-stone-100 hover:text-[#111113]'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#dc2626]' : 'text-stone-400'}`} />
+                    <span className="text-xs font-bold truncate">{item.label}</span>
+                  </span>
+                  {typeof item.badge === 'number' && (
                     <span
-                      className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${
-                        isMainAdmin(currentUser.email, currentUser.role)
-                          ? 'bg-zinc-900 text-white'
-                          : 'bg-red-50 text-[#D63A3A] border border-red-200'
+                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                        active ? 'bg-white/15 text-white' : 'bg-stone-100 text-stone-600'
                       }`}
                     >
-                      {isMainAdmin(currentUser.email, currentUser.role) ? 'MAIN ADMIN' : 'ADMIN'}
+                      {item.badge}
                     </span>
-                  </div>
-                  <span className="text-[10px] text-zinc-500 font-mono">{currentUser.email}</span>
-                </div>
-              </div>
-            )}
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
 
+        {/* Admin Profile Card at Bottom */}
+        {currentUser && (
+          <div className="p-3 border-t border-stone-100 bg-stone-50/70">
+            <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-white border border-stone-200/80">
+              <div className="w-8 h-8 rounded-full bg-red-50 text-[#D63A3A] border border-red-200 font-bold text-[11px] flex items-center justify-center font-mono overflow-hidden shrink-0">
+                {currentUser.avatar ? (
+                  <img
+                    src={currentUser.avatar}
+                    alt={currentUser.name}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  currentUser.initials
+                )}
+              </div>
+              <div className="min-w-0 leading-tight">
+                <p className="text-xs font-bold text-zinc-900 truncate">{currentUser.name}</p>
+                <p className="text-[10px] text-zinc-500 font-mono truncate">{currentUser.email}</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </aside>
+
+      {/* Main Workspace Column */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Compact Sticky Topbar */}
+        <header className="sticky top-0 z-10 h-16 bg-white/95 backdrop-blur-md border-b border-stone-200/90 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsSidebarOpen(true)}
+              className="lg:hidden p-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer shrink-0"
+              aria-label="Open menu"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+            <div className="min-w-0">
+              <h1 className="text-base sm:text-lg font-heading font-bold text-[#111113] truncate leading-tight">
+                {currentNav.label}
+              </h1>
+              <p className="text-[11px] text-stone-500 hidden sm:block truncate">
+                {currentNav.desc}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleReloadCatalog}
+              disabled={isReloadingCatalog}
+              title="Reload latest catalog from Supabase"
+              className="px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isReloadingCatalog ? 'animate-spin' : ''}`} />
+              <span className="hidden sm:inline">Sync</span>
+            </button>
             <button
               type="button"
               onClick={() => {
                 setActiveTab('inventory');
                 openAddProductModal();
               }}
-              className="px-4 py-2.5 rounded-xl bg-[#D63A3A] hover:bg-[#B91C1C] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Product</span>
             </button>
           </div>
-        </div>
+        </header>
 
-        {/* Clean Icon-Only Tab Navigation */}
-        <div className="inline-flex items-center gap-1.5 p-1.5 bg-zinc-100/90 border border-zinc-200/80 rounded-xl self-start">
-          <button
-            type="button"
-            onClick={() => setActiveTab('overview')}
-            title="Overview"
-            aria-label="Overview"
-            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
-              activeTab === 'overview'
-                ? 'bg-[#D63A3A] text-white shadow-xs'
-                : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
-            }`}
-          >
-            <BarChart3 className="w-4 h-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('inventory')}
-            title={`Product Inventory (${products.length})`}
-            aria-label={`Product Inventory (${products.length})`}
-            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
-              activeTab === 'inventory'
-                ? 'bg-[#D63A3A] text-white shadow-xs'
-                : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
-            }`}
-          >
-            <Package className="w-4 h-4" />
-            <span
-              className={`ml-1 text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full leading-tight ${
-                activeTab === 'inventory' ? 'bg-white/20 text-white' : 'bg-zinc-200/80 text-zinc-700'
-              }`}
-            >
-              {products.length}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('orders')}
-            title={`Orders & Logistics (${allOrdersCombined.length})`}
-            aria-label={`Orders & Logistics (${allOrdersCombined.length})`}
-            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
-              activeTab === 'orders'
-                ? 'bg-[#D63A3A] text-white shadow-xs'
-                : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
-            }`}
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span
-              className={`ml-1 text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full leading-tight ${
-                activeTab === 'orders' ? 'bg-white/20 text-white' : 'bg-zinc-200/80 text-zinc-700'
-              }`}
-            >
-              {allOrdersCombined.length}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('cms_handles')}
-            title="Web Content (CMS)"
-            aria-label="Web Content (CMS)"
-            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
-              activeTab === 'cms_handles'
-                ? 'bg-[#D63A3A] text-white shadow-xs'
-                : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
-            }`}
-          >
-            <Globe className="w-4 h-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('admins')}
-            title="Admins & Access"
-            aria-label="Admins & Access"
-            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
-              activeTab === 'admins'
-                ? 'bg-[#D63A3A] text-white shadow-xs'
-                : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
-            }`}
-          >
-            <ShieldCheck className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
+        {/* Page Canvas */}
+        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* ==================== TAB 0: EXECUTIVE OVERVIEW & LIVE ENQUIRIES ==================== */}
       {activeTab === 'overview' && (
         <AdminOverviewPanel
@@ -4353,6 +4359,8 @@ export const AdminDashboardPage: React.FC = () => {
           })}
         </aside>
       )}
+        </main>
+      </div>
     </div>
   );
 };
