@@ -31,3 +31,22 @@ WHERE category_id NOT IN ('cat-counter', 'cat-exercise', 'cat-registers')
     OR metadata->>'pageCount' = '192 Pages'
     OR metadata->>'quire' = '2 Quire'
   );
+
+-- 4. Fix Manila File (OMG-MF-100): remove broken Render 404 URLs and multi-product flyer sheet,
+--    and restore accurate Manila Folder specifications (no Counter Book 192P/Hardcover specs).
+UPDATE public.products
+SET
+  images = ARRAY[
+    '/omega-products/manila-file-folder-flat.jpeg',
+    '/omega-products/manila-file-folder-open.jpeg'
+  ]::text[],
+  quires_pages = NULL,
+  specifications = '[
+    {"label":"Category","value":"Manila & Folders"},
+    {"label":"SKU","value":"OMG-MF-100"},
+    {"label":"Size","value":"Foolscap Document Size"},
+    {"label":"Material","value":"250 GSM High-Density Manila Cardstock"},
+    {"label":"Packaging","value":"100 Pcs / Bundle (500 Pcs / Box)"}
+  ]'::jsonb,
+  metadata = (COALESCE(metadata, '{}'::jsonb) - 'quire' - 'pageCount')
+WHERE code = 'OMG-MF-100';

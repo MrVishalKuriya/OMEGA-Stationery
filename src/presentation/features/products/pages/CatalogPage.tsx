@@ -735,7 +735,8 @@ export const CatalogPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="p-1 rounded-md hover:bg-zinc-100"
+                  aria-label="Close filters"
+                  className="p-1 rounded-md hover:bg-zinc-100 cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>

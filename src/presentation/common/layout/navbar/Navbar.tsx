@@ -29,6 +29,7 @@ export const Navbar: React.FC = () => {
     currentUser,
     language,
     toggleLanguage,
+    setIsCartDrawerOpen,
   } = useStore();
 
   const location = useLocation();
@@ -379,10 +380,10 @@ export const Navbar: React.FC = () => {
                 </span>
               </div>
 
-              {/* 5. Cart Trigger Button (Navigates directly to dedicated /cart page) */}
+              {/* 5. Cart Trigger Button (Opens redesigned CartDrawer sidebar with live bill summary) */}
               <button
                 type="button"
-                onClick={() => navigate('/cart')}
+                onClick={() => setIsCartDrawerOpen(true)}
                 aria-label={
                   currentUser ? `Cart (${cartItemCount} items)` : 'Cart'
                 }
