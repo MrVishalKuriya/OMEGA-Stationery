@@ -35,7 +35,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     language,
     isInWishlist,
     toggleWishlist,
-    setIsCartDrawerOpen,
   } = useStore();
 
   const [justAdded, setJustAdded] = useState(false);
@@ -227,7 +226,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className="mt-2.5 space-y-1 flex-1 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-1">
-              <span className="text-[10.5px] font-sans font-bold text-[#D63A3A] uppercase tracking-wider truncate">
+              <span className="text-[10px] font-sans font-semibold text-zinc-500 uppercase tracking-wider truncate">
                 {product.pageCount
                   ? `${product.pageCount}${product.packaging ? ` · ${product.packaging}` : ''}`
                   : product.packaging
@@ -239,19 +238,34 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <Link
               to={`/product/${product.id}`}
               onClick={(e) => e.stopPropagation()}
-              className="omega-card-title font-sans text-[13px] sm:text-[13.5px] font-bold text-[#161518] hover:text-[#D63A3A] line-clamp-1 leading-snug transition-colors block mt-0.5"
+              className="omega-card-title font-sans text-[14px] sm:text-[15px] font-bold text-[#161518] hover:text-[#D63A3A] line-clamp-2 leading-snug transition-colors block mt-1"
               title={productName}
             >
               {productName}
             </Link>
+
+            {/* Flipkart-style Rating & Reviews Row */}
+            <Link
+              to={`/product/${product.id}#reviews`}
+              onClick={(e) => e.stopPropagation()}
+              className="mt-1.5 inline-flex items-center gap-1.5 group/rev"
+            >
+              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10.5px] font-sans font-bold leading-none">
+                <span>{ratingValue}</span>
+                <Star className="w-2.5 h-2.5 fill-white text-white shrink-0" />
+              </span>
+              <span className="text-[11px] font-sans font-medium text-zinc-500 group-hover/rev:text-[#D63A3A] transition-colors">
+                {reviewCount.toLocaleString()} {language === 'sw' ? 'maoni' : 'reviews'}
+              </span>
+            </Link>
           </div>
 
           {/* Price Row & Action Button */}
-          <div className="pt-1.5">
+          <div className="pt-2">
             <div className="flex items-center justify-between gap-1.5">
               {/* Price Block */}
               <div className="flex items-baseline gap-1.5 flex-wrap min-w-0">
-                <span className="omega-card-price text-[14px] sm:text-[15.5px] font-sans font-extrabold text-[#161518] tabular-nums tracking-tight leading-none">
+                <span className="omega-card-price text-[16px] sm:text-[18px] font-sans font-extrabold text-[#161518] tabular-nums tracking-tight leading-none">
                   {formatPrice(effectivePrice, 'TSh')}
                 </span>
                 {hasDiscount && (

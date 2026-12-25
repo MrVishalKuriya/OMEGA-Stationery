@@ -10,7 +10,7 @@ import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import { basename, dirname, join } from 'path';
 
 dotenv.config();
 
@@ -141,8 +141,11 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 // Serve uploaded images with disk caching & MongoDB Atlas persistent fallback
 app.get('/uploads/:filename', async (req, res) => {
   try {
-    const { filename } = req.params;
-    const localPath = join(UPLOADS_DIR, filename);
+    const safeFilename = basename(req.params.filename || '');
+    if (!safeFilename || safeFilename !== req.params.filename) {
+      return res.status(400).send('Invalid filename');
+    }
+    const localPath = join(UPLOADS_DIR, safeFilename);
 
     if (existsSync(localPath)) {
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
@@ -150,7 +153,7 @@ app.get('/uploads/:filename', async (req, res) => {
     }
 
     if (mongoConnected && UploadedImageModel) {
-      const imgDoc = await UploadedImageModel.findOne({ filename });
+      const imgDoc = await UploadedImageModel.findOne({ filename: safeFilename });
       if (imgDoc && imgDoc.data) {
         try {
           writeFileSync(localPath, imgDoc.data);
@@ -873,10 +876,20 @@ app.post('/api/upload', async (req, res) => {
     const uniqueFilename = `omega_${cleanName}_${Date.now()}.${extension}`;
     const targetPath = join(UPLOADS_DIR, uniqueFilename);
 
-    writeFileSync(targetPath, buffer);
-    console.log(`📸 [Upload] Saved product image to disk: ${uniqueFilename} (${buffer.length} bytes)`);
+    let savedToDisk = false;
+    try {
+      if (!existsSync(UPLOADS_DIR)) {
+        mkdirSync(UPLOADS_DIR, { recursive: true });
+      }
+      writeFileSync(targetPath, buffer);
+      savedToDisk = true;
+      console.log(`📸 [Upload] Saved product image to disk: ${uniqueFilename} (${buffer.length} bytes)`);
+    } catch (diskErr) {
+      console.warn('⚠️ [Upload] Could not write image to disk, falling back to MongoDB Atlas:', diskErr.message);
+    }
 
     // Persist to MongoDB Atlas for durability across container restarts
+    let savedToDb = false;
     if (mongoConnected && UploadedImageModel) {
       try {
         await UploadedImageModel.findOneAndUpdate(
@@ -889,10 +902,18 @@ app.post('/api/upload', async (req, res) => {
           },
           { upsert: true, new: true }
         );
+        savedToDb = true;
         console.log(`☁️ [MongoDB] Persisted uploaded image to MongoDB Atlas: ${uniqueFilename}`);
       } catch (dbErr) {
         console.warn('Could not persist image to MongoDB Atlas:', dbErr.message);
       }
+    }
+
+    if (!savedToDisk && !savedToDb) {
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to store image on server disk or database.',
+      });
     }
 
     const host = req.get('host');

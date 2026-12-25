@@ -81,8 +81,6 @@ export const INITIAL_STORE_CONFIG: StoreConfig = {
   isPlaceholderConfig: false,
 };
 
-import initialProductsJson from './initialProducts.json';
-
-// 44 authentic factory products pre-loaded as offline fallback and optimistic store data
-export const INITIAL_PRODUCTS: Product[] = initialProductsJson as unknown as Product[];
+// Catalog products are loaded dynamically from the live database (no static product seed bundled).
+export const INITIAL_PRODUCTS: Product[] = [];
 

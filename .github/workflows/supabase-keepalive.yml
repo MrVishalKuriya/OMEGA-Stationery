@@ -1,0 +1,30 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Run every 3 days at 09:00 UTC so the Supabase Free Tier project never pauses (7-day inactivity limit)
+    - cron: '0 9 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send lightweight read request to Supabase REST API
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://mfqvkqixkpjtddmgjwdu.supabase.co' }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::warning::VITE_SUPABASE_ANON_KEY secret is not set; pinging health endpoint only."
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "${SUPABASE_URL}/rest/v1/")
+          else
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+              -H "apikey: ${SUPABASE_ANON_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+              "${SUPABASE_URL}/rest/v1/products?select=id&limit=1")
+          fi
+          echo "Supabase keep-alive HTTP status: ${STATUS}"
+          if [ "$STATUS" -ge 500 ] || [ "$STATUS" -eq 0 ]; then
+            exit 1
+          fi

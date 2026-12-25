@@ -34,7 +34,7 @@ export const CatalogPage: React.FC = () => {
   const [selectedBindings, setSelectedBindings] = useState<string[]>([]);
   const [quireSearch, setQuireSearch] = useState<string>('');
   const [minPrice, setMinPrice] = useState<number>(0);
-  const [maxPrice, setMaxPrice] = useState<number>(200000);
+  const [maxPrice, setMaxPrice] = useState<number>(500000);
   const [minRating, setMinRating] = useState<number>(0);
   const [minDiscount, setMinDiscount] = useState<number>(0);
   const [assuredOnly, setAssuredOnly] = useState<boolean>(false);
@@ -60,7 +60,7 @@ export const CatalogPage: React.FC = () => {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const ITEMS_PER_PAGE = 16;
+  const ITEMS_PER_PAGE = 15;
 
   // Sync URL params when navigated from Navbar links
   useEffect(() => {
@@ -355,7 +355,7 @@ export const CatalogPage: React.FC = () => {
           <span>Stationery &amp; Paper Supplies</span>
         </div>
         <ul className="space-y-1.5 pt-1 pl-2">
-          {categoryList.slice(0, 8).map((cat) => {
+          {categoryList.map((cat) => {
             const active = selectedCategory === cat;
             return (
               <li key={cat}>

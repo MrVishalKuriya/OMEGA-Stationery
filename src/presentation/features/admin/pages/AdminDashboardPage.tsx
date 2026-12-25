@@ -403,7 +403,7 @@ export const AdminDashboardPage: React.FC = () => {
       let targetName = fileName || 'cropped_product.webp';
       let stats = precomputedStats;
 
-      if (croppedDataUrl.startsWith('data:image/') && !croppedDataUrl.startsWith('data:image/svg')) {
+      if (!stats && croppedDataUrl.startsWith('data:image/') && !croppedDataUrl.startsWith('data:image/svg')) {
         const optimized = await compressImageDataUrl(croppedDataUrl, {
           maxWidth: 1600,
           maxHeight: 1600,
@@ -414,20 +414,19 @@ export const AdminDashboardPage: React.FC = () => {
         });
         finalDataUrl = optimized.dataUrl;
         targetName = optimized.fileName;
-        if (!stats) {
-          stats = {
-            originalBytes: optimized.originalBytes,
-            compressedBytes: optimized.compressedBytes,
-            width: optimized.width,
-            height: optimized.height,
-            savingsPercent: optimized.savingsPercent,
-          };
-        }
+        stats = {
+          originalBytes: optimized.originalBytes,
+          compressedBytes: optimized.compressedBytes,
+          width: optimized.width,
+          height: optimized.height,
+          savingsPercent: optimized.savingsPercent,
+        };
       }
 
       let res = await uploadProductImage(finalDataUrl, targetName);
-      // Automatic 1-retry if remote server was waking up from cold start
+      // Automatic 1-retry with brief backoff if remote server was waking up from cold start
       if (!res.success || !res.url) {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
         res = await uploadProductImage(finalDataUrl, targetName);
       }
 
@@ -2649,7 +2648,7 @@ export const AdminDashboardPage: React.FC = () => {
                           </label>
                         </p>
                         <p className="text-[11px] text-stone-500 mt-0.5">
-                          Auto-optimized via multi-step HD Canvas compression (up to 1600px, sharp WebP/JPEG).
+                          PNG, JPG, WEBP, or SVG up to 25MB · Auto-optimized via HD Canvas (max 1600px, sharp WebP/JPEG).
                         </p>
                       </div>
 
@@ -2675,16 +2674,36 @@ export const AdminDashboardPage: React.FC = () => {
 
                 {/* Upload Notification Banners */}
                 {uploadSuccessNotice && (
-                  <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-800 font-bold flex items-center gap-2 animate-in fade-in">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span className="truncate">{uploadSuccessNotice}</span>
+                  <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-800 font-bold flex items-center justify-between gap-2 animate-in fade-in">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span className="truncate">{uploadSuccessNotice}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setUploadSuccessNotice(null)}
+                      className="p-1 rounded-lg hover:bg-emerald-100 text-emerald-700 shrink-0 cursor-pointer"
+                      aria-label="Dismiss upload success message"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 )}
 
                 {uploadErrorNotice && (
-                  <div className="p-3 bg-red-50 border border-red-300 rounded-xl text-xs text-red-800 font-bold flex items-center gap-2 animate-in fade-in">
-                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
-                    <span>{uploadErrorNotice}</span>
+                  <div className="p-3 bg-red-50 border border-red-300 rounded-xl text-xs text-red-800 font-bold flex items-center justify-between gap-2 animate-in fade-in">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+                      <span>{uploadErrorNotice}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setUploadErrorNotice(null)}
+                      className="p-1 rounded-lg hover:bg-red-100 text-red-700 shrink-0 cursor-pointer"
+                      aria-label="Dismiss upload error message"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 )}
 
@@ -2692,33 +2711,47 @@ export const AdminDashboardPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-stone-50 rounded-2xl border border-stone-200">
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="relative group/thumb shrink-0">
-                      <img
-                        key={getProductImageSrc(productForm.image)}
-                        src={getProductImageSrc(productForm.image) || '/omega-products/counter-book-q3-288p.jpeg'}
-                        alt="Preview"
-                        className="w-20 h-20 rounded-xl object-contain bg-white p-1 border border-stone-300 shadow-2xs"
-                        onError={handleAdminImgError}
-                      />
-                      <button
-                        type="button"
-                        onClick={handleOpenCurrentInEditor}
-                        disabled={!productForm.image}
-                        className="absolute inset-0 bg-black/60 opacity-0 group-hover/thumb:opacity-100 rounded-xl flex flex-col items-center justify-center text-white text-[10px] font-bold transition-opacity cursor-pointer"
-                      >
-                        <Crop className="w-4 h-4 text-[#dc2626]" />
-                        <span>Crop</span>
-                      </button>
+                      {productForm.image ? (
+                        <>
+                          <img
+                            key={getProductImageSrc(productForm.image)}
+                            src={getProductImageSrc(productForm.image)}
+                            alt="Preview"
+                            className="w-20 h-20 rounded-xl object-contain bg-white p-1 border border-stone-300 shadow-2xs"
+                            onError={handleAdminImgError}
+                          />
+                          <button
+                            type="button"
+                            onClick={handleOpenCurrentInEditor}
+                            className="absolute inset-0 bg-black/60 opacity-0 group-hover/thumb:opacity-100 rounded-xl flex flex-col items-center justify-center text-white text-[10px] font-bold transition-opacity cursor-pointer"
+                          >
+                            <Crop className="w-4 h-4 text-[#dc2626]" />
+                            <span>Crop</span>
+                          </button>
+                        </>
+                      ) : (
+                        <div className="w-20 h-20 rounded-xl bg-white border-2 border-dashed border-stone-300 flex flex-col items-center justify-center text-stone-400">
+                          <UploadCloud className="w-6 h-6" />
+                          <span className="text-[9px] font-bold mt-0.5">No Photo</span>
+                        </div>
+                      )}
                     </div>
 
                     <div className="text-xs min-w-0 space-y-0.5">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="font-bold text-[#111113]">Active Product Photo</p>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800">
-                          Ready for Database
-                        </span>
+                        {productForm.image ? (
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800">
+                            Photo Attached
+                          </span>
+                        ) : (
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800">
+                            No Photo Selected
+                          </span>
+                        )}
                       </div>
                       <p className="text-stone-500 text-[11px] truncate font-mono max-w-xs sm:max-w-sm">
-                        {productForm.image}
+                        {productForm.image || 'Upload an image above or select a factory preset below.'}
                       </p>
                       <p className="text-[10px] text-stone-500 flex items-center gap-1 pt-0.5">
                         <Sparkles className="w-3 h-3 text-[#dc2626]" />
@@ -2727,17 +2760,32 @@ export const AdminDashboardPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0 flex-wrap">
                     <button
                       type="button"
                       onClick={handleOpenCurrentInEditor}
                       disabled={!productForm.image}
-                      className="px-3.5 py-2 bg-[#111113] hover:bg-[#111113] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all active:scale-95 disabled:opacity-50"
+                      className="px-3.5 py-2 bg-[#111113] hover:bg-black text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all active:scale-95 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
                       title="Open Image Cropper & Editing Studio"
                     >
                       <Crop className="w-4 h-4 text-[#dc2626]" />
                       <span>Edit &amp; Crop Photo</span>
                     </button>
+                    {productForm.image && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProductForm((prev) => ({ ...prev, image: '' }));
+                          setUploadSuccessNotice(null);
+                          setUploadErrorNotice(null);
+                        }}
+                        className="px-3 py-2 bg-white hover:bg-red-50 text-red-600 border border-red-200 text-xs font-bold rounded-xl flex items-center gap-1 transition-all cursor-pointer"
+                        title="Remove current product photo"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Clear</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -2842,29 +2890,65 @@ export const AdminDashboardPage: React.FC = () => {
             )}
 
             {/* Bottom Form Actions */}
-            <div className="flex items-center justify-between pt-5 border-t border-stone-200">
-              <button
-                type="button"
-                onClick={() => setIsProductModalOpen(false)}
-                className="px-4 py-2.5 border border-zinc-200 rounded-xl text-xs font-bold text-zinc-600 hover:bg-zinc-50 bg-white transition-colors cursor-pointer"
-              >
-                Cancel &amp; Return
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-5 border-t border-stone-200">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsProductModalOpen(false)}
+                  className="px-4 py-2.5 border border-zinc-200 rounded-xl text-xs font-bold text-zinc-600 hover:bg-zinc-50 bg-white transition-colors cursor-pointer"
+                >
+                  Cancel &amp; Return
+                </button>
+                {(() => {
+                  const tabOrder: Array<'info' | 'pricing' | 'specs' | 'stock' | 'media'> = [
+                    'info',
+                    'pricing',
+                    'specs',
+                    'stock',
+                    'media',
+                  ];
+                  const idx = tabOrder.indexOf(modalActiveTab);
+                  return (
+                    <>
+                      {idx > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setModalActiveTab(tabOrder[idx - 1])}
+                          className="px-3.5 py-2.5 border border-stone-200 rounded-xl text-xs font-bold text-stone-700 hover:bg-stone-50 bg-white transition-colors cursor-pointer"
+                        >
+                          ← Back
+                        </button>
+                      )}
+                      {idx < tabOrder.length - 1 && (
+                        <button
+                          type="button"
+                          onClick={() => setModalActiveTab(tabOrder[idx + 1])}
+                          className="px-3.5 py-2.5 border border-stone-300 rounded-xl text-xs font-bold text-[#111113] hover:bg-stone-100 bg-stone-50 transition-colors cursor-pointer"
+                        >
+                          Next Step →
+                        </button>
+                      )}
+                    </>
+                  );
+                })()}
+              </div>
 
               <button
                 type="submit"
-                disabled={isSavingProduct}
+                disabled={isSavingProduct || isUploadingImage}
                 className={`px-6 py-2.5 bg-[var(--red)] hover:bg-[var(--red-hover)] text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-xs active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer ${
-                  isSavingProduct ? 'opacity-70 cursor-not-allowed' : ''
+                  isSavingProduct || isUploadingImage ? 'opacity-70 cursor-not-allowed' : ''
                 }`}
               >
-                {isSavingProduct ? (
+                {isSavingProduct || isUploadingImage ? (
                   <RefreshCw className="w-4 h-4 animate-spin" />
                 ) : (
                   <Check className="w-4 h-4" />
                 )}
                 <span>
-                  {isSavingProduct
+                  {isUploadingImage
+                    ? 'Waiting for Image Upload...'
+                    : isSavingProduct
                     ? 'Saving to MongoDB Atlas...'
                     : modalMode === 'add'
                     ? 'Create Product in MongoDB Atlas'
@@ -3206,20 +3290,6 @@ export const AdminDashboardPage: React.FC = () => {
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('architecture')}
-            title="Cloud & Telemetry"
-            aria-label="Cloud & Telemetry"
-            className={`relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-lg transition-all flex items-center justify-center cursor-pointer ${
-              activeTab === 'architecture'
-                ? 'bg-[#D63A3A] text-white shadow-xs'
-                : 'text-zinc-600 hover:text-[#D63A3A] hover:bg-red-50'
-            }`}
-          >
-            <Server className="w-4 h-4" />
           </button>
         </div>
       </div>

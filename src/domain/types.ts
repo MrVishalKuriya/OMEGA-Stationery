@@ -38,6 +38,8 @@ export interface ProductSpecification {
 export interface ProductColorOption {
   name: string;
   hex: string;
+  image?: string;
+  imageIndex?: number;
 }
 
 export interface ProductImageMeta {

@@ -157,40 +157,25 @@ export default function App() {
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/wholesale" element={<WholesalePage />} />
-                <Route path="/wholesale.html" element={<WholesalePage />} />
                 <Route path="/school-tenders" element={<SchoolTendersPage />} />
                 <Route path="/tenders" element={<SchoolTendersPage />} />
                 <Route path="/shipping-guide" element={<ShippingGuidePage />} />
-                <Route path="/dispatch-locations" element={<ShippingGuidePage />} />
                 <Route path="/tracking" element={<OrderTrackingPage />} />
                 <Route path="/order-tracking" element={<OrderTrackingPage />} />
                 <Route path="/track-order" element={<OrderTrackingPage />} />
                 <Route path="/rewards" element={<RewardsPage />} />
-                <Route path="/plus-zone" element={<RewardsPage />} />
                 <Route path="/gift-cards" element={<GiftCardsPage />} />
-                <Route path="/vouchers" element={<GiftCardsPage />} />
                 <Route path="/notifications" element={<NotificationsPage />} />
-                <Route path="/notification-preferences" element={<NotificationsPage />} />
                 <Route path="/customer-care" element={<CustomerCarePage />} />
-                <Route path="/help-center" element={<CustomerCarePage />} />
                 <Route path="/custom-printing" element={<CustomPrintingPage />} />
-                <Route path="/advertise" element={<CustomPrintingPage />} />
                 <Route path="/download-catalog" element={<DownloadCatalogPage />} />
-                <Route path="/download-app" element={<DownloadCatalogPage />} />
 
                 {/* Guest-only Authentication Routes */}
                 <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
-                <Route path="/signin" element={<GuestRoute><LoginPage /></GuestRoute>} />
-                <Route path="/sign-in" element={<GuestRoute><LoginPage /></GuestRoute>} />
-                <Route path="/loging" element={<GuestRoute><LoginPage /></GuestRoute>} />
                 <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
-                <Route path="/registration" element={<GuestRoute><RegisterPage /></GuestRoute>} />
-                <Route path="/signup" element={<GuestRoute><RegisterPage /></GuestRoute>} />
-                <Route path="/sign-up" element={<GuestRoute><RegisterPage /></GuestRoute>} />
 
                 {/* Customer Account Routes */}
                 <Route path="/account" element={<AccountPage />} />
-                <Route path="/my-account" element={<AccountPage />} />
                 <Route path="/profile" element={<AccountPage />} />
                 <Route path="/orders" element={<OrderTrackingPage />} />
 

@@ -92,6 +92,12 @@ export const CartAndCheckoutPage: React.FC = () => {
   const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
   const [showPriceDetailsBreakup, setShowPriceDetailsBreakup] = useState(true);
   const [selectedWhatsAppNumber, setSelectedWhatsAppNumber] = useState<string>('255624265480');
+  const [isSiteRatingOpen, setIsSiteRatingOpen] = useState(false);
+  const [siteRatingStars, setSiteRatingStars] = useState<number>(5);
+  const [siteRatingHover, setSiteRatingHover] = useState<number>(0);
+  const [siteRatingComment, setSiteRatingComment] = useState('');
+  const [siteRatingSubmitted, setSiteRatingSubmitted] = useState(false);
+  const [lastOrderId, setLastOrderId] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<CustomerOrderInput>({
     customerName: currentUser?.name || '',
@@ -320,10 +326,41 @@ export const CartAndCheckoutPage: React.FC = () => {
     if (!validateForm()) return;
     const rec = recordDemoOrder(formData);
     setGeneratedOrderRecord(rec);
+    setLastOrderId(rec?.orderReference || null);
     setIsCheckoutModalOpen(false);
+    setSiteRatingSubmitted(false);
+    setSiteRatingComment('');
+    setSiteRatingStars(5);
+    setIsSiteRatingOpen(true);
     if (typeof window !== 'undefined') {
       window.open(whatsappOrderUrl, '_blank', 'noopener,noreferrer');
     }
+  };
+
+  const handleSubmitSiteRating = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const payload = {
+      rating: siteRatingStars,
+      comment: siteRatingComment.trim(),
+      order_ref: lastOrderId,
+      customer_name: formData.customerName || currentUser?.name || 'Customer',
+      created_at: new Date().toISOString(),
+    };
+    try {
+      const existing = JSON.parse(localStorage.getItem('omega_site_ratings') || '[]');
+      localStorage.setItem('omega_site_ratings', JSON.stringify([payload, ...existing].slice(0, 50)));
+    } catch {}
+    try {
+      const { supabase } = await import('@/lib/supabase');
+      await supabase.from('site_ratings').insert([payload]);
+    } catch {}
+    setSiteRatingSubmitted(true);
+    toast.success(
+      language === 'sw'
+        ? `Asante kwa nyota ${siteRatingStars}!`
+        : `Thank you for rating OMEGA ${siteRatingStars} ★!`
+    );
+    setTimeout(() => setIsSiteRatingOpen(false), 1600);
   };
 
   // ============================================================================
@@ -1040,6 +1077,95 @@ export const CartAndCheckoutPage: React.FC = () => {
               t={t}
             />
           </div>
+        </div>
+      )}
+
+      {/* Post-Order 1–5 Star Website Rating Card */}
+      {isSiteRatingOpen && (
+        <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-white rounded-2xl border border-zinc-200 shadow-2xl p-4 sm:p-5 animate-in fade-in slide-in-from-bottom-4">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D63A3A]">
+                {language === 'sw' ? 'TATHMINI YA TOVUTI' : 'RATE YOUR EXPERIENCE'}
+              </p>
+              <h3 className="text-sm font-bold text-[#161518] mt-0.5">
+                {language === 'sw'
+                  ? 'Je, umefurahia kuagiza OMEGA?'
+                  : 'How was ordering on OMEGA?'}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsSiteRatingOpen(false)}
+              aria-label="Close rating card"
+              className="p-1 rounded-lg hover:bg-zinc-100 text-zinc-500 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {siteRatingSubmitted ? (
+            <div className="py-5 text-center space-y-1.5">
+              <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
+              <p className="text-xs font-bold text-emerald-800">
+                {language === 'sw'
+                  ? 'Asante sana kwa maoni yako!'
+                  : 'Thank you for your feedback!'}
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmitSiteRating} className="mt-3 space-y-3">
+              <div
+                className="flex items-center justify-center gap-1.5"
+                onMouseLeave={() => setSiteRatingHover(0)}
+              >
+                {[1, 2, 3, 4, 5].map((s) => {
+                  const active = s <= (siteRatingHover || siteRatingStars);
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      onMouseEnter={() => setSiteRatingHover(s)}
+                      onClick={() => setSiteRatingStars(s)}
+                      aria-label={`Rate ${s} stars`}
+                      className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+                        active
+                          ? 'bg-amber-50 border-amber-300 scale-105'
+                          : 'bg-zinc-50 border-zinc-200 hover:border-amber-200'
+                      }`}
+                    >
+                      <Star
+                        className={`w-5 h-5 ${
+                          active ? 'fill-amber-400 text-amber-400' : 'text-zinc-300'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <input
+                type="text"
+                value={siteRatingComment}
+                onChange={(e) => setSiteRatingComment(e.target.value)}
+                placeholder={
+                  language === 'sw'
+                    ? 'Maoni mafupi (hiari)...'
+                    : 'Quick feedback (optional)...'
+                }
+                className="w-full px-3 py-2 rounded-xl border border-zinc-200 bg-zinc-50 focus:bg-white focus:outline-none focus:border-[#D63A3A] text-xs"
+              />
+
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-xl bg-[#161518] hover:bg-[#D63A3A] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                {language === 'sw'
+                  ? `Tuma Nyota ${siteRatingStars}`
+                  : `Submit ${siteRatingStars}★ Rating`}
+              </button>
+            </form>
+          )}
         </div>
       )}
     </div>

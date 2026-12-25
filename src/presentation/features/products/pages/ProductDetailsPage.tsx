@@ -848,7 +848,24 @@ export const ProductDetailsPage: React.FC = () => {
                       <button
                         key={`${c.name}-${idx}`}
                         type="button"
-                        onClick={() => setSelectedColor(c.name)}
+                        onClick={() => {
+                          setSelectedColor(c.name);
+                          setImgError(false);
+                          if (c.image) {
+                            const matchIdx = galleryImages.findIndex((img) => img === c.image);
+                            if (matchIdx >= 0) {
+                              setSelectedImageIdx(matchIdx);
+                            }
+                          } else if (
+                            typeof c.imageIndex === 'number' &&
+                            c.imageIndex >= 0 &&
+                            c.imageIndex < galleryImages.length
+                          ) {
+                            setSelectedImageIdx(c.imageIndex);
+                          } else if (galleryImages.length > 1) {
+                            setSelectedImageIdx(idx % galleryImages.length);
+                          }
+                        }}
                         className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
                           isActive
                             ? 'bg-red-50 border-[#D63A3A] text-[#D63A3A] ring-2 ring-[#D63A3A]/20'
@@ -952,7 +969,7 @@ export const ProductDetailsPage: React.FC = () => {
         {/* ===================================================================== */}
         {/* STAR-BASED PRODUCT RATINGS & CUSTOMER REVIEWS SECTION                 */}
         {/* ===================================================================== */}
-        <div className="pt-8 border-t border-[#e8eaed]">
+        <div id="reviews" className="pt-8 border-t border-[#e8eaed] scroll-mt-24">
           <ProductReviewsSection product={product} />
         </div>
 

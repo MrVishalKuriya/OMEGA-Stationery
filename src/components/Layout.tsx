@@ -27,7 +27,6 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { QuickViewModal } from './QuickViewModal';
-import { CartDrawer } from './CartDrawer';
 import { WishlistModal } from './WishlistModal';
 import { OrderTrackingModal } from './OrderTrackingModal';
 import { AuthModal } from './AuthModal';
@@ -431,7 +430,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       {/* Global E-Commerce Modals */}
       <QuickViewModal />
-      <CartDrawer />
       <WishlistModal />
       <OrderTrackingModal />
       <AuthModal />

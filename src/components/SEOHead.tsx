@@ -14,7 +14,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ title, description, product })
   useEffect(() => {
     if (typeof document === 'undefined') return;
 
-    const fullTitle = `${title} | ${storeConfig.businessName}`;
+    const brandName = storeConfig.businessName;
+    const normalizedTitle = title.trim();
+    const hasBrandSuffix =
+      normalizedTitle.toLowerCase().includes(brandName.toLowerCase()) ||
+      /\bomega\b/i.test(normalizedTitle);
+    const fullTitle = hasBrandSuffix ? normalizedTitle : `${normalizedTitle} | ${brandName}`;
     document.title = fullTitle;
 
     const updateMeta = (selector: string, content: string) => {

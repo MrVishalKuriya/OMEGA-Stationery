@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Star, CheckCircle2, MessageSquarePlus, Sparkles, UserCheck } from 'lucide-react';
+import { Star, CheckCircle2, MessageSquarePlus, Sparkles, UserCheck, UploadCloud, X } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import { Product } from '@/types/store';
 import { useStore } from '@/context/StoreContext';
@@ -233,6 +234,60 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
   const [customerName, setCustomerName] = useState<string>(currentUser?.name || '');
   const [buyerType, setBuyerType] = useState<string>('Wholesale Stationer');
   const [comment, setComment] = useState<string>('');
+  const [mediaFiles, setMediaFiles] = useState<Array<{ url: string; type: 'image' | 'video'; name: string }>>([]);
+  const [isUploadingMedia, setIsUploadingMedia] = useState(false);
+  const [reviewMediaMap, setReviewMediaMap] = useState<Record<string, Array<{ url: string; type: 'image' | 'video' }>>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(`omega_review_media_${product.id}`) || '{}');
+    } catch {
+      return {};
+    }
+  });
+
+  const handleReviewMediaSelect = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const remaining = Math.max(0, 4 - mediaFiles.length);
+    const toProcess = Array.from(files).slice(0, remaining);
+    if (toProcess.length === 0) {
+      toast.info(language === 'sw' ? 'Upeo ni faili 4' : 'Maximum 4 photos/videos per review');
+      return;
+    }
+
+    setIsUploadingMedia(true);
+    try {
+      const added: Array<{ url: string; type: 'image' | 'video'; name: string }> = [];
+      for (const file of toProcess) {
+        const isVideo = file.type.startsWith('video/');
+        const isImage = file.type.startsWith('image/');
+        if (!isImage && !isVideo) continue;
+        if (file.size > 20 * 1024 * 1024) {
+          toast.error(`${file.name} is too large (max 20MB).`);
+          continue;
+        }
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const bucketPath = `reviews/${product.id}_${Date.now()}_${safeName}`;
+        const { error } = await supabase.storage
+          .from('Omega')
+          .upload(bucketPath, file, { upsert: true, contentType: file.type });
+        if (!error) {
+          const { data } = supabase.storage.from('Omega').getPublicUrl(bucketPath);
+          added.push({ url: data.publicUrl, type: isVideo ? 'video' : 'image', name: file.name });
+        } else {
+          toast.error(language === 'sw' ? 'Upakiaji umeshindwa' : `Could not upload ${file.name}`);
+        }
+      }
+      if (added.length > 0) {
+        setMediaFiles((prev) => [...prev, ...added]);
+        toast.success(
+          language === 'sw'
+            ? `Faili ${added.length} zimepakiwa!`
+            : `${added.length} media file(s) attached to your review`
+        );
+      }
+    } finally {
+      setIsUploadingMedia(false);
+    }
+  };
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [justSubmitted, setJustSubmitted] = useState<boolean>(false);
 
@@ -279,6 +334,17 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
         res.review,
         ...prev.filter((r) => r.reviewId !== res.review.reviewId),
       ]);
+      if (mediaFiles.length > 0) {
+        const nextMap = {
+          ...reviewMediaMap,
+          [res.review.reviewId]: mediaFiles.map(({ url, type }) => ({ url, type })),
+        };
+        setReviewMediaMap(nextMap);
+        try {
+          localStorage.setItem(`omega_review_media_${product.id}`, JSON.stringify(nextMap));
+        } catch {}
+        setMediaFiles([]);
+      }
       setComment('');
       setJustSubmitted(true);
       setTimeout(() => setJustSubmitted(false), 3500);
@@ -542,6 +608,63 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
             />
           </div>
 
+          {/* Optional Photo / Video Attachments */}
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-dashed border-zinc-300 hover:border-[#D63A3A] bg-zinc-50 hover:bg-red-50/40 text-xs font-semibold text-zinc-700 cursor-pointer transition-colors">
+                <UploadCloud className="w-3.5 h-3.5 text-[#D63A3A]" />
+                <span>
+                  {isUploadingMedia
+                    ? language === 'sw'
+                      ? 'Inapakia...'
+                      : 'Uploading...'
+                    : language === 'sw'
+                    ? 'Ongeza Picha / Video (Hiari)'
+                    : 'Add Photos / Video (Optional)'}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*,video/*"
+                  multiple
+                  disabled={isUploadingMedia || mediaFiles.length >= 4}
+                  onChange={(e) => {
+                    handleReviewMediaSelect(e.target.files);
+                    e.currentTarget.value = '';
+                  }}
+                  className="hidden"
+                />
+              </label>
+              <span className="text-[10px] text-zinc-500">
+                {language === 'sw' ? 'Hadi faili 4 (max 20MB)' : 'Up to 4 files (max 20MB each)'}
+              </span>
+            </div>
+
+            {mediaFiles.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {mediaFiles.map((m, idx) => (
+                  <div
+                    key={`${m.url}-${idx}`}
+                    className="relative w-16 h-16 rounded-xl overflow-hidden border border-zinc-200 bg-zinc-100"
+                  >
+                    {m.type === 'video' ? (
+                      <video src={m.url} className="w-full h-full object-cover" muted />
+                    ) : (
+                      <img src={m.url} alt={m.name} className="w-full h-full object-cover" />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setMediaFiles((prev) => prev.filter((_, i) => i !== idx))}
+                      aria-label="Remove attachment"
+                      className="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/70 text-white flex items-center justify-center cursor-pointer"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <div className="flex items-center justify-between gap-3 pt-1">
             <span className="text-[11px] text-zinc-500 font-sans">
               {justSubmitted ? (
@@ -620,6 +743,31 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
 
             {rev.comment && (
               <p className="text-xs text-zinc-600 leading-relaxed font-sans">{rev.comment}</p>
+            )}
+
+            {Array.isArray(reviewMediaMap[rev.reviewId]) && reviewMediaMap[rev.reviewId].length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {reviewMediaMap[rev.reviewId].map((m, idx) =>
+                  m.type === 'video' ? (
+                    <video
+                      key={`${rev.reviewId}-m-${idx}`}
+                      src={m.url}
+                      controls
+                      className="w-24 h-20 rounded-xl border border-zinc-200 object-cover bg-black"
+                    />
+                  ) : (
+                    <a
+                      key={`${rev.reviewId}-m-${idx}`}
+                      href={m.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-16 h-16 rounded-xl overflow-hidden border border-zinc-200 hover:border-[#D63A3A] transition-colors"
+                    >
+                      <img src={m.url} alt="Buyer review" className="w-full h-full object-cover" />
+                    </a>
+                  )
+                )}
+              </div>
             )}
           </div>
         ))}

@@ -133,17 +133,12 @@ export const HomePage: React.FC = () => {
     return unique.slice(0, 4).map((p, idx) => ({
       product: p,
       kicker: kickers[idx % kickers.length],
-      offerLine:
-        idx % 2 === 0
-          ? `${language === 'sw' ? 'Kuanzia' : 'From'} ${formatPrice(
-              p.discountPrice && p.discountPrice > 0 && p.discountPrice < p.price
-                ? p.discountPrice
-                : p.price,
-              'TSh'
-            )}`
-          : language === 'sw'
-          ? 'Punguzo 20% Katoni'
-          : 'Min. 20% Off Cartons',
+      offerLine: `${language === 'sw' ? 'Kuanzia' : 'From'} ${formatPrice(
+        p.discountPrice && p.discountPrice > 0 && p.discountPrice < p.price
+          ? p.discountPrice
+          : p.price,
+        'TSh'
+      )}`,
     }));
   }, [products, language]);
 
