@@ -220,10 +220,13 @@ export const useProductsQuery = () => {
       }
       return getInitialProducts();
     },
-    initialData: getInitialProducts,
-    staleTime: 1000 * 60 * 5,
+    initialData: () => {
+      const cached = getInitialProducts();
+      return cached.length > 0 ? cached : undefined;
+    },
+    staleTime: 1000 * 60 * 2,
     gcTime: 1000 * 60 * 30,
-    refetchOnMount: false,
+    refetchOnMount: true,
     refetchOnWindowFocus: false,
   });
 

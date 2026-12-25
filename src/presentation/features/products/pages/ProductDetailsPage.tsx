@@ -116,11 +116,13 @@ export const ProductDetailsPage: React.FC = () => {
     (async () => {
       try {
         const { supabase } = await import('@/lib/supabase');
-        const { data } = await supabase
-          .from('products')
-          .select('*')
-          .or(`slug.eq.${id},id.eq.${id}`)
-          .maybeSingle();
+        const isUuid =
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+        const query = supabase.from('products').select('*');
+        const { data } = await (isUuid
+          ? query.or(`slug.eq.${id},id.eq.${id}`)
+          : query.eq('slug', id)
+        ).maybeSingle();
 
         if (!cancelled && data) {
           const meta = data.metadata || {};
