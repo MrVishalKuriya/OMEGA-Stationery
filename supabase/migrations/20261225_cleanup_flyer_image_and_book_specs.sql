@@ -50,3 +50,8 @@ SET
   ]'::jsonb,
   metadata = (COALESCE(metadata, '{}'::jsonb) - 'quire' - 'pageCount')
 WHERE code = 'OMG-MF-100';
+
+-- 5. Fix Attendance Register (OMG-REG-ATT): replace wrong Oxford Math Set image with register cover
+UPDATE public.products
+SET images = ARRAY['/omega-products/stiff-cover-200p-black.jpeg']::text[]
+WHERE code = 'OMG-REG-ATT';

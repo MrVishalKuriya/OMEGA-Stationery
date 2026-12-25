@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Star, CheckCircle2, MessageSquarePlus, Sparkles, UserCheck, UploadCloud, X } from 'lucide-react';
+import { Star, CheckCircle2, MessageSquarePlus, Sparkles, UserCheck, UploadCloud, X, Trash2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import { Product } from '@/types/store';
 import { useStore } from '@/context/StoreContext';
+import { isUserAdmin } from '@/application/state/useAuthStore';
 import {
   getProductRatingSummary,
   submitProductRatingInDb,
@@ -114,17 +115,26 @@ export const StarRatingBadge: React.FC<StarRatingBadgeProps> = ({
       >
         <div className="flex items-center gap-0.5 text-amber-400">
           {[1, 2, 3, 4, 5].map((starNum) => {
-            const filled = starNum <= Math.round(summary.rating);
+            const fillPct = Math.max(0, Math.min(100, (summary.rating - (starNum - 1)) * 100));
             return (
-              <Star
+              <span
                 key={starNum}
-                size={starIconSize}
-                className={
-                  filled
-                    ? 'fill-amber-400 text-amber-400'
-                    : 'fill-zinc-200 text-zinc-300'
-                }
-              />
+                className="relative inline-block shrink-0"
+                style={{ width: starIconSize, height: starIconSize }}
+              >
+                <Star
+                  size={starIconSize}
+                  className="fill-zinc-200 text-zinc-300 absolute inset-0"
+                />
+                {fillPct > 0 && (
+                  <span
+                    className="absolute inset-y-0 left-0 overflow-hidden"
+                    style={{ width: `${fillPct}%` }}
+                  >
+                    <Star size={starIconSize} className="fill-amber-400 text-amber-400" />
+                  </span>
+                )}
+              </span>
             );
           })}
         </div>
@@ -359,41 +369,27 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
     }
   };
 
-  // Seed default authentic Tanzanian stationery reviews if none submitted yet
-  const displayedReviews: ProductReviewRecord[] =
-    reviews.length > 0
-      ? reviews
-      : [
-          {
-            reviewId: `seed-1-${product.id}`,
-            productId: product.id,
-            rating: 5,
-            customerName: 'Mwalimu J. Mwakasege — Mbeya Highland Secondary',
-            buyerType: 'School / Academy',
-            comment:
-              'Genuine 70 GSM bond paper with zero ink bleed-through. The Smyth-sewn binding lays completely flat for student ledger and laboratory records.',
-            createdAt: '2026-10-18T09:30:00.000Z',
-          },
-          {
-            reviewId: `seed-2-${product.id}`,
-            productId: product.id,
-            rating: 5,
-            customerName: 'Kariakoo Stationery Mart — Dar es Salaam',
-            buyerType: 'Wholesale Stationer',
-            comment:
-              'Consistent carton packaging and fast factory dispatch from Indigo Printed Limited. Our fastest-moving counter and exercise books in Tanzania.',
-            createdAt: '2026-10-04T14:15:00.000Z',
-          },
-        ];
+  const canModerate = isUserAdmin(currentUser?.email, currentUser?.role);
 
-  // Star breakdown percentages
-  const starDistribution = [
-    { stars: 5, pct: summary.rating >= 4.8 ? 86 : 74 },
-    { stars: 4, pct: summary.rating >= 4.8 ? 11 : 19 },
-    { stars: 3, pct: summary.rating >= 4.8 ? 3 : 5 },
-    { stars: 2, pct: summary.rating >= 4.8 ? 0 : 2 },
-    { stars: 1, pct: 0 },
-  ];
+  const handleDeleteReview = async (reviewId: string) => {
+    try {
+      await supabase.from('product_reviews').delete().eq('id', reviewId);
+    } catch {
+      // Ignore if table doesn't exist yet; still remove from local view
+    }
+    setReviews((prev) => prev.filter((r) => r.reviewId !== reviewId));
+    toast.success('Review removed');
+  };
+
+  // Only show real reviews (no fake seeded placeholder reviews)
+  const displayedReviews: ProductReviewRecord[] = reviews;
+
+  // True star breakdown computed from real reviews
+  const starDistribution = [5, 4, 3, 2, 1].map((stars) => {
+    if (reviews.length === 0) return { stars, pct: 0 };
+    const count = reviews.filter((r) => Math.round(r.rating) === stars).length;
+    return { stars, pct: Math.round((count / reviews.length) * 100) };
+  });
 
   const activeStarPreview = hoverRating || selectedRating;
 
@@ -704,6 +700,20 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
       </div>
 
       {/* Recent Customer Reviews Feed */}
+      {displayedReviews.length === 0 ? (
+        <div className="bg-stone-50 rounded-2xl border border-dashed border-stone-300 p-8 text-center">
+          <p className="text-sm font-semibold text-stone-700">
+            {language === 'sw'
+              ? 'Bado hakuna maoni ya wateja.'
+              : 'No customer reviews yet.'}
+          </p>
+          <p className="text-xs text-stone-500 mt-1">
+            {language === 'sw'
+              ? 'Kuwa wa kwanza kutoa maoni kuhusu bidhaa hii.'
+              : 'Be the first verified buyer to review this product.'}
+          </p>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {displayedReviews.slice(0, 6).map((rev) => (
           <div
@@ -726,18 +736,31 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
                 </div>
               </div>
 
-              <div className="flex items-center gap-0.5 text-amber-400 shrink-0">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star
-                    key={s}
-                    size={13}
-                    className={
-                      s <= Math.round(rev.rating)
-                        ? 'fill-amber-400 text-amber-400'
-                        : 'fill-zinc-200 text-zinc-300'
-                    }
-                  />
-                ))}
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-0.5 text-amber-400">
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <Star
+                      key={s}
+                      size={13}
+                      className={
+                        s <= Math.round(rev.rating)
+                          ? 'fill-amber-400 text-amber-400'
+                          : 'fill-zinc-200 text-zinc-300'
+                      }
+                    />
+                  ))}
+                </div>
+                {canModerate && (
+                  <button
+                    type="button"
+                    onClick={() => void handleDeleteReview(rev.reviewId)}
+                    title="Delete review (Admin)"
+                    aria-label="Delete review"
+                    className="p-1 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             </div>
 
@@ -772,6 +795,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
           </div>
         ))}
       </div>
+      )}
     </section>
   );
 };

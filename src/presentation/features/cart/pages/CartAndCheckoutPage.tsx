@@ -660,21 +660,37 @@ export const CartAndCheckoutPage: React.FC = () => {
                           </Link>
 
                           <div className="text-xs text-zinc-500 font-mono">
-                            {prod.sku} · {prod.pageCount || prod.size || '70 GSM Archival Bond'}
+                            {[prod.sku, prod.pageCount || prod.size].filter(Boolean).join(' · ')}
                           </div>
 
-                          {/* 5-Star Rating Row */}
+                          {/* Proper Fractional 5-Star Rating Row */}
                           <div className="flex items-center gap-1.5 pt-0.5">
-                            <div className="flex items-center gap-0.5 text-emerald-600">
-                              {[...Array(5)].map((_, i) => (
-                                <Star
-                                  key={i}
-                                  className="w-3.5 h-3.5 fill-emerald-600 text-emerald-600"
-                                />
-                              ))}
+                            <div className="flex items-center gap-0.5">
+                              {[1, 2, 3, 4, 5].map((starNum) => {
+                                const fillPct = Math.max(
+                                  0,
+                                  Math.min(100, (Number(ratingVal) - (starNum - 1)) * 100)
+                                );
+                                return (
+                                  <span
+                                    key={starNum}
+                                    className="relative inline-block w-3.5 h-3.5 shrink-0"
+                                  >
+                                    <Star className="w-3.5 h-3.5 fill-zinc-200 text-zinc-300 absolute inset-0" />
+                                    {fillPct > 0 && (
+                                      <span
+                                        className="absolute inset-y-0 left-0 overflow-hidden"
+                                        style={{ width: `${fillPct}%` }}
+                                      >
+                                        <Star className="w-3.5 h-3.5 fill-emerald-600 text-emerald-600" />
+                                      </span>
+                                    )}
+                                  </span>
+                                );
+                              })}
                             </div>
                             <span className="text-xs font-bold text-emerald-700">
-                              {ratingVal}
+                              {Number(ratingVal).toFixed(1)}
                             </span>
                             <span className="text-xs text-zinc-500 font-medium">
                               • ({revCount.toLocaleString()})

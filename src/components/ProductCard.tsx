@@ -208,18 +208,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             src={imageUrl}
             alt={productName}
             loading="lazy"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.dataset.fallbackApplied === '1') return;
+              img.dataset.fallbackApplied = '1';
+              img.src = '/omega-products/omega-carton-box-branded.jpeg';
+              img.classList.add('object-contain', 'p-4', 'opacity-70');
+            }}
             className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 select-none ${
               isOutOfStock ? 'opacity-70' : ''
             }`}
           />
-
-          {/* Compact Bottom-Left Rating Pill inside Image Container */}
-          <div className="absolute bottom-2 left-2 z-20 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/95 backdrop-blur-xs border border-[#E6E0D5] shadow-2xs text-[10px] sm:text-[11px] font-sans font-bold text-[#161518] pointer-events-none">
-            <span>{ratingValue}</span>
-            <Star className="w-2.5 h-2.5 fill-[#E9B44C] text-[#E9B44C] shrink-0" />
-            <span className="text-zinc-300 font-normal">|</span>
-            <span className="text-zinc-500 font-medium">({reviewCount})</span>
-          </div>
         </div>
 
         {/* Middle Content: Brand + Title + OMEGA Assured + Price */}
@@ -244,7 +243,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               {productName}
             </Link>
 
-            {/* Flipkart-style Rating & Reviews Row */}
+            {/* Rating & Reviews Row */}
             <Link
               to={`/product/${product.id}#reviews`}
               onClick={(e) => e.stopPropagation()}
