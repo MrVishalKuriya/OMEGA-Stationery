@@ -1162,14 +1162,14 @@ export const AdminDashboardPage: React.FC = () => {
       wholesalePrice: product.wholesalePrice
         ? String(product.wholesalePrice)
         : String(Math.round(product.price * 0.7)),
-      wholesaleMinQty: product.wholesaleMinQty ? String(product.wholesaleMinQty) : '48',
-      packaging: product.packaging || '48 Pcs / Strapped Box',
-      quire: product.quire || '2 Quire',
-      pageCount: product.pageCount || '192 Pages',
-      rulingType: rulingSpec || 'Single Line Ruled',
-      paperQuality: gsmSpec || '70 GSM Bleed-Proof Woodfree Paper',
-      bindingType: bindingSpec || 'Hardcover Smyth-Sewn Thread Bound',
-      dispatchTime: product.dispatchTime || 'Same-Day Factory Dispatch',
+      wholesaleMinQty: product.wholesaleMinQty ? String(product.wholesaleMinQty) : '',
+      packaging: product.packaging || '',
+      quire: product.quire || '',
+      pageCount: product.pageCount || '',
+      rulingType: rulingSpec || '',
+      paperQuality: gsmSpec || '',
+      bindingType: bindingSpec || '',
+      dispatchTime: product.dispatchTime || '',
       stockStatus: product.stockStatus,
       stockQuantity: product.stockQuantity !== undefined ? String(product.stockQuantity) : '150',
       image: getProductImageSrc(product.image),
@@ -1207,14 +1207,14 @@ export const AdminDashboardPage: React.FC = () => {
       wholesalePrice: product.wholesalePrice
         ? String(product.wholesalePrice)
         : String(Math.round(product.price * 0.7)),
-      wholesaleMinQty: product.wholesaleMinQty ? String(product.wholesaleMinQty) : '48',
-      packaging: product.packaging || '48 Pcs / Strapped Box',
-      quire: product.quire || '2 Quire',
-      pageCount: product.pageCount || '192 Pages',
-      rulingType: 'Single Line Ruled',
-      paperQuality: '70 GSM Bleed-Proof Woodfree Paper',
-      bindingType: 'Hardcover Smyth-Sewn Thread Bound',
-      dispatchTime: product.dispatchTime || 'Same-Day Factory Dispatch',
+      wholesaleMinQty: product.wholesaleMinQty ? String(product.wholesaleMinQty) : '',
+      packaging: product.packaging || '',
+      quire: product.quire || '',
+      pageCount: product.pageCount || '',
+      rulingType: '',
+      paperQuality: '',
+      bindingType: '',
+      dispatchTime: product.dispatchTime || '',
       stockStatus: 'In Stock',
       stockQuantity: '100',
       image: getProductImageSrc(product.image),
@@ -1273,9 +1273,9 @@ export const AdminDashboardPage: React.FC = () => {
       discountPrice: discountNum,
       wholesalePrice: wholesaleNum,
       wholesaleMinQty: minQtyNum,
-      packaging: productForm.packaging.trim() || '48 Pcs / Strapped Corrugated Box',
-      quire: productForm.quire.trim() || '2 Quire',
-      pageCount: productForm.pageCount.trim() || '192 Pages',
+      packaging: productForm.packaging.trim() || 'Standard Pack',
+      quire: productForm.quire.trim(),
+      pageCount: productForm.pageCount.trim(),
       rulingType: productForm.rulingType,
       paperQuality: productForm.paperQuality,
       bindingType: productForm.bindingType,
@@ -1847,13 +1847,13 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200/80">
               <span className="text-[10px] text-stone-500 uppercase font-bold block mb-1">Packaging Spec</span>
               <span className="font-bold text-stone-800">
-                {inspectingProduct.packaging || '48 Pcs / Strapped Box'}
+                {inspectingProduct.packaging || '—'}
               </span>
             </div>
             <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200/80">
-              <span className="text-[10px] text-stone-500 uppercase font-bold block mb-1">Quire &amp; Pages</span>
+              <span className="text-[10px] text-stone-500 uppercase font-bold block mb-1">Specs</span>
               <span className="font-bold text-stone-800">
-                {inspectingProduct.quire || '2 Quire'} · {inspectingProduct.pageCount || '192 Pages'}
+                {[inspectingProduct.quire, inspectingProduct.pageCount].filter(Boolean).join(' · ') || '—'}
               </span>
             </div>
           </div>

@@ -56,13 +56,13 @@ export const productFormSchema = z.object({
     .int()
     .min(1, 'Minimum wholesale carton quantity must be at least 1')
     .default(48),
-  packaging: z.string().min(2, 'Packaging specification is required').default('48 Pcs / Strapped Corrugated Box'),
-  quire: z.string().optional().default('2 Quire'),
-  pageCount: z.string().optional().default('192 Pages'),
-  rulingType: z.string().optional().default('Single Line Ruled'),
-  paperQuality: z.string().optional().default('70 GSM Bleed-Proof Woodfree Paper'),
-  bindingType: z.string().optional().default('Hardcover Smyth-Sewn Thread Bound'),
-  dispatchTime: z.string().optional().default('Same-Day Factory Dispatch'),
+  packaging: z.string().optional().default('Standard Pack'),
+  quire: z.string().optional().default(''),
+  pageCount: z.string().optional().default(''),
+  rulingType: z.string().optional().default(''),
+  paperQuality: z.string().optional().default(''),
+  bindingType: z.string().optional().default(''),
+  dispatchTime: z.string().optional().default(''),
   stockStatus: stockStatusEnum.default('In Stock'),
   stockQuantity: z
     .number()
