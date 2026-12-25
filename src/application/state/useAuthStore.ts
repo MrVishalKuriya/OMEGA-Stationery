@@ -108,6 +108,10 @@ interface AuthState {
     picture?: string;
     sub?: string;
   }) => Promise<{ success: boolean; error?: string }>;
+  loginWithGoogleIdToken: (
+    idToken: string,
+    nonce?: string
+  ) => Promise<{ success: boolean; error?: string }>;
   register: (input: {
     name: string;
     email: string;
@@ -132,6 +136,46 @@ export const useAuthStore = create<AuthState>()(
 
       closeAuthModal: () => {
         set({ isAuthModalOpen: false });
+      },
+
+      loginWithGoogleIdToken: async (idToken, nonce) => {
+        try {
+          const { data, error } = await supabase.auth.signInWithIdToken({
+            provider: 'google',
+            token: idToken,
+            ...(nonce ? { nonce } : {}),
+          });
+          if (error) {
+            return { success: false, error: error.message };
+          }
+          if (data?.user?.email) {
+            const email = data.user.email.trim().toLowerCase();
+            const isMain = email === MAIN_ADMIN_EMAIL;
+            const isAdmin = isMain || ADMIN_EMAILS.includes(email);
+            const fullName =
+              data.user.user_metadata?.full_name ||
+              data.user.user_metadata?.name ||
+              email.split('@')[0];
+            const profile: UserProfile = {
+              id: data.user.id,
+              name: fullName,
+              email,
+              phone: data.user.phone || (isAdmin ? '+255 624 265 480' : '+255 700 000 000'),
+              accountType: isAdmin ? 'wholesale' : 'individual',
+              role: isMain ? 'MAIN_ADMIN' : isAdmin ? 'ADMIN' : 'CUSTOMER',
+              initials: extractInitials(fullName),
+              avatar:
+                data.user.user_metadata?.avatar_url ||
+                data.user.user_metadata?.picture ||
+                undefined,
+            };
+            const session = createSession(profile, true);
+            set({ currentUser: profile, activeSession: session, isAuthModalOpen: false });
+          }
+          return { success: true };
+        } catch (err: any) {
+          return { success: false, error: err?.message || 'Google ID token sign-in failed.' };
+        }
       },
 
       loginWithGoogle: async (googleData) => {

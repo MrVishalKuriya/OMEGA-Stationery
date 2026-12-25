@@ -182,6 +182,7 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategorySw, setNewCategorySw] = useState('');
   const [isAddingCategory, setIsAddingCategory] = useState(false);
+  const [deletingCategory, setDeletingCategory] = useState<string | null>(null);
   const [categoryFeedback, setCategoryFeedback] = useState<{ type: 'ok' | 'warn'; text: string } | null>(null);
   const [customAttributes, setCustomAttributes] = useState<{ id: string; key: string; value: string }[]>([]);
   const [colors, setColors] = useState<ProductColorOption[]>([]);
@@ -214,6 +215,49 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
       active = false;
     };
   }, []);
+
+  const handleDeleteCategory = async (catName: string) => {
+    const slug = catName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    setDeletingCategory(catName);
+    setCategoryFeedback(null);
+    try {
+      const { error } = await supabase
+        .from('categories')
+        .delete()
+        .or(`name_en.eq.${catName},slug.eq.${slug}`);
+      setCustomCategories((prev) => prev.filter((c) => c !== catName));
+      if (form.category === catName) {
+        const fallback = categoryList.find((c) => c !== catName) || 'Counter Books';
+        setForm((prev) => ({
+          ...prev,
+          category: fallback as ProductCategory,
+          customCategory: '',
+        }));
+      }
+      if (error) {
+        setCategoryFeedback({
+          type: 'warn',
+          text: `Removed "${catName}" from view (Supabase note: ${error.message}).`,
+        });
+      } else {
+        setCategoryFeedback({
+          type: 'ok',
+          text: `Deleted category "${catName}" from Supabase.`,
+        });
+      }
+    } catch (err: any) {
+      setCustomCategories((prev) => prev.filter((c) => c !== catName));
+      setCategoryFeedback({
+        type: 'warn',
+        text: `Removed "${catName}" locally (${err?.message || 'offline'}).`,
+      });
+    } finally {
+      setDeletingCategory(null);
+    }
+  };
 
   const handleAddCategory = async () => {
     const trimmed = newCategoryName.trim();
@@ -433,7 +477,7 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
                   Supabase Live Sync
                 </span>
               </div>
-              <h1 className="text-base sm:text-lg font-heading font-bold text-[#111113] truncate mt-0.5">
+              <h1 className="text-base sm:text-lg font-sans font-bold tracking-tight text-[#111113] truncate mt-0.5">
                 {form.name.trim() || (mode === 'add' ? 'Add New Product Listing' : `SKU: ${form.sku}`)}
               </h1>
             </div>
@@ -481,7 +525,10 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
               {WIZARD_STEPS.map((step, idx) => {
                 const Icon = step.icon;
                 const isActive = currentStep === step.id;
-                const isDone = stepCompletion[step.id] && currentStep !== step.id;
+                const isDone =
+                  stepCompletion[step.id] &&
+                  currentStep !== step.id &&
+                  (mode === 'edit' || step.id < maxVisitedStep);
                 const canClick = step.id <= maxVisitedStep || mode === 'edit';
 
                 return (
@@ -655,25 +702,50 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
                     <div className="flex flex-wrap gap-2">
                       {categoryList.map((cat) => {
                         const active = form.category === cat;
+                        const isCustom = customCategories.includes(cat);
                         return (
-                          <button
+                          <div
                             key={cat}
-                            type="button"
-                            onClick={() =>
-                              setForm((prev) => ({
-                                ...prev,
-                                category: cat as ProductCategory,
-                                customCategory: '',
-                              }))
-                            }
-                            className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                            className={`inline-flex items-center rounded-xl border transition-all overflow-hidden ${
                               active
                                 ? 'bg-[#111113] border-[#111113] text-white shadow-xs'
                                 : 'bg-stone-50 border-stone-200 text-stone-700 hover:border-stone-400 hover:bg-white'
                             }`}
                           >
-                            {cat}
-                          </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setForm((prev) => ({
+                                  ...prev,
+                                  category: cat as ProductCategory,
+                                  customCategory: '',
+                                }))
+                              }
+                              className="px-3 py-2 text-xs font-semibold cursor-pointer"
+                            >
+                              {cat}
+                            </button>
+                            {isCustom && (
+                              <button
+                                type="button"
+                                onClick={() => void handleDeleteCategory(cat)}
+                                disabled={deletingCategory === cat}
+                                title={`Delete category "${cat}"`}
+                                aria-label={`Delete category ${cat}`}
+                                className={`pr-2 pl-0.5 py-2 cursor-pointer transition-colors ${
+                                  active
+                                    ? 'text-stone-300 hover:text-red-400'
+                                    : 'text-stone-400 hover:text-red-600'
+                                }`}
+                              >
+                                {deletingCategory === cat ? (
+                                  <RefreshCw className="w-3 h-3 animate-spin" />
+                                ) : (
+                                  <X className="w-3 h-3" />
+                                )}
+                              </button>
+                            )}
+                          </div>
                         );
                       })}
                     </div>
@@ -1647,7 +1719,7 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
                     previewDevice === 'mobile' ? 'w-60' : 'w-full'
                   }`}
                 >
-                  <div className="relative aspect-square bg-stone-100 overflow-hidden">
+                  <div className="relative aspect-[4/3] bg-stone-100 overflow-hidden">
                     {form.image ? (
                       <img
                         src={form.image}

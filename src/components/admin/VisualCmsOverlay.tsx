@@ -365,7 +365,8 @@ export const VisualCmsOverlay: React.FC = () => {
         </div>
       )}
 
-      {/* 2. Floating Admin Toggle Button (Bottom-Left) */}
+      {/* 2. Floating Admin Toggle Button (Bottom-Left) — hidden inside Admin Portal so it never overlaps forms */}
+      {!(typeof window !== 'undefined' && window.location.pathname.startsWith('/omega-hq-portal')) && (
       <div className="fixed bottom-5 left-5 z-[9999] flex items-center gap-2">
         <button
           type="button"
@@ -417,6 +418,7 @@ export const VisualCmsOverlay: React.FC = () => {
           </>
         )}
       </div>
+      )}
 
       {/* 3. Inline Content Editor Modal */}
       {editTarget && (

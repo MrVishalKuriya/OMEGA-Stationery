@@ -58,12 +58,12 @@ export const useCartStore = create<CartState>()(
                   ? { ...item, quantity: item.quantity + quantity }
                   : item
               ),
-              isCartOpen: isWholesale ? state.isCartOpen : true,
+              isCartOpen: state.isCartOpen,
             };
           }
           return {
             cart: [...state.cart, { productId, quantity }],
-            isCartOpen: isWholesale ? state.isCartOpen : true,
+            isCartOpen: state.isCartOpen,
           };
         });
       },
