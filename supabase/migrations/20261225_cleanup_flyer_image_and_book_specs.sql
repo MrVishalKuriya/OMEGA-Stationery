@@ -55,3 +55,32 @@ WHERE code = 'OMG-MF-100';
 UPDATE public.products
 SET images = ARRAY['/omega-products/stiff-cover-200p-black.jpeg']::text[]
 WHERE code = 'OMG-REG-ATT';
+
+-- 6. Strip remaining multi-product catalog-sheet flyer URLs from public.products.images
+UPDATE public.products
+SET images = COALESCE(
+  ARRAY(
+    SELECT img FROM unnest(images) AS img
+    WHERE img NOT IN (
+      '/omega-products/catalog-sheet-bahasha-manila.jpeg',
+      '/omega-products/catalog-sheet-doms-sharpeners.jpeg',
+      '/omega-products/catalog-sheet-exercise-100-80-32.jpeg',
+      '/omega-products/catalog-sheet-exercise-200-sl-dl-sq.jpeg',
+      '/omega-products/catalog-sheet-file-jaradio-compass.jpeg',
+      '/omega-products/catalog-sheet-flipchart-ruled-folder.jpeg',
+      '/omega-products/catalog-sheet-jaradio-cash.jpeg',
+      '/omega-products/catalog-sheet-ruler-roll-chalk.jpeg',
+      '/omega-products/catalog-sheet-shorthand-bahasha.jpeg',
+      '/omega-products/catalog-sheet-staples-doms.jpeg'
+    )
+  ),
+  ARRAY[]::text[]
+)
+WHERE EXISTS (
+  SELECT 1 FROM unnest(images) AS img
+  WHERE img LIKE '/omega-products/catalog-sheet-%'
+    AND img NOT IN (
+      '/omega-products/catalog-sheet-counter-q2-q3-q4.jpeg',
+      '/omega-products/catalog-sheet-stiff-cover-200.jpeg'
+    )
+);
