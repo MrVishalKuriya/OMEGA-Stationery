@@ -25,7 +25,12 @@ import {
   Wand2,
   ShieldCheck,
   ClipboardCheck,
+  Plus,
 } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
+import { ColorGalleryManager } from './ColorGalleryManager';
+import { VariantBuilder } from './VariantBuilder';
+import type { ProductColorOption } from '@/types/store';
 import type { ProductCategory, StockStatus, ProductVariantOption } from '@/types/store';
 
 export interface ProductStudioFormState {
@@ -172,7 +177,104 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
   const [vatRate, setVatRate] = useState<'0' | '18'>('18');
   const [vatMode, setVatMode] = useState<'inclusive' | 'exclusive'>('inclusive');
   const [taxCode, setTaxCode] = useState<string>('');
-  const categoryList = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
+  const [customCategories, setCustomCategories] = useState<string[]>([]);
+  const [showAddCategory, setShowAddCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [newCategorySw, setNewCategorySw] = useState('');
+  const [isAddingCategory, setIsAddingCategory] = useState(false);
+  const [categoryFeedback, setCategoryFeedback] = useState<{ type: 'ok' | 'warn'; text: string } | null>(null);
+  const [customAttributes, setCustomAttributes] = useState<{ id: string; key: string; value: string }[]>([]);
+  const [colors, setColors] = useState<ProductColorOption[]>([]);
+
+  const categoryList = useMemo(() => {
+    const base = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
+    return Array.from(new Set([...base, ...customCategories]));
+  }, [categories, customCategories]);
+
+  // Load any custom categories saved in Supabase
+  useEffect(() => {
+    let active = true;
+    const loadCategories = async () => {
+      try {
+        const { data } = await supabase
+          .from('categories')
+          .select('name_en')
+          .order('display_order', { ascending: true });
+        if (!active || !data) return;
+        const names = data.map((c: any) => String(c.name_en || '').trim()).filter(Boolean);
+        if (names.length > 0) {
+          setCustomCategories((prev) => Array.from(new Set([...prev, ...names])));
+        }
+      } catch {
+        // Ignore offline/RLS errors; default categories remain available
+      }
+    };
+    void loadCategories();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleAddCategory = async () => {
+    const trimmed = newCategoryName.trim();
+    if (trimmed.length < 2) {
+      setCategoryFeedback({ type: 'warn', text: 'Enter at least 2 characters for the category name.' });
+      return;
+    }
+    const slug = trimmed
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    const id = `cat-${slug}-${Date.now().toString(36)}`;
+    setIsAddingCategory(true);
+    setCategoryFeedback(null);
+    try {
+      const { error } = await supabase.from('categories').upsert(
+        {
+          id,
+          slug: slug || id,
+          name_en: trimmed,
+          name_sw: newCategorySw.trim() || trimmed,
+          display_order: categoryList.length + 1,
+        },
+        { onConflict: 'slug' }
+      );
+      setCustomCategories((prev) => Array.from(new Set([...prev, trimmed])));
+      setForm((prev) => ({
+        ...prev,
+        category: trimmed as ProductCategory,
+        customCategory: trimmed,
+      }));
+      setNewCategoryName('');
+      setNewCategorySw('');
+      setShowAddCategory(false);
+      if (error) {
+        setCategoryFeedback({
+          type: 'warn',
+          text: `Selected "${trimmed}" for this product (Supabase sync note: ${error.message}).`,
+        });
+      } else {
+        setCategoryFeedback({
+          type: 'ok',
+          text: `Added "${trimmed}" to Supabase categories & selected it!`,
+        });
+      }
+    } catch (err: any) {
+      setCustomCategories((prev) => Array.from(new Set([...prev, trimmed])));
+      setForm((prev) => ({
+        ...prev,
+        category: trimmed as ProductCategory,
+        customCategory: trimmed,
+      }));
+      setShowAddCategory(false);
+      setCategoryFeedback({
+        type: 'warn',
+        text: `Selected "${trimmed}" locally (offline: ${err?.message || 'network error'}).`,
+      });
+    } finally {
+      setIsAddingCategory(false);
+    }
+  };
 
   // Ctrl+S / Cmd+S shortcut to save quickly
   useEffect(() => {
@@ -485,9 +587,71 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
 
                 <div className="p-5 sm:p-6 space-y-5">
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-2">
-                      Choose Product Category <span className="text-[#dc2626]">*</span>
-                    </label>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <label className="text-xs font-bold text-stone-700">
+                        Choose Product Category <span className="text-[#dc2626]">*</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAddCategory((v) => !v);
+                          setCategoryFeedback(null);
+                        }}
+                        className="text-[11px] font-bold text-[#dc2626] hover:bg-red-50 px-2.5 py-1 rounded-lg border border-red-200 inline-flex items-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <Plus className="w-3 h-3" />
+                        <span>{showAddCategory ? 'Cancel' : 'Add New Category'}</span>
+                      </button>
+                    </div>
+
+                    {showAddCategory && (
+                      <div className="mb-3 p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <input
+                            type="text"
+                            value={newCategoryName}
+                            onChange={(e) => setNewCategoryName(e.target.value)}
+                            placeholder="New category name (e.g. Art & Craft)"
+                            className="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-xs text-[#111113] focus:border-[#dc2626] focus:outline-none"
+                          />
+                          <input
+                            type="text"
+                            value={newCategorySw}
+                            onChange={(e) => setNewCategorySw(e.target.value)}
+                            placeholder="Swahili name (optional)"
+                            className="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-xs text-[#111113] focus:border-[#dc2626] focus:outline-none"
+                          />
+                        </div>
+                        <div className="flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => void handleAddCategory()}
+                            disabled={isAddingCategory}
+                            className="px-3.5 py-1.5 rounded-lg bg-[#111113] hover:bg-black disabled:opacity-60 text-white text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                          >
+                            {isAddingCategory ? (
+                              <RefreshCw className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Check className="w-3 h-3" />
+                            )}
+                            <span>{isAddingCategory ? 'Saving...' : 'Save to Supabase'}</span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {categoryFeedback && (
+                      <div
+                        className={`mb-2.5 px-3 py-2 rounded-lg text-[11px] font-semibold border ${
+                          categoryFeedback.type === 'ok'
+                            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                            : 'bg-amber-50 border-amber-200 text-amber-800'
+                        }`}
+                      >
+                        {categoryFeedback.text}
+                      </div>
+                    )}
+
                     <div className="flex flex-wrap gap-2">
                       {categoryList.map((cat) => {
                         const active = form.category === cat;
@@ -495,7 +659,13 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
                           <button
                             key={cat}
                             type="button"
-                            onClick={() => update('category', cat as ProductCategory)}
+                            onClick={() =>
+                              setForm((prev) => ({
+                                ...prev,
+                                category: cat as ProductCategory,
+                                customCategory: '',
+                              }))
+                            }
                             className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                               active
                                 ? 'bg-[#111113] border-[#111113] text-white shadow-xs'
@@ -813,6 +983,22 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
                     </div>
                   </div>
 
+                  {/* Color-Wise Photos & Options */}
+                  <ColorGalleryManager
+                    colors={colors}
+                    onChange={setColors}
+                    mainImage={form.image}
+                  />
+
+                  {/* Q1 / Q2 / Q3 / Q4 Variant Builder */}
+                  <VariantBuilder
+                    variants={form.variants || []}
+                    onChange={(next) => update('variants', next)}
+                    baseSku={form.sku || 'OMG-SKU'}
+                    basePrice={Number(form.price) || 56000}
+                    baseWholesalePrice={Number(form.wholesalePrice) || 38000}
+                  />
+
                   {/* Factory Presets */}
                   {presetImages.length > 0 && (
                     <div className="space-y-2">
@@ -1083,28 +1269,187 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
                   </div>
 
                   <div className="p-5 sm:p-6 space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-                      {[
-                        { key: 'quire' as const, label: 'Quire / Size', placeholder: '2 Quire' },
-                        { key: 'pageCount' as const, label: 'Page Count', placeholder: '192 Pages' },
-                        { key: 'rulingType' as const, label: 'Ruling Type', placeholder: 'Single Line Ruled' },
-                        { key: 'paperQuality' as const, label: 'Paper Quality', placeholder: '70 GSM Woodfree' },
-                        { key: 'bindingType' as const, label: 'Binding', placeholder: 'Hardcover Smyth-Sewn' },
-                        { key: 'packaging' as const, label: 'Packaging', placeholder: '48 Pcs / Box' },
-                      ].map((field) => (
-                        <div key={field.key}>
-                          <label className="block text-[11px] font-bold text-stone-600 mb-1">
-                            {field.label}
-                          </label>
-                          <input
-                            type="text"
-                            value={form[field.key]}
-                            onChange={(e) => update(field.key, e.target.value)}
-                            placeholder={field.placeholder}
-                            className="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs text-[#111113] focus:bg-white focus:border-[#dc2626] focus:outline-none"
-                          />
+                    {(() => {
+                      const cat = (form.category || '').toLowerCase();
+                      const isBook =
+                        cat.includes('book') || cat.includes('register') || cat.includes('notepad') || cat.includes('shorthand');
+                      const isPaper =
+                        cat.includes('paper') || cat.includes('exam') || cat.includes('flipchart');
+                      const isEnvelope =
+                        cat.includes('envelope') || cat.includes('bahasha');
+                      const isFile =
+                        cat.includes('file') || cat.includes('folder') || cat.includes('manila');
+                      const isMath = cat.includes('math') || cat.includes('geometry');
+
+                      const dynamicFields: {
+                        key: 'quire' | 'pageCount' | 'rulingType' | 'paperQuality' | 'bindingType' | 'packaging';
+                        label: string;
+                        placeholder: string;
+                      }[] = isBook
+                        ? [
+                            { key: 'quire', label: 'Quire / Size', placeholder: 'e.g. 2 Quire' },
+                            { key: 'pageCount', label: 'Page Count', placeholder: 'e.g. 192 Pages' },
+                            { key: 'rulingType', label: 'Ruling Type', placeholder: 'e.g. Single Line Ruled' },
+                            { key: 'paperQuality', label: 'Paper Quality (GSM)', placeholder: 'e.g. 70 GSM Woodfree' },
+                            { key: 'bindingType', label: 'Binding', placeholder: 'e.g. Hardcover Smyth-Sewn' },
+                            { key: 'packaging', label: 'Packaging', placeholder: 'e.g. 48 Pcs / Box' },
+                          ]
+                        : isPaper
+                        ? [
+                            { key: 'quire', label: 'Sheet Size', placeholder: 'e.g. A4 / Foolscap' },
+                            { key: 'pageCount', label: 'Sheets per Pack', placeholder: 'e.g. 500 Sheets' },
+                            { key: 'rulingType', label: 'Ruling / Finish', placeholder: 'e.g. Ruled / Plain' },
+                            { key: 'paperQuality', label: 'Paper GSM', placeholder: 'e.g. 70 GSM' },
+                            { key: 'packaging', label: 'Packaging', placeholder: 'e.g. 10 Reams / Box' },
+                          ]
+                        : isEnvelope
+                        ? [
+                            { key: 'quire', label: 'Envelope Size', placeholder: 'e.g. A4 / A3 / A5' },
+                            { key: 'paperQuality', label: 'Paper GSM', placeholder: 'e.g. 100 GSM Kraft' },
+                            { key: 'bindingType', label: 'Seal Type', placeholder: 'e.g. Peel & Seal / Gummed' },
+                            { key: 'packaging', label: 'Pack Quantity', placeholder: 'e.g. 50 Pcs / Pack' },
+                          ]
+                        : isFile
+                        ? [
+                            { key: 'quire', label: 'File Size', placeholder: 'e.g. A4 / Foolscap' },
+                            { key: 'paperQuality', label: 'Material', placeholder: 'e.g. PVC / Heavy Manila' },
+                            { key: 'bindingType', label: 'Clip / Mechanism', placeholder: 'e.g. Metal Spring Clip' },
+                            { key: 'packaging', label: 'Pack Quantity', placeholder: 'e.g. 25 Pcs / Pack' },
+                          ]
+                        : isMath
+                        ? [
+                            { key: 'pageCount', label: 'Pieces in Set', placeholder: 'e.g. 9 Pieces' },
+                            { key: 'paperQuality', label: 'Case Material', placeholder: 'e.g. Metal Tin Box' },
+                            { key: 'packaging', label: 'Packaging', placeholder: 'e.g. 24 Sets / Carton' },
+                          ]
+                        : [
+                            { key: 'quire', label: 'Size / Dimension', placeholder: 'e.g. Standard / A4' },
+                            { key: 'paperQuality', label: 'Material / Grade', placeholder: 'e.g. Plastic / Wood / Metal' },
+                            { key: 'bindingType', label: 'Finish / Type', placeholder: 'e.g. Matte / Assorted' },
+                            { key: 'packaging', label: 'Pack / Carton Qty', placeholder: 'e.g. 12 Pcs / Box' },
+                          ];
+
+                      const profileLabel = isBook
+                        ? 'Books & Registers'
+                        : isPaper
+                        ? 'Paper & Reams'
+                        : isEnvelope
+                        ? 'Envelopes (Bahasha)'
+                        : isFile
+                        ? 'Files & Folders'
+                        : isMath
+                        ? 'Math & Geometry Sets'
+                        : 'General Product';
+
+                      return (
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                              Fields for: <span className="text-[#111113]">{profileLabel}</span>
+                            </span>
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">
+                              Auto-matched to {form.category}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                            {dynamicFields.map((field) => (
+                              <div key={field.key}>
+                                <label className="block text-[11px] font-bold text-stone-600 mb-1">
+                                  {field.label}
+                                </label>
+                                <input
+                                  type="text"
+                                  value={form[field.key]}
+                                  onChange={(e) => update(field.key, e.target.value)}
+                                  placeholder={field.placeholder}
+                                  className="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs text-[#111113] focus:bg-white focus:border-[#dc2626] focus:outline-none"
+                                />
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      ))}
+                      );
+                    })()}
+
+                    {/* Custom Key-Value Attributes (for ANY product type) */}
+                    <div className="p-4 rounded-xl bg-stone-50/80 border border-stone-200 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <p className="text-xs font-bold text-[#111113]">
+                            Custom Key–Value Specifications
+                          </p>
+                          <p className="text-[11px] text-stone-500">
+                            Add any extra detail for any product (e.g. Color: Blue, Weight: 250g, Warranty: 1 Year).
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCustomAttributes((prev) => [
+                              ...prev,
+                              { id: `attr-${Date.now()}-${prev.length}`, key: '', value: '' },
+                            ])
+                          }
+                          className="px-3 py-1.5 rounded-lg bg-[#111113] hover:bg-black text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                        >
+                          <Plus className="w-3 h-3" />
+                          <span>Add Attribute</span>
+                        </button>
+                      </div>
+
+                      {customAttributes.length === 0 ? (
+                        <p className="text-[11px] text-stone-400 italic py-1">
+                          No custom attributes added yet. Click &ldquo;Add Attribute&rdquo; to add any key–value detail.
+                        </p>
+                      ) : (
+                        <div className="space-y-2">
+                          {customAttributes.map((attr) => (
+                            <div
+                              key={attr.id}
+                              className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center"
+                            >
+                              <input
+                                type="text"
+                                value={attr.key}
+                                onChange={(e) =>
+                                  setCustomAttributes((prev) =>
+                                    prev.map((a) =>
+                                      a.id === attr.id ? { ...a, key: e.target.value } : a
+                                    )
+                                  )
+                                }
+                                placeholder="Attribute name (e.g. Weight)"
+                                className="flex-1 px-3 py-2 rounded-lg bg-white border border-stone-200 text-xs text-[#111113] focus:border-[#dc2626] focus:outline-none"
+                              />
+                              <input
+                                type="text"
+                                value={attr.value}
+                                onChange={(e) =>
+                                  setCustomAttributes((prev) =>
+                                    prev.map((a) =>
+                                      a.id === attr.id ? { ...a, value: e.target.value } : a
+                                    )
+                                  )
+                                }
+                                placeholder="Value (e.g. 250g)"
+                                className="flex-1 px-3 py-2 rounded-lg bg-white border border-stone-200 text-xs text-[#111113] focus:border-[#dc2626] focus:outline-none"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCustomAttributes((prev) =>
+                                    prev.filter((a) => a.id !== attr.id)
+                                  )
+                                }
+                                className="px-2.5 py-2 rounded-lg bg-white border border-red-200 hover:bg-red-50 text-red-600 inline-flex items-center justify-center cursor-pointer shrink-0"
+                                aria-label="Remove attribute"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
                     {/* Storefront Badges */}
