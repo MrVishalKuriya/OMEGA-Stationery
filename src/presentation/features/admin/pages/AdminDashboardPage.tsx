@@ -126,22 +126,22 @@ import {
 
 // Official OMEGA Factory Product Photography Assets for 1-Click Preset Selection
 const OMEGA_IMAGE_PRESETS = [
-  { label: 'Counter Book Q2 (192P)', path: '/omega-products/counter-book-q2-192p.jpeg', category: 'Counter Books' },
-  { label: 'Counter Book Q3 (288P)', path: '/omega-products/counter-book-q3-288p.jpeg', category: 'Counter Books' },
-  { label: 'Counter Book Q4 (384P)', path: '/omega-products/counter-book-q4-384p.jpeg', category: 'Counter Books' },
-  { label: 'Exercise Book 200P Purple', path: '/omega-products/exercise-book-200p-purple.jpeg', category: 'Exercise Books' },
-  { label: 'Exercise Book 100P Pink', path: '/omega-products/exercise-book-100p-pink.jpeg', category: 'Exercise Books' },
-  { label: 'Exercise Book 80P Yellow', path: '/omega-products/exercise-book-80p-yellow.jpeg', category: 'Exercise Books' },
-  { label: 'Exercise Book 32P Kraft', path: '/omega-products/exercise-book-32p-kraft.jpeg', category: 'Exercise Books' },
-  { label: 'Oxford Mathematical Set', path: '/omega-products/oxford-mathematical-set.jpeg', category: 'Mathematical Sets' },
-  { label: 'OMEGA PVC Spring File', path: '/omega-products/omega-pvc-spring-file.jpeg', category: 'Files & Folders' },
-  { label: 'Manila File Folder Flat', path: '/omega-products/manila-file-folder-flat.jpeg', category: 'Files & Folders' },
-  { label: 'Heavy Kraft Bahasha A4', path: '/omega-products/bahasha-a4-envelope.jpeg', category: 'Envelopes (Bahasha)' },
-  { label: 'Heavy Kraft Bahasha A3', path: '/omega-products/bahasha-a3-envelope.jpeg', category: 'Envelopes (Bahasha)' },
-  { label: 'Ruled Paper Ream Pack', path: '/omega-products/ruled-paper-ream-tall.jpeg', category: 'Examination Paper' },
-  { label: 'OMEGA Carton Box Branded', path: '/omega-products/omega-carton-box-branded.jpeg', category: 'Wholesale Bundles' },
-  { label: 'Stiff Cover 200P Register', path: '/omega-products/stiff-cover-200p-black.jpeg', category: 'Drawing & Registers' },
-  { label: 'Shorthand Notebook Spiral', path: '/omega-products/omega-shorthand-notebook.jpeg', category: 'Notepads & Shorthand' },
+  { label: 'Counter Book Q2 (192P)', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1dbf2a930c51-counter-book-q2-192p.jpeg', category: 'Counter Books' },
+  { label: 'Counter Book Q3 (288P)', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5aba67f89e53-counter-book-q3-288p.jpeg', category: 'Counter Books' },
+  { label: 'Counter Book Q4 (384P)', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/0274585e3294-counter-book-q4-384p.jpeg', category: 'Counter Books' },
+  { label: 'Exercise Book 200P Purple', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1f080053abf1-exercise-book-200p-purple.jpeg', category: 'Exercise Books' },
+  { label: 'Exercise Book 100P Pink', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5091533fd59e-exercise-book-100p-pink.jpeg', category: 'Exercise Books' },
+  { label: 'Exercise Book 80P Yellow', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/d8f7d808d902-exercise-book-80p-yellow.jpeg', category: 'Exercise Books' },
+  { label: 'Exercise Book 32P Kraft', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/809172c0baac-exercise-book-32p-kraft.jpeg', category: 'Exercise Books' },
+  { label: 'Oxford Mathematical Set', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/62a4c1db7785-oxford-mathematical-set.jpeg', category: 'Mathematical Sets' },
+  { label: 'OMEGA PVC Spring File', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7e3834bbfd40-omega-pvc-spring-file.jpeg', category: 'Files & Folders' },
+  { label: 'Manila File Folder Flat', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/240892cbdceb-manila-file-folder-flat.jpeg', category: 'Files & Folders' },
+  { label: 'Heavy Kraft Bahasha A4', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/08806ff7fc56-bahasha-a4-envelope.jpeg', category: 'Envelopes (Bahasha)' },
+  { label: 'Heavy Kraft Bahasha A3', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/3dd69acb83b7-bahasha-a3-envelope.jpeg', category: 'Envelopes (Bahasha)' },
+  { label: 'Ruled Paper Ream Pack', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/164b41c20bbf-ruled-paper-ream-tall.jpeg', category: 'Examination Paper' },
+  { label: 'OMEGA Carton Box Branded', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7a4db0228fea-omega-carton-box-branded.jpeg', category: 'Wholesale Bundles' },
+  { label: 'Stiff Cover 200P Register', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/9c7ecc2e1c5f-stiff-cover-200p-black.jpeg', category: 'Drawing & Registers' },
+  { label: 'Shorthand Notebook Spiral', path: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/ce80b86bac7a-omega-shorthand-notebook.jpeg', category: 'Notepads & Shorthand' },
 ];
 
 export const AdminDashboardPage: React.FC = () => {
@@ -238,7 +238,7 @@ export const AdminDashboardPage: React.FC = () => {
     dispatchTime: 'Same-Day Factory Dispatch',
     stockStatus: 'In Stock' as StockStatus,
     stockQuantity: '150',
-    image: '/omega-products/counter-book-q2-192p.jpeg',
+    image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1dbf2a930c51-counter-book-q2-192p.jpeg',
     description: 'Premier Tanzanian heavy-duty book manufactured by OMEGA Indigo Printer · Mbeya.',
     featured: false,
     bestSeller: false,
@@ -380,7 +380,7 @@ export const AdminDashboardPage: React.FC = () => {
     }
 
     imgEl.dataset.fallbackStage = 'done';
-    imgEl.src = '/omega-products/counter-book-q3-288p.jpeg';
+    imgEl.src = 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5aba67f89e53-counter-book-q3-288p.jpeg';
   };
 
   const handleApplyCroppedImage = async (
@@ -1125,7 +1125,7 @@ export const AdminDashboardPage: React.FC = () => {
       dispatchTime: 'Same-Day Factory Dispatch',
       stockStatus: 'In Stock',
       stockQuantity: '150',
-      image: '/omega-products/counter-book-q2-192p.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1dbf2a930c51-counter-book-q2-192p.jpeg',
       description: 'Manufactured by OMEGA Indigo Printer · SIDO Viwandani, Mbeya, Tanzania.',
       featured: false,
       bestSeller: false,
@@ -1783,7 +1783,7 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-stone-200">
             <img
               key={getProductImageSrc(inspectingProduct.image)}
-              src={getProductImageSrc(inspectingProduct.image) || '/omega-products/counter-book-q3-288p.jpeg'}
+              src={getProductImageSrc(inspectingProduct.image) || 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5aba67f89e53-counter-book-q3-288p.jpeg'}
               alt={inspectingProduct.name}
               onError={handleAdminImgError}
               className="w-28 h-28 rounded-2xl object-contain bg-stone-50 p-2 border border-stone-200 shadow-2xs"
@@ -2547,7 +2547,7 @@ export const AdminDashboardPage: React.FC = () => {
                         >
                           <img
                             key={getProductImageSrc(product.image)}
-                            src={getProductImageSrc(product.image) || '/omega-products/counter-book-q3-288p.jpeg'}
+                            src={getProductImageSrc(product.image) || 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5aba67f89e53-counter-book-q3-288p.jpeg'}
                             alt={product.name}
                             loading="lazy"
                             onError={handleAdminImgError}
@@ -2853,7 +2853,7 @@ export const AdminDashboardPage: React.FC = () => {
                                 >
                                   <img
                                     key={getProductImageSrc(product.image)}
-                                    src={getProductImageSrc(product.image) || '/omega-products/counter-book-q3-288p.jpeg'}
+                                    src={getProductImageSrc(product.image) || 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5aba67f89e53-counter-book-q3-288p.jpeg'}
                                     alt={product.name}
                                     loading="lazy"
                                     onError={handleAdminImgError}

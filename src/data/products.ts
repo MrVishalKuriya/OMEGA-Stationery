@@ -2,17 +2,17 @@ import { Product, StoreConfig } from '../types/store';
 
 // High-fidelity fallback SVGs and decorative assets
 export const IMAGES = {
-  heroStationery: '/omega-products/counter-book-q3-288p.jpeg',
-  heroCuratedShowcase: '/omega-products/catalog-sheet-counter-q2-q3-q4.jpeg',
-  editorialDesk: '/omega-products/exercise-book-200p-purple.jpeg',
-  giftPackaging: '/omega-products/omega-carton-box-branded.jpeg',
-  omegaExerciseBook: '/omega-products/exercise-book-200p-purple.jpeg',
-  counterBook: '/omega-products/counter-book-q2-192p.jpeg',
-  fountainPen: '/omega-products/oxford-mathematical-set.jpeg',
-  artOfficeSupplies: '/omega-products/omega-pvc-spring-file.jpeg',
-  geometryInstruments: '/omega-products/oxford-mathematical-set.jpeg',
-  hardcoverNotebooks: '/omega-products/counter-book-q2-192p.jpeg',
-  pensWritingSet: '/omega-products/oxford-mathematical-set.jpeg',
+  heroStationery: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5aba67f89e53-counter-book-q3-288p.jpeg',
+  heroCuratedShowcase: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/75a7cb0186bd-catalog-sheet-counter-q2-q3-q4.jpeg',
+  editorialDesk: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1f080053abf1-exercise-book-200p-purple.jpeg',
+  giftPackaging: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7a4db0228fea-omega-carton-box-branded.jpeg',
+  omegaExerciseBook: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1f080053abf1-exercise-book-200p-purple.jpeg',
+  counterBook: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1dbf2a930c51-counter-book-q2-192p.jpeg',
+  fountainPen: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/62a4c1db7785-oxford-mathematical-set.jpeg',
+  artOfficeSupplies: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7e3834bbfd40-omega-pvc-spring-file.jpeg',
+  geometryInstruments: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/62a4c1db7785-oxford-mathematical-set.jpeg',
+  hardcoverNotebooks: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1dbf2a930c51-counter-book-q2-192p.jpeg',
+  pensWritingSet: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/62a4c1db7785-oxford-mathematical-set.jpeg',
 };
 
 export const INITIAL_STORE_CONFIG: StoreConfig = {

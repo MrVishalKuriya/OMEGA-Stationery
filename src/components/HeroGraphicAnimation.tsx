@@ -45,7 +45,7 @@ export const HeroGraphicAnimation: React.FC = () => {
           >
             {/* The Book Image with natural 3D floating shadow */}
             <img
-              src="/omega-products/counter-book-q4-catalog.jpeg"
+              src="https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6419750f3180-counter-book-q4-catalog.jpeg"
               alt="OMEGA Flagship Counter Book Q4"
               className="max-h-[300px] sm:max-h-[380px] lg:max-h-[420px] w-auto object-contain rounded-xl drop-shadow-[0_25px_35px_rgba(0,0,0,0.75)] transition-all duration-500 group-hover:drop-shadow-[0_30px_45px_rgba(196,155,124,0.35)]"
             />

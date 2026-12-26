@@ -212,7 +212,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               const img = e.currentTarget;
               if (img.dataset.fallbackApplied === '1') return;
               img.dataset.fallbackApplied = '1';
-              img.src = '/omega-products/omega-carton-box-branded.jpeg';
+              img.src = 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7a4db0228fea-omega-carton-box-branded.jpeg';
               img.classList.add('object-contain', 'p-4', 'opacity-70');
             }}
             className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 select-none ${

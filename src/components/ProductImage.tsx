@@ -5,9 +5,9 @@ import { resolveImageUrl, getCloudUploadFallbackUrl } from '@/services/api';
 export type ProductImageVariant = 'card' | 'tile' | 'thumb' | 'hero' | 'gallery';
 
 export function getProductImageSrc(image?: string | ProductImageMeta | null): string {
-  if (!image) return '/products/omega-hardcover-counter-book-q3-288-pages-1200.webp';
+  if (!image) return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/437db75f2971-omega-hardcover-counter-book-q3-288-pages-1200.webp';
   if (typeof image === 'string') return resolveImageUrl(image);
-  const raw = image.src || image.src1200 || '/products/omega-hardcover-counter-book-q3-288-pages-1200.webp';
+  const raw = image.src || image.src1200 || 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/437db75f2971-omega-hardcover-counter-book-q3-288-pages-1200.webp';
   return resolveImageUrl(raw);
 }
 
@@ -152,21 +152,21 @@ export const ProductImage: React.FC<ProductImageProps> = ({
   function resolveSmartFallback(altText: string): string {
     const lower = (altText || '').toLowerCase();
     if (lower.includes('q2') || lower.includes('192')) {
-      return '/products/omega-hardcover-counter-book-q2-192-pages-1200.webp';
+      return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/37ac45ed9010-omega-hardcover-counter-book-q2-192-pages-1200.webp';
     }
     if (lower.includes('q4') || lower.includes('384')) {
-      return '/products/omega-hardcover-counter-book-q4-384-pages-1200.webp';
+      return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/14f77c72dcb5-omega-hardcover-counter-book-q4-384-pages-1200.webp';
     }
     if (lower.includes('bahasha') || lower.includes('envelope')) {
-      return '/products/omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-1200.webp';
+      return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1d9c1a54b6db-omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp';
     }
     if (lower.includes('exercise')) {
-      return '/products/omega-exercise-book-200-pages-single-line-sl-1200.webp';
+      return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1aba3bfbaffc-omega-exercise-book-200-pages-single-line-sl-1200.webp';
     }
     if (lower.includes('register') || lower.includes('visitor') || lower.includes('attendance')) {
-      return '/products/omega-security-gate-visitors-register-executive-foil-1200.webp';
+      return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f2a357f122da-omega-security-gate-visitors-register-executive-foil-1200.webp';
     }
-    return '/products/omega-hardcover-counter-book-q3-288-pages-1200.webp';
+    return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/437db75f2971-omega-hardcover-counter-book-q3-288-pages-1200.webp';
   }
 
   const cloudFallbackUrl = getCloudUploadFallbackUrl(resolvedSrc);

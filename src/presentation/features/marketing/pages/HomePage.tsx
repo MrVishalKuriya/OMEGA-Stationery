@@ -165,18 +165,18 @@ export const HomePage: React.FC = () => {
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-cb-q3',
-        image: '/omega-products/counter-book-desk-podium.jpg',
-        bgImage: '/omega-products/counter-book-card-bg.jpg',
-        verticalBgImage: '/omega-products/counter-book-card-vertical.jpg',
+        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f316c70c4bd6-counter-book-desk-podium.jpg',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/052c13a66db3-counter-book-card-bg.jpg',
+        verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/731f7a92e89d-counter-book-card-vertical.jpg',
         gallery: [
-          '/omega-products/counter-book-desk-podium.jpg',
-          '/omega-products/counter-book-card-bg.jpg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f316c70c4bd6-counter-book-desk-podium.jpg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/052c13a66db3-counter-book-card-bg.jpg',
           '/assets/aistudio/image_c7a05502.png',
           '/assets/aistudio/image_c6f045f0.png',
           '/omega-hero-book.webp',
-          '/products/omega-hardcover-counter-book-q3-288-pages-800.webp',
-          '/omega-products/counter-book-q3-288p.jpeg',
-          '/omega-products/counter-book-q4-catalog.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7094a43e9b80-omega-hardcover-counter-book-q3-288-pages-800.webp',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5aba67f89e53-counter-book-q3-288p.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6419750f3180-counter-book-q4-catalog.jpeg',
         ],
         variants: [
           {
@@ -224,15 +224,15 @@ export const HomePage: React.FC = () => {
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-ex-200p-purple',
-        image: '/products/omega-student-exercise-book-200-pages-single-line-800.webp',
-        bgImage: '/omega-products/exercise-book-card-bg.jpg',
-        verticalBgImage: '/omega-products/exercise-book-card-vertical.jpg',
+        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/Omega/products/omega-student-exercise-book-200-pages-single-line-1200.webp',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f5788c9558c2-exercise-book-card-bg.jpg',
+        verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/306f1ab29bb1-exercise-book-card-vertical.jpg',
         gallery: [
-          '/omega-products/exercise-book-card-bg.jpg',
-          '/products/omega-student-exercise-book-200-pages-single-line-800.webp',
-          '/omega-products/exercise-book-200p-sl-catalog.jpeg',
-          '/omega-products/exercise-book-100p-catalog.jpeg',
-          '/omega-products/exercise-book-80p-catalog.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f5788c9558c2-exercise-book-card-bg.jpg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/Omega/products/omega-student-exercise-book-200-pages-single-line-1200.webp',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/ae78c98b7f8a-exercise-book-200p-sl-catalog.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7e5eeb06bed9-exercise-book-100p-catalog.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/a44d9ea8a996-exercise-book-80p-catalog.jpeg',
         ],
         variants: [
           {
@@ -285,15 +285,15 @@ export const HomePage: React.FC = () => {
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-bahasha-a4-pack',
-        image: '/products/omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
-        bgImage: '/omega-products/kraft-bahasha-card-bg.jpg',
-        verticalBgImage: '/omega-products/kraft-bahasha-card-vertical.jpg',
+        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1d9c1a54b6db-omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6a543cc8f736-kraft-bahasha-card-bg.jpg',
+        verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/4435497ca812-kraft-bahasha-card-vertical.jpg',
         gallery: [
-          '/omega-products/kraft-bahasha-card-bg.jpg',
-          '/products/omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
-          '/omega-products/bahasha-a4-catalog.png',
-          '/omega-products/bahasha-a3-catalog.jpeg',
-          '/omega-products/bahasha-a5-catalog.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6a543cc8f736-kraft-bahasha-card-bg.jpg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1d9c1a54b6db-omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/17e4a00acb57-bahasha-a4-catalog.png',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/8c1d587175e8-bahasha-a3-catalog.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6da68b9cf63d-bahasha-a5-catalog.jpeg',
         ],
         variants: [
           {
@@ -340,14 +340,14 @@ export const HomePage: React.FC = () => {
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-visitors-reg',
-        image: '/products/omega-security-gate-visitors-register-executive-foil-800.webp',
-        bgImage: '/omega-products/office-register-card-bg.jpg',
-        verticalBgImage: '/omega-products/office-register-card-vertical.jpg',
+        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5c315f6431d6-omega-security-gate-visitors-register-executive-foil-800.webp',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/49651600738c-office-register-card-bg.jpg',
+        verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/60325ee0d3d7-office-register-card-vertical.jpg',
         gallery: [
-          '/omega-products/office-register-card-bg.jpg',
-          '/products/omega-security-gate-visitors-register-executive-foil-800.webp',
-          '/omega-products/stiff-cover-200-catalog.jpeg',
-          '/omega-products/catalog-sheet-stiff-cover-200.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/49651600738c-office-register-card-bg.jpg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5c315f6431d6-omega-security-gate-visitors-register-executive-foil-800.webp',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/93ce596f23e1-stiff-cover-200-catalog.jpeg',
+          'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/338649a2f5b6-catalog-sheet-stiff-cover-200.jpeg',
         ],
         variants: [
           {
@@ -404,8 +404,8 @@ export const HomePage: React.FC = () => {
               subtitle: 'Premium Quality | Strong Binding | Professional Finish',
               offer: 'Explore Counter Books',
               to: '/catalog?category=Counter+Books',
-              bgImg: '/omega-products/counter-book-card-bg.jpg',
-              imgPos: 'object-[78%_center]',
+              bgImg: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/052c13a66db3-counter-book-card-bg.jpg',
+              imgPos: 'object-[62%_center]',
             },
             {
               tag: 'SCHOOL & WHOLESALE',
@@ -413,8 +413,8 @@ export const HomePage: React.FC = () => {
               subtitle: '32–200 Pages | SL • DL • SQ • Plain',
               offer: 'Shop Exercise Books',
               to: '/catalog?category=Exercise+Books',
-              bgImg: '/omega-products/exercise-book-card-bg.jpg',
-              imgPos: 'object-[76%_center]',
+              bgImg: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f5788c9558c2-exercise-book-card-bg.jpg',
+              imgPos: 'object-[58%_center]',
             },
             {
               tag: 'WHOLESALE CARTONS',
@@ -422,8 +422,8 @@ export const HomePage: React.FC = () => {
               subtitle: 'Strong Kraft Paper | Multiple Sizes',
               offer: 'Explore Collection',
               to: '/catalog?category=Bahasha+%26+Envelopes',
-              bgImg: '/omega-products/kraft-bahasha-card-bg.jpg',
-              imgPos: 'object-[72%_center]',
+              bgImg: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6a543cc8f736-kraft-bahasha-card-bg.jpg',
+              imgPos: 'object-center',
             },
             {
               tag: 'FACTORY DIRECT SUPPLY',
@@ -431,50 +431,52 @@ export const HomePage: React.FC = () => {
               subtitle: 'Direct Factory Rates · 31 Regions',
               offer: 'Wholesale Cartons',
               to: '/wholesale',
-              bgImg: '/omega-products/counter-book-desk-podium.jpg',
+              bgImg: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f316c70c4bd6-counter-book-desk-podium.jpg',
               imgPos: 'object-center',
             },
           ].map((spot, idx) => (
             <Link
               key={idx}
               to={spot.to}
-              className="group relative rounded-2xl overflow-hidden border border-[#E5D7C3] hover:border-[#D63A3A]/45 bg-gradient-to-br from-[#FBF8F3] via-[#F7F1E7] to-[#F1E7D8] shadow-[0_2px_10px_rgba(20,20,22,0.04)] hover:shadow-[0_12px_28px_-8px_rgba(20,20,22,0.14)] hover:-translate-y-0.5 transition-all duration-300 min-h-[158px] sm:min-h-[168px] w-[86vw] max-w-[360px] shrink-0 snap-start md:w-auto md:max-w-none grid grid-cols-[1.24fr_0.76fr]"
+              className="group relative rounded-2xl overflow-hidden border border-[#E5D7C3] hover:border-[#D63A3A]/55 bg-gradient-to-br from-[#FFFDF9] via-[#F9F3EA] to-[#EFE4D4] shadow-[0_4px_16px_-4px_rgba(20,20,22,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(185,28,28,0.16)] hover:-translate-y-1 transition-all duration-300 min-h-[168px] sm:min-h-[178px] w-[86vw] max-w-[360px] shrink-0 snap-start md:w-auto md:max-w-none grid grid-cols-[1.08fr_0.92fr] items-stretch"
             >
-              {/* LEFT ZONE: Dedicated Typography & CTA Column (Zero Overlap, Zero Truncation) */}
-              <div className="relative z-10 flex flex-col justify-between p-3.5 sm:p-4 pr-2 text-left min-w-0">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              {/* LEFT ZONE: Clean Editorial Typography & Pill CTA */}
+              <div className="relative z-10 flex flex-col justify-between p-3.5 sm:p-4 pr-2.5 text-left min-w-0">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/85 border border-[#E5D7C3]/80 shadow-2xs max-w-full">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#D63A3A] shrink-0" />
-                    <span className="font-mono text-[8.5px] sm:text-[9px] font-bold uppercase tracking-[0.1em] text-[#8C6D46] truncate">
+                    <span className="font-mono text-[8px] sm:text-[8.5px] font-bold uppercase tracking-[0.09em] text-[#7A5D38] truncate">
                       {spot.tag}
                     </span>
                   </div>
-                  <h3 className="font-heading text-[15px] sm:text-[16px] font-extrabold text-[#141416] group-hover:text-[#D63A3A] transition-colors leading-[1.2] tracking-tight">
+                  <h3 className="font-heading text-[15px] sm:text-[16px] font-extrabold text-[#141416] group-hover:text-[#D63A3A] transition-colors leading-[1.18] tracking-tight">
                     {spot.title}
                   </h3>
-                  <p className="text-[11px] text-zinc-600 font-medium leading-snug font-sans line-clamp-2">
+                  <p className="text-[10.5px] sm:text-[11px] text-zinc-600 font-medium leading-snug font-sans line-clamp-2">
                     {spot.subtitle}
                   </p>
                 </div>
 
-                <div className="pt-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D63A3A] group-hover:bg-[#B91C1C] text-white font-sans text-[11px] font-extrabold shadow-xs transition-all whitespace-nowrap">
+                <div className="pt-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141416] group-hover:bg-[#D63A3A] text-white font-sans text-[10.5px] font-bold shadow-xs transition-all duration-200 whitespace-nowrap">
                     <span>{spot.offer}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
               </div>
 
-              {/* RIGHT ZONE: Crisp Framed Studio Product Bay */}
-              <div className="relative h-full w-full overflow-hidden bg-[#EFE4D4]">
-                <img
-                  src={spot.bgImg}
-                  alt={spot.title}
-                  className={`w-full h-full object-cover ${spot.imgPos} group-hover:scale-105 transition-transform duration-500`}
-                  loading="lazy"
-                />
-                {/* Soft edge feather blending left panel seamlessly into studio bay */}
-                <div className="absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#F3E9DB] via-[#F3E9DB]/60 to-transparent pointer-events-none" />
+              {/* RIGHT ZONE: Balanced Inset Studio Product Showcase */}
+              <div className="relative p-2 sm:p-2.5 flex items-center justify-center">
+                <div className="relative w-full h-full min-h-[132px] rounded-xl overflow-hidden bg-[#EDE0CD] ring-1 ring-black/5 shadow-inner">
+                  <img
+                    src={spot.bgImg}
+                    alt={spot.title}
+                    className={`w-full h-full object-cover ${spot.imgPos} group-hover:scale-108 transition-transform duration-500 ease-out`}
+                    loading="lazy"
+                  />
+                  {/* Subtle studio vignette for crisp depth */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-white/10 pointer-events-none" />
+                </div>
               </div>
             </Link>
           ))}
@@ -827,53 +829,34 @@ export const HomePage: React.FC = () => {
                     setSelectedCollection(col);
                     setSelectedGalleryImg(col.image);
                   }}
-                  className="w-full sm:w-[540px] lg:w-full shrink-0 snap-center relative rounded-lg border border-[#DFCBB5]/80 bg-[#EFE9DF] p-3.5 sm:p-6 lg:p-7 shadow-md hover:shadow-xl group text-left cursor-pointer transition-all duration-300 flex flex-row items-stretch justify-between gap-2 sm:gap-5 overflow-hidden min-h-[192px] sm:min-h-[270px] lg:min-h-[300px]"
+                  className="w-full sm:w-[560px] lg:w-full shrink-0 snap-center relative rounded-2xl border border-[#DFCBB5]/90 hover:border-[#D63A3A]/50 bg-gradient-to-br from-[#FFFDF9] via-[#F8F1E7] to-[#EDE1CF] p-3 sm:p-4 lg:p-5 shadow-[0_6px_24px_-8px_rgba(20,20,22,0.1)] hover:shadow-[0_20px_44px_-14px_rgba(185,28,28,0.18)] group text-left cursor-pointer transition-all duration-300 grid grid-cols-[1.08fr_0.92fr] items-stretch gap-3 sm:gap-5 overflow-hidden min-h-[210px] sm:min-h-[276px] lg:min-h-[304px]"
                 >
-                  {hasFullBg ? (
-                    <div className="block absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                      <img
-                        src={col.bgImage}
-                        alt={col.title}
-                        className="w-full h-full object-cover object-right transition-transform duration-700 group-hover:scale-105"
-                        loading="eager"
-                      />
-                      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(232,217,196,0.92)_0%,rgba(232,217,196,0.72)_42%,rgba(232,217,196,0.18)_54%,transparent_64%)] sm:bg-[linear-gradient(90deg,rgba(214,196,172,0.32)_0%,rgba(228,214,194,0.12)_30%,transparent_46%)]" />
-                    </div>
-                  ) : (
-                    <div className="block absolute inset-0 z-0 pointer-events-none bg-gradient-to-br from-[#FAF8F5] via-white to-[#F3ECE2]" />
-                  )}
+                  {/* Subtle ambient warmth in corner */}
+                  <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-[#D63A3A]/6 blur-3xl group-hover:bg-[#D63A3A]/12 transition-colors duration-500" />
 
-                  <div className="absolute top-2.5 right-2.5 sm:top-5 sm:right-5 z-20 flex items-center gap-1 sm:gap-1.5">
-                    <span className="inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[9.5px] sm:text-[11px] font-bold text-zinc-800 border-0 shadow-xs">
-                      0{idx + 1}
-                    </span>
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white/95 backdrop-blur-md text-zinc-800 group-hover:bg-zinc-900 group-hover:text-white transition-colors flex items-center justify-center border-0 shadow-xs">
-                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                  </div>
-
-                  <div className="w-[56%] sm:w-[55%] min-w-0 flex flex-col justify-between self-stretch z-10">
+                  {/* LEFT COLUMN: Editorial Typography, Specs & CTA */}
+                  <div className="min-w-0 flex flex-col justify-between self-stretch z-10 p-1 sm:p-2">
                     <div>
-                      <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-1.5 sm:mb-2.5">
-                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-white/95 backdrop-blur-xs px-2 py-0.5 sm:px-3 sm:py-1 text-[7.5px] sm:text-[10px] font-mono font-bold tracking-wider uppercase text-zinc-800 border-0 leading-none shadow-2xs">
+                      <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2 sm:mb-3">
+                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-white border border-[#E5D7C3] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[7.5px] sm:text-[9.5px] font-mono font-bold tracking-wider uppercase text-zinc-800 leading-none shadow-2xs">
                           {col.badge}
                         </span>
-                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-[#F4F1EA]/95 backdrop-blur-xs px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[7.5px] sm:text-[10px] font-mono font-bold tracking-wider uppercase text-[#7A6852] border-0 leading-none shadow-2xs">
+                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-[#D63A3A]/10 border border-[#D63A3A]/20 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[7.5px] sm:text-[9.5px] font-mono font-bold tracking-wider uppercase text-[#B91C1C] leading-none">
                           {col.tag}
                         </span>
                       </div>
 
-                      <h3 className="font-serif text-[16px] sm:text-2xl lg:text-3xl font-bold tracking-tight text-zinc-900 group-hover:text-[var(--red)] transition-colors leading-[1.1]">
+                      <h3 className="font-serif text-[17px] sm:text-2xl lg:text-[28px] font-bold tracking-tight text-zinc-900 group-hover:text-[#D63A3A] transition-colors leading-[1.08]">
                         {col.title}
                       </h3>
-                      <p className="text-[10px] sm:text-sm text-zinc-700 sm:text-zinc-600 font-sans mt-0.5 sm:mt-1 mb-1.5 sm:mb-3 font-medium leading-snug">
+                      <p className="text-[10.5px] sm:text-[13px] text-zinc-600 font-sans mt-1 sm:mt-1.5 mb-2 sm:mb-3.5 font-medium leading-snug">
                         {col.subtitle}
                       </p>
 
-                      <ul className="space-y-0.5 sm:space-y-2 text-[9.5px] sm:text-xs text-zinc-800 mb-2 sm:mb-4">
+                      <ul className="space-y-1 sm:space-y-2 text-[9.5px] sm:text-xs text-zinc-800 mb-2.5 sm:mb-4">
                         {col.features.map((feat: string, fIdx: number) => (
                           <li key={fIdx} className="flex items-center gap-1.5 sm:gap-2">
-                            <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#8C7355] shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D63A3A] shrink-0" />
                             <span className="font-sans text-[9.5px] sm:text-xs text-zinc-800 font-medium leading-snug">
                               {feat}
                             </span>
@@ -882,36 +865,43 @@ export const HomePage: React.FC = () => {
                       </ul>
                     </div>
 
-                    <div className="pt-1 flex flex-wrap items-center gap-2 sm:gap-3.5 mt-auto">
+                    <div className="pt-1 flex flex-wrap items-center gap-2 sm:gap-3 mt-auto">
                       <Link
                         to={col.link}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-zinc-900 hover:bg-[#D63A3A] active:scale-95 text-white font-mono text-[9px] sm:text-xs font-bold tracking-wider uppercase px-3 py-1.5 sm:px-5 sm:py-2.5 shadow-sm hover:shadow-md transition-all duration-200 group/btn whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-zinc-900 hover:bg-[#D63A3A] active:scale-95 text-white font-mono text-[9px] sm:text-[11px] font-bold tracking-wider uppercase px-3.5 py-1.5 sm:px-5 sm:py-2.5 shadow-sm hover:shadow-md transition-all duration-200 group/btn whitespace-nowrap"
                       >
                         <span>{col.cta}</span>
                         <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
                       </Link>
-                      <span className="text-[9px] sm:text-[11px] font-mono text-zinc-700 sm:text-zinc-600 font-medium whitespace-nowrap">
+                      <span className="text-[9px] sm:text-[11px] font-mono text-zinc-500 font-medium whitespace-nowrap">
                         {col.brand}
                       </span>
                     </div>
                   </div>
 
-                  {hasFullBg ? (
-                    <div
-                      className="w-[44%] sm:w-[45%] shrink-0 z-10 pointer-events-none"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <div className="flex w-[44%] sm:w-[45%] h-36 sm:h-60 relative items-center justify-center shrink-0 z-10 self-center">
+                  {/* RIGHT COLUMN: Dedicated Centered Studio Product Frame */}
+                  <div className="relative z-10 flex items-stretch justify-center min-w-0">
+                    <div className="relative w-full h-full min-h-[170px] sm:min-h-[228px] lg:min-h-[252px] rounded-xl sm:rounded-2xl overflow-hidden bg-[#EAE0D0] ring-1 ring-black/8 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.45)]">
+                      {/* Index badge & action icon anchored cleanly inside the studio frame */}
+                      <div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20 flex items-center gap-1 sm:gap-1.5">
+                        <span className="inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[9.5px] sm:text-[11px] font-bold text-zinc-900 shadow-sm">
+                          0{idx + 1}
+                        </span>
+                        <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white/95 backdrop-blur-md text-zinc-900 group-hover:bg-[#D63A3A] group-hover:text-white transition-colors flex items-center justify-center shadow-sm">
+                          <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </div>
+                      </div>
+
                       <img
-                        src={col.image}
+                        src={hasFullBg ? col.bgImage : col.image}
                         alt={col.title}
-                        className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
+                        loading="eager"
                       />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/18 via-transparent to-black/5 pointer-events-none" />
                     </div>
-                  )}
+                  </div>
                 </motion.div>
               );
             })}

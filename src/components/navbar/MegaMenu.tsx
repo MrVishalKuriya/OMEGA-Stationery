@@ -67,7 +67,7 @@ export const MEGA_MENU_DATA: Record<string, MegaMenuCategoryData> = {
     featured: {
       title: 'OMEGA Hardcover Counter Book Q3',
       subtitle: '288 high-opacity feint ruled pages with reinforced thread-sewn binding.',
-      image: '/omega-products/counter-book-q3-288p.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5aba67f89e53-counter-book-q3-288p.jpeg',
       badge: 'Flagship Edition',
       href: '/catalog?category=Counter+Books',
       ctaText: 'Shop Counter Books',
@@ -118,7 +118,7 @@ export const MEGA_MENU_DATA: Record<string, MegaMenuCategoryData> = {
     featured: {
       title: 'Oxford Mathematical Instruments Set',
       subtitle: 'Complete 9-piece precision geometry metal tin for school & engineering.',
-      image: '/omega-products/oxford-mathematical-set.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/62a4c1db7785-oxford-mathematical-set.jpeg',
       badge: 'Student Essential',
       href: '/catalog?category=School+Stationery',
       ctaText: 'Explore Instruments',
@@ -169,7 +169,7 @@ export const MEGA_MENU_DATA: Record<string, MegaMenuCategoryData> = {
     featured: {
       title: 'Heavyweight Flipchart & Manila Sets',
       subtitle: '50-sheet conference flipchart pads and high-bulk assorted manila sheets.',
-      image: '/omega-products/flipchart-catalog.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/8a2bb91d1ce3-flipchart-catalog.jpeg',
       badge: 'Workshop Grade',
       href: '/catalog?category=Flipcharts',
       ctaText: 'Browse Presentation Pads',
@@ -220,7 +220,7 @@ export const MEGA_MENU_DATA: Record<string, MegaMenuCategoryData> = {
     featured: {
       title: 'OMEGA Heavy-Duty PVC Spring File',
       subtitle: 'Steel spring mechanism and waterproof PVC binding for archival filing.',
-      image: '/omega-products/omega-pvc-spring-file.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7e3834bbfd40-omega-pvc-spring-file.jpeg',
       badge: 'Archive Standard',
       href: '/catalog?category=Files+%26+Folders',
       ctaText: 'Shop Office Filing',
@@ -271,7 +271,7 @@ export const MEGA_MENU_DATA: Record<string, MegaMenuCategoryData> = {
     featured: {
       title: 'Complete Student Semester Bundle',
       subtitle: 'Counter books, Oxford geometry tin, and Kraft bahasha envelopes.',
-      image: '/omega-products/exercise-book-200p-purple.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1f080053abf1-exercise-book-200p-purple.jpeg',
       badge: 'Bundle Deal',
       href: '/catalog?category=School+Stationery',
       ctaText: 'Explore School Kits',
@@ -322,7 +322,7 @@ export const MEGA_MENU_DATA: Record<string, MegaMenuCategoryData> = {
     featured: {
       title: 'OMEGA 4-Quire Master Hardcover (384p)',
       subtitle: 'The ultimate heavy-duty accounting and records book for demanding archival use.',
-      image: '/omega-products/counter-book-q4-384p.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/0274585e3294-counter-book-q4-384p.jpeg',
       badge: 'Maximum Capacity',
       href: '/catalog?category=Counter+Books&quire=4+Quire',
       ctaText: 'Shop 4-Quire Master',
@@ -375,7 +375,7 @@ export const MEGA_MENU_DATA: Record<string, MegaMenuCategoryData> = {
     featured: {
       title: 'Carton Box Wholesale Bundles',
       subtitle: 'Original OMEGA factory packaging. Buy by the carton for maximum profit margin.',
-      image: '/omega-products/omega-carton-box-branded.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7a4db0228fea-omega-carton-box-branded.jpeg',
       badge: 'Factory Wholesale',
       href: '/catalog',
       ctaText: 'Claim Wholesale Pricing',

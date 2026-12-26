@@ -33,7 +33,7 @@ export const Notebook3D: React.FC<Notebook3DProps> = () => {
       wholesale: 52000,
       sku: 'OMG-CB-Q2',
       spineText: 'OMEGA · Q2 · 198 PAGES · TANZANIA',
-      image: '/omega-products/counter-book-q2-catalog.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7b3f9a1b2cd8-counter-book-q2-catalog.jpeg',
       description:
         language === 'sw'
           ? 'Ubora wa hali ya juu kwa matumizi ya kila siku! Inafaa kwa shule, ofisi, biashara na kuandika kumbukumbu zako kwa mpangilio. Kurasa 198 | Imara | Nadhifu | Rahisi kutumia.'
@@ -49,7 +49,7 @@ export const Notebook3D: React.FC<Notebook3DProps> = () => {
       wholesale: 53000,
       sku: 'OMG-CB-Q3',
       spineText: 'OMEGA · Q3 · 288 PAGES · TANZANIA',
-      image: '/omega-products/counter-book-q3-catalog.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/3b96de5b3540-counter-book-q3-catalog.jpeg',
       description:
         language === 'sw'
           ? 'Ubora wa hali ya juu kwa matumizi ya kila siku! Inafaa kwa shule, ofisi, biashara na kuandika kumbukumbu zako kwa mpangilio. Kurasa 288 | Imara | Nadhifu | Rahisi kutumia.'
@@ -65,7 +65,7 @@ export const Notebook3D: React.FC<Notebook3DProps> = () => {
       wholesale: 56000,
       sku: 'OMG-CB-Q4',
       spineText: 'OMEGA · Q4 · 384 PAGES · TANZANIA',
-      image: '/omega-products/counter-book-q4-catalog.jpeg',
+      image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6419750f3180-counter-book-q4-catalog.jpeg',
       description:
         language === 'sw'
           ? 'Ubora wa hali ya juu kwa matumizi ya kila siku! Inafaa kwa shule, ofisi, biashara na kuandika kumbukumbu zako kwa mpangilio. Kurasa 384 | Imara | Nadhifu | Rahisi kutumia.'

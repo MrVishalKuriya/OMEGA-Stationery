@@ -23,24 +23,24 @@ const STORAGE_KEY = PRODUCTS_STORAGE_KEY;
 function getCategoryFallbackImage(item: Partial<Product>): string {
   const text = `${item.name || ''} ${item.category || ''} ${item.quire || ''}`.toLowerCase();
   if (text.includes('q2') || text.includes('192')) {
-    return '/products/omega-hardcover-counter-book-q2-192-pages-1200.webp';
+    return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/37ac45ed9010-omega-hardcover-counter-book-q2-192-pages-1200.webp';
   }
   if (text.includes('q4') || text.includes('384')) {
-    return '/products/omega-hardcover-counter-book-q4-384-pages-1200.webp';
+    return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/14f77c72dcb5-omega-hardcover-counter-book-q4-384-pages-1200.webp';
   }
   if (text.includes('counter') || text.includes('q3') || text.includes('288')) {
-    return '/products/omega-hardcover-counter-book-q3-288-pages-1200.webp';
+    return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/437db75f2971-omega-hardcover-counter-book-q3-288-pages-1200.webp';
   }
   if (text.includes('bahasha') || text.includes('envelope')) {
-    return '/products/omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-1200.webp';
+    return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1d9c1a54b6db-omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp';
   }
   if (text.includes('exercise')) {
-    return '/products/omega-exercise-book-200-pages-single-line-sl-1200.webp';
+    return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1aba3bfbaffc-omega-exercise-book-200-pages-single-line-sl-1200.webp';
   }
   if (text.includes('register') || text.includes('attendance') || text.includes('visitor')) {
-    return '/products/omega-security-gate-visitors-register-executive-foil-1200.webp';
+    return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f2a357f122da-omega-security-gate-visitors-register-executive-foil-1200.webp';
   }
-  return '/products/omega-hardcover-counter-book-q3-288-pages-1200.webp';
+  return 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/437db75f2971-omega-hardcover-counter-book-q3-288-pages-1200.webp';
 }
 
 function normalizeLiveImage(liveImage: any, fallbackImage: any): any {
