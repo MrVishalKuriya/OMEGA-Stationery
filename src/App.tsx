@@ -62,6 +62,12 @@ const CustomPrintingPage = lazy(() =>
 const DownloadCatalogPage = lazy(() =>
   import('./presentation/features/marketing').then((m) => ({ default: m.DownloadCatalogPage }))
 );
+const PrivacyPolicyPage = lazy(() =>
+  import('./presentation/features/marketing').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./presentation/features/marketing').then((m) => ({ default: m.TermsPage }))
+);
 const OrderTrackingPage = lazy(() =>
   import('./presentation/features/cart').then((m) => ({ default: m.OrderTrackingPage }))
 );
@@ -169,6 +175,10 @@ export default function App() {
                 <Route path="/customer-care" element={<CustomerCarePage />} />
                 <Route path="/custom-printing" element={<CustomPrintingPage />} />
                 <Route path="/download-catalog" element={<DownloadCatalogPage />} />
+                <Route path="/privacy" element={<PrivacyPolicyPage />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="/terms-and-conditions" element={<TermsPage />} />
 
                 {/* Guest-only Authentication Routes */}
                 <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />

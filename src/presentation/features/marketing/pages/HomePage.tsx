@@ -405,12 +405,12 @@ export const HomePage: React.FC = () => {
         data-cms-section="hero-banners"
         className="relative max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-3 group/slider"
       >
-        {/* Sleek desktop slider arrows */}
+        {/* Sleek desktop slider arrows positioned cleanly in the outer gutter — never overlapping card text */}
         <button
           type="button"
           onClick={() => scrollSpotlight('left')}
           aria-label="Previous banners"
-          className="hidden md:flex absolute left-4 lg:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-[#141416] text-zinc-800 hover:text-white border border-[#E5D7C3] shadow-md items-center justify-center transition-all opacity-90 hover:opacity-100 cursor-pointer"
+          className="hidden md:flex absolute left-1 lg:left-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#141416] text-zinc-800 hover:text-white border border-[#DFCBB5] shadow-md items-center justify-center transition-all cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -418,14 +418,14 @@ export const HomePage: React.FC = () => {
           type="button"
           onClick={() => scrollSpotlight('right')}
           aria-label="Next banners"
-          className="hidden md:flex absolute right-4 lg:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-[#141416] text-zinc-800 hover:text-white border border-[#E5D7C3] shadow-md items-center justify-center transition-all opacity-90 hover:opacity-100 cursor-pointer"
+          className="hidden md:flex absolute right-1 lg:right-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white hover:bg-[#141416] text-zinc-800 hover:text-white border border-[#DFCBB5] shadow-md items-center justify-center transition-all cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
 
         <div
           ref={spotlightScrollRef}
-          className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 sm:gap-5 pb-1 scroll-smooth items-stretch"
+          className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 sm:gap-5 py-2 md:px-6 scroll-smooth items-stretch"
         >
           {[
             {
@@ -435,7 +435,7 @@ export const HomePage: React.FC = () => {
               offer: 'Explore Counter Books',
               to: '/catalog?category=Counter+Books',
               bgImg: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/052c13a66db3-counter-book-card-bg.jpg',
-              imgPos: 'object-right',
+              imgPos: 'object-center',
             },
             {
               tag: 'SCHOOL SUPPLY',
@@ -444,7 +444,7 @@ export const HomePage: React.FC = () => {
               offer: 'Shop Exercise Books',
               to: '/catalog?category=Exercise+Books',
               bgImg: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f5788c9558c2-exercise-book-card-bg.jpg',
-              imgPos: 'object-right',
+              imgPos: 'object-center',
             },
             {
               tag: 'WHOLESALE CARTONS',
@@ -453,7 +453,7 @@ export const HomePage: React.FC = () => {
               offer: 'Explore Collection',
               to: '/catalog?category=Bahasha+%26+Envelopes',
               bgImg: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6a543cc8f736-kraft-bahasha-card-bg.jpg',
-              imgPos: 'object-right',
+              imgPos: 'object-center',
             },
             {
               tag: 'FACTORY DIRECT',
@@ -462,43 +462,40 @@ export const HomePage: React.FC = () => {
               offer: 'Wholesale Cartons',
               to: '/wholesale',
               bgImg: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/49651600738c-office-register-card-bg.jpg',
-              imgPos: 'object-right',
+              imgPos: 'object-center',
             },
           ].map((spot, idx) => (
             <Link
               key={idx}
               to={spot.to}
-              className="group relative isolate rounded-2xl overflow-hidden border border-[#E5D7C3] hover:border-[#D63A3A]/55 bg-[#F5EDE1] shadow-[0_4px_16px_-4px_rgba(20,20,22,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(185,28,28,0.16)] hover:-translate-y-0.5 transition-all duration-300 min-h-[200px] sm:min-h-[224px] w-[88vw] sm:w-[400px] lg:w-[436px] shrink-0 snap-start flex flex-col justify-between p-5 text-left"
+              className="group relative isolate rounded-2xl overflow-hidden border border-[#E5D7C3] hover:border-[#D63A3A]/55 bg-[#F5EDE1] shadow-[0_4px_16px_-4px_rgba(20,20,22,0.06)] hover:shadow-[0_14px_28px_-10px_rgba(185,28,28,0.16)] hover:-translate-y-0.5 transition-all duration-300 min-h-[196px] sm:min-h-[214px] w-[88vw] sm:w-[400px] lg:w-[420px] shrink-0 snap-start flex flex-col justify-center gap-3.5 px-5 py-4 text-left"
             >
-              {/* Full-bleed landscape studio backdrop — keeps the whole book/box uncropped */}
+              {/* Full-bleed edge-to-edge backdrop clipped cleanly by card's rounded-2xl overflow-hidden (zero inner corners) */}
               <img
                 src={spot.bgImg}
                 alt={spot.title}
                 className={`absolute inset-0 w-full h-full object-cover ${spot.imgPos} group-hover:scale-105 transition-transform duration-500 ease-out`}
                 loading="lazy"
               />
-              {/* Pure smooth linear-gradient fade on the left — zero vertical seam, book stays 100% razor-sharp */}
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(251,246,238,0.97)_0%,rgba(251,246,238,0.9)_32%,rgba(251,246,238,0.45)_44%,rgba(251,246,238,0)_56%)]" />
+              {/* Pure smooth linear-gradient fade on the left — keeps typography crisp with zero seam */}
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(245,237,225,0.98)_0%,rgba(245,237,225,0.9)_34%,rgba(245,237,225,0.42)_48%,rgba(245,237,225,0)_60%)]" />
 
-              <div className="relative z-10 max-w-[50%] space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/95 border border-[#E5D7C3] shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D63A3A] shrink-0" />
-                  <span className="font-mono text-[8.5px] font-bold uppercase tracking-[0.08em] text-[#7A5D38] whitespace-nowrap">
-                    {spot.tag}
-                  </span>
-                </div>
-                <h3 className="font-heading text-[15px] sm:text-[16px] font-extrabold text-[#141416] group-hover:text-[#D63A3A] transition-colors leading-[1.18] tracking-tight">
+              <div className="relative z-10 max-w-[56%] space-y-1">
+                <span className="block font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#8C6D46] whitespace-nowrap">
+                  {spot.tag}
+                </span>
+                <h3 className="font-heading text-[19px] sm:text-[21px] font-extrabold text-[#141416] group-hover:text-[#D63A3A] transition-colors leading-[1.12] tracking-tight">
                   {spot.title}
                 </h3>
-                <p className="text-[11px] text-zinc-700 font-medium leading-snug font-sans">
+                <p className="text-[11.5px] sm:text-[12px] text-zinc-700 font-medium leading-snug font-sans pt-0.5">
                   {spot.subtitle}
                 </p>
               </div>
 
-              <div className="relative z-10 pt-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141416] group-hover:bg-[#D63A3A] text-white font-sans text-[10.5px] font-bold shadow-xs transition-all duration-200 whitespace-nowrap">
+              <div className="relative z-10">
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141416] group-hover:bg-[#D63A3A] text-white font-sans text-[11px] font-bold shadow-xs transition-all duration-200 whitespace-nowrap">
                   <span>{spot.offer}</span>
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </div>
             </Link>
@@ -869,40 +866,25 @@ export const HomePage: React.FC = () => {
                     <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-br from-[#FAF8F5] via-white to-[#F3ECE2]" />
                   )}
 
-                  {/* Index badge & diagonal arrow anchored cleanly at top-right */}
-                  <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 flex items-center gap-1 sm:gap-1.5">
-                    <span className="inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[9.5px] sm:text-[11px] font-bold text-zinc-900 shadow-sm">
-                      0{idx + 1}
-                    </span>
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white/95 backdrop-blur-md text-zinc-900 group-hover:bg-[#D63A3A] group-hover:text-white transition-colors flex items-center justify-center shadow-sm">
-                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                  </div>
-
-                  {/* LEFT COLUMN: Editorial Typography, Specs & CTA */}
-                  <div className="w-[50%] sm:w-[48%] min-w-0 flex flex-col justify-between self-stretch z-10">
+                  {/* LEFT COLUMN: Clean Editorial Typography, Specs & CTA (no double badges, no corner arrow, no brand line) */}
+                  <div className="w-[52%] sm:w-[48%] min-w-0 flex flex-col justify-center self-stretch z-10">
                     <div>
-                      <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-2 sm:mb-3">
-                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-white/95 border border-[#E5D7C3] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[7.5px] sm:text-[9.5px] font-mono font-bold tracking-wider uppercase text-zinc-800 leading-none shadow-2xs">
-                          {col.badge}
-                        </span>
-                        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-[#D63A3A]/10 border border-[#D63A3A]/20 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[7.5px] sm:text-[9.5px] font-mono font-bold tracking-wider uppercase text-[#B91C1C] leading-none">
-                          {col.tag}
-                        </span>
-                      </div>
+                      <span className="block font-mono text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8C6D46] mb-1.5 sm:mb-2 whitespace-nowrap">
+                        {col.tag}
+                      </span>
 
-                      <h3 className="font-serif text-[17px] sm:text-2xl lg:text-[28px] font-bold tracking-tight text-zinc-900 group-hover:text-[#D63A3A] transition-colors leading-[1.08]">
+                      <h3 className="font-serif text-[18px] sm:text-2xl lg:text-[29px] font-bold tracking-tight text-zinc-900 group-hover:text-[#D63A3A] transition-colors leading-[1.08]">
                         {col.title}
                       </h3>
-                      <p className="text-[10.5px] sm:text-[13px] text-zinc-700 font-sans mt-1 sm:mt-1.5 mb-2 sm:mb-3.5 font-medium leading-snug">
+                      <p className="text-[11px] sm:text-[13.5px] text-zinc-700 font-sans mt-1 sm:mt-1.5 mb-2.5 sm:mb-4 font-medium leading-snug">
                         {col.subtitle}
                       </p>
 
-                      <ul className="space-y-1 sm:space-y-2 text-[9.5px] sm:text-xs text-zinc-800 mb-2.5 sm:mb-4">
+                      <ul className="space-y-1 sm:space-y-2 text-[10px] sm:text-xs text-zinc-800 mb-3.5 sm:mb-5">
                         {col.features.map((feat: string, fIdx: number) => (
                           <li key={fIdx} className="flex items-center gap-1.5 sm:gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#D63A3A] shrink-0" />
-                            <span className="font-sans text-[9.5px] sm:text-xs text-zinc-800 font-medium leading-snug">
+                            <span className="font-sans text-[10px] sm:text-xs text-zinc-800 font-medium leading-snug">
                               {feat}
                             </span>
                           </li>
@@ -910,18 +892,15 @@ export const HomePage: React.FC = () => {
                       </ul>
                     </div>
 
-                    <div className="pt-1 flex flex-wrap items-center gap-2 sm:gap-3 mt-auto">
+                    <div>
                       <Link
                         to={col.link}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-zinc-900 hover:bg-[#D63A3A] active:scale-95 text-white font-mono text-[9px] sm:text-[11px] font-bold tracking-wider uppercase px-3.5 py-1.5 sm:px-5 sm:py-2.5 shadow-sm hover:shadow-md transition-all duration-200 group/btn whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#141416] hover:bg-[#D63A3A] active:scale-95 text-white font-mono text-[9.5px] sm:text-[11px] font-bold tracking-wider uppercase px-4 py-2 sm:px-6 sm:py-2.5 shadow-sm hover:shadow-md transition-all duration-200 group/btn whitespace-nowrap"
                       >
                         <span>{col.cta}</span>
-                        <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
                       </Link>
-                      <span className="text-[9px] sm:text-[11px] font-mono text-zinc-600 font-medium whitespace-nowrap">
-                        {col.brand}
-                      </span>
                     </div>
                   </div>
 
