@@ -1004,13 +1004,19 @@ export const ProductUploadStudio: React.FC<ProductUploadStudioProps> = ({
                     </div>
 
                     <div className="flex-1 min-w-0 space-y-2">
-                      <input
-                        type="text"
-                        value={form.image}
-                        onChange={(e) => update('image', e.target.value)}
-                        placeholder="/uploads/omega_photo.webp or https://..."
-                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-mono text-stone-700 focus:border-[#dc2626] focus:outline-none"
-                      />
+                      <div className="flex items-center gap-2 text-xs font-semibold">
+                        {form.image ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            Primary Photo Ready
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 text-stone-500">
+                            <ImageIcon className="w-3.5 h-3.5" />
+                            No primary photo uploaded yet
+                          </span>
+                        )}
+                      </div>
                       <div className="flex flex-wrap items-center gap-2">
                         <div className="inline-flex rounded-lg border border-stone-200 bg-white p-0.5 text-[11px] font-bold">
                           {(['cover', 'contain'] as const).map((fit) => (
