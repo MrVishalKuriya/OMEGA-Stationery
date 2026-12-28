@@ -560,58 +560,67 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
             )}
           </div>
 
-          {/* Interactive 1–5 Star Selector Box */}
-          <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 block">
-                {language === 'sw' ? 'Chagua Idadi ya Nyota (1 hadi 5)' : 'Select Star Rating (1 to 5)'}
-              </span>
-              <span className="text-xs font-bold text-zinc-900 mt-0.5 block">
-                {activeStarPreview} {activeStarPreview === 1 ? 'Star' : 'Stars'} —{' '}
-                <span className="text-[#D63A3A]">
-                  {language === 'sw'
-                    ? STAR_LABELS_SW[activeStarPreview]
-                    : STAR_LABELS_EN[activeStarPreview]}
+          {/* Interactive 1.0–5.0 Progress Slider Rating Control */}
+          <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 block">
+                  {language === 'sw' ? 'Weka Alama (1.0 hadi 5.0)' : 'Slide to Set Rating (1.0 to 5.0)'}
                 </span>
-              </span>
+                <span className="text-xs font-bold text-zinc-900 mt-0.5 block">
+                  {selectedRating.toFixed(1)} / 5.0 —{' '}
+                  <span className="text-[#D63A3A]">
+                    {language === 'sw'
+                      ? STAR_LABELS_SW[Math.min(5, Math.max(1, Math.round(selectedRating)))]
+                      : STAR_LABELS_EN[Math.min(5, Math.max(1, Math.round(selectedRating)))]}
+                  </span>
+                </span>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 shadow-2xs shrink-0">
+                <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+                <span className="font-mono text-sm font-black text-zinc-900 tabular-nums">
+                  {selectedRating.toFixed(1)}
+                </span>
+              </div>
             </div>
 
-            <div
-              className="flex items-center gap-1.5"
-              onMouseLeave={() => setHoverRating(0)}
-            >
-              {[1, 2, 3, 4, 5].map((starNum) => {
-                const isFilled = starNum <= activeStarPreview;
-                return (
-                  <button
-                    key={starNum}
-                    type="button"
-                    onMouseEnter={() => setHoverRating(starNum)}
-                    onClick={() => setSelectedRating(starNum)}
-                    aria-label={`Rate ${starNum} out of 5`}
-                    className={`w-11 h-11 rounded-xl border flex flex-col items-center justify-center transition-all duration-150 cursor-pointer active:scale-95 ${
-                      isFilled
-                        ? 'bg-amber-50 border-amber-400 shadow-2xs'
-                        : 'bg-white border-zinc-200 hover:border-amber-300 hover:bg-amber-50/40'
-                    }`}
-                  >
-                    <Star
-                      className={`w-4.5 h-4.5 transition-colors ${
-                        isFilled
-                          ? 'fill-amber-400 text-amber-500'
-                          : 'fill-zinc-100 text-zinc-300'
-                      }`}
-                    />
-                    <span
-                      className={`text-[9px] font-mono font-bold leading-none mt-0.5 ${
-                        isFilled ? 'text-amber-700' : 'text-zinc-400'
+            {/* Progress-bar Style Range Slider */}
+            <div className="space-y-1.5">
+              <input
+                type="range"
+                min={1}
+                max={5}
+                step={0.1}
+                value={selectedRating}
+                onChange={(e) => setSelectedRating(parseFloat(e.target.value))}
+                aria-label="Set rating from 1.0 to 5.0"
+                style={{
+                  background: `linear-gradient(to right, #f59e0b 0%, #fbbf24 ${((selectedRating - 1) / 4) * 100}%, #e4e4e7 ${((selectedRating - 1) / 4) * 100}%, #e4e4e7 100%)`,
+                }}
+                className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-300/70"
+              />
+              <div className="flex items-center justify-between">
+                {[1, 2, 3, 4, 5].map((tick) => {
+                  const active = Math.abs(selectedRating - tick) < 0.05;
+                  return (
+                    <button
+                      key={tick}
+                      type="button"
+                      onClick={() => setSelectedRating(tick)}
+                      className={`px-1.5 py-0.5 rounded font-mono text-[10.5px] font-bold transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-amber-400 text-zinc-900'
+                          : tick <= selectedRating
+                          ? 'text-amber-700 hover:bg-amber-100/70'
+                          : 'text-zinc-400 hover:text-zinc-700 hover:bg-zinc-200/60'
                       }`}
                     >
-                      {starNum}
-                    </span>
-                  </button>
-                );
-              })}
+                      {tick.toFixed(1)}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
@@ -783,8 +792,8 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
                     ? 'Inahifadhi...'
                     : 'Submitting...'
                   : language === 'sw'
-                  ? `Tuma Nyota ${selectedRating}`
-                  : `Submit ${selectedRating}★ Rating`}
+                  ? `Tuma Nyota ${selectedRating.toFixed(1)}`
+                  : `Submit ${selectedRating.toFixed(1)}★ Rating`}
               </span>
             </button>
           </div>
