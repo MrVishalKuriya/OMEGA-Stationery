@@ -943,20 +943,20 @@ export const ProductDetailsPage: React.FC = () => {
               if (specItems.length === 0) return null;
 
               return (
-                <div className="space-y-3">
-                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#202124]">
+                <div className="space-y-2">
+                  <h3 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#202124]">
                     {language === 'sw' ? 'Vipimo vya Bidhaa' : 'Product Specifications'}
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
                     {specItems.map((spec) => (
                       <div
                         key={spec.label}
-                        className="p-3.5 rounded-xl bg-red-50/40 border border-red-100/80 flex flex-col justify-center"
+                        className="px-3 py-2 rounded-lg bg-zinc-50/70 border border-zinc-200/80 flex flex-col justify-center min-w-0"
                       >
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                        <span className="text-[9.5px] font-mono uppercase tracking-wider text-zinc-500 leading-tight truncate">
                           {spec.label}
                         </span>
-                        <span className="text-xs font-bold text-zinc-900 mt-1">
+                        <span className="text-[11.5px] font-bold text-zinc-900 mt-0.5 leading-snug break-words">
                           {spec.value}
                         </span>
                       </div>
