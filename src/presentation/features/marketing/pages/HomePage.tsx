@@ -295,7 +295,7 @@ export const HomePage: React.FC = () => {
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-bahasha-a4-pack',
         image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1d9c1a54b6db-omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
-        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/flagship/kraft-bahasha-flatlay-v2.jpg',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/flagship/kraft-bahasha-plain-v3.jpg',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/4435497ca812-kraft-bahasha-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6a543cc8f736-kraft-bahasha-card-bg.jpg',
