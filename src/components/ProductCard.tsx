@@ -215,7 +215,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               img.src = 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7a4db0228fea-omega-carton-box-branded.jpeg';
               img.classList.add('object-contain', 'p-4', 'opacity-70');
             }}
-            className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 select-none ${
+            className={`w-full h-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-105 select-none ${
               isOutOfStock ? 'opacity-70' : ''
             }`}
           />

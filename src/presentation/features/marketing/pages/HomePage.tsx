@@ -555,7 +555,7 @@ export const HomePage: React.FC = () => {
                         src={imgSrc}
                         alt={pName}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="flex flex-col flex-1">
@@ -618,7 +618,7 @@ export const HomePage: React.FC = () => {
                         src={imgSrc}
                         alt={pName}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="flex flex-col flex-1">
