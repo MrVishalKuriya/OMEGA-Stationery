@@ -168,7 +168,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               ? 'Bonyeza kuona ukurasa kamili wa bidhaa'
               : 'Click to view full product page'
           }
-          className="relative w-full aspect-square rounded-md overflow-hidden bg-[#FAF8F5] border border-[#EFECE6] flex items-center justify-center cursor-pointer"
+          className="relative w-full aspect-square rounded-md overflow-hidden bg-white flex items-center justify-center cursor-pointer"
         >
           {/* Top-Right Floating Wishlist Button */}
           <div className="absolute top-2 right-2 z-20">

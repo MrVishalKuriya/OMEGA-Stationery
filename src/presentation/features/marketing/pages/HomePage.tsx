@@ -550,7 +550,7 @@ export const HomePage: React.FC = () => {
                     to={`/product/${product.id}`}
                     className="group bg-white rounded-xl p-2 sm:p-2.5 flex flex-col hover:shadow-lg transition-all text-left border border-white/95 w-[44vw] min-w-[152px] max-w-[190px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none"
                   >
-                    <div className="w-full aspect-square rounded-lg overflow-hidden bg-[#f8f9fa] mb-2">
+                    <div className="w-full aspect-square rounded-lg overflow-hidden bg-white mb-2">
                       <img
                         src={imgSrc}
                         alt={pName}
@@ -613,7 +613,7 @@ export const HomePage: React.FC = () => {
                     to={`/product/${product.id}`}
                     className="group bg-white rounded-xl p-2 sm:p-2.5 flex flex-col hover:shadow-lg transition-all text-left border border-white/95 w-[44vw] min-w-[152px] max-w-[190px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none"
                   >
-                    <div className="w-full aspect-square rounded-lg overflow-hidden bg-[#f8f9fa] mb-2">
+                    <div className="w-full aspect-square rounded-lg overflow-hidden bg-white mb-2">
                       <img
                         src={imgSrc}
                         alt={pName}
