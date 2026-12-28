@@ -161,7 +161,7 @@ export const HomePage: React.FC = () => {
         productId: 'prod-omega-cb-q3',
         badge: language === 'sw' ? 'JALADA GUMU' : 'ARCHIVAL SMYTH-SEWN',
         tag: 'QUIRE 2 - 4',
-        title: language === 'sw' ? 'COUNTER BOOKS' : 'COUNTER BOOKS',
+        title: language === 'sw' ? 'VITABU VYA HESABU' : 'ARCHIVE LEDGER FOLIOS',
         subtitle:
           language === 'sw'
             ? 'Jalada Gumu la Archival, Q2, Q3 & Q4'
@@ -174,8 +174,8 @@ export const HomePage: React.FC = () => {
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-cb-q3',
-        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7094a43e9b80-omega-hardcover-counter-book-q3-288-pages-800.webp',
-        bgImage: '',
+        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f316c70c4bd6-counter-book-desk-podium.jpg',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/flagship/counter-books-neutral-v3.jpg',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/731f7a92e89d-counter-book-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f316c70c4bd6-counter-book-desk-podium.jpg',
@@ -223,7 +223,7 @@ export const HomePage: React.FC = () => {
         productId: 'prod-omega-ex-200p-purple',
         badge: language === 'sw' ? 'VIWANGO VYA DARASA' : 'CLASSROOM BENCHMARK',
         tag: '70 GSM BOND',
-        title: language === 'sw' ? 'EXERCISE BOOKS' : 'EXERCISE BOOKS',
+        title: language === 'sw' ? 'MADAFTARI YA SHULE' : 'CLASSROOM NOTEBOOKS',
         subtitle: language === 'sw' ? 'Madaftari ya Shule na Vyuo' : 'School & Classroom Editions',
         features: [
           language === 'sw' ? 'Kurasa 200, 100 & 80' : '200 Pages',
@@ -234,7 +234,7 @@ export const HomePage: React.FC = () => {
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-ex-200p-purple',
         image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/Omega/products/omega-student-exercise-book-200-pages-single-line-1200.webp',
-        bgImage: '',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/flagship/exercise-books-flatlay-v2.jpg',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/306f1ab29bb1-exercise-book-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f5788c9558c2-exercise-book-card-bg.jpg',
@@ -284,7 +284,7 @@ export const HomePage: React.FC = () => {
         productId: 'prod-omega-bahasha-a4-pack',
         badge: language === 'sw' ? 'USALAMA WA HATI' : 'PEEL & SEAL SECURITY',
         tag: 'TEAR-PROOF',
-        title: language === 'sw' ? 'KRAFT BAHASHA' : 'ENVELOPE BAHASHA',
+        title: language === 'sw' ? 'BAHASHA ZA HATI' : 'DOCUMENT MAILERS',
         subtitle: language === 'sw' ? 'Bahasha za Hati Zisizochanika' : 'Tear-Resistant Document Mailers',
         features: [
           language === 'sw' ? 'Vipimo vya A3, A4, A5 & A6' : 'A3, A4, A5 & A6 Standard Sizes',
@@ -295,7 +295,7 @@ export const HomePage: React.FC = () => {
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-bahasha-a4-pack',
         image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1d9c1a54b6db-omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
-        bgImage: '',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/flagship/kraft-bahasha-flatlay-v2.jpg',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/4435497ca812-kraft-bahasha-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6a543cc8f736-kraft-bahasha-card-bg.jpg',
@@ -349,8 +349,8 @@ export const HomePage: React.FC = () => {
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-visitors-reg',
-        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/93ce596f23e1-stiff-cover-200-catalog.jpeg',
-        bgImage: '',
+        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5c315f6431d6-omega-security-gate-visitors-register-executive-foil-800.webp',
+        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/flagship/stiff-cover-flatlay-v2.jpg',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/60325ee0d3d7-office-register-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/49651600738c-office-register-card-bg.jpg',
@@ -833,7 +833,7 @@ export const HomePage: React.FC = () => {
           <div
             ref={collectionScrollRef}
             onScroll={handleCollectionScroll}
-            className="flex lg:grid lg:grid-cols-2 gap-5 sm:gap-7 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-3 lg:pb-0 scrollbar-none scroll-smooth items-stretch"
+            className="flex lg:grid lg:grid-cols-2 gap-5 sm:gap-7 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pt-2 pb-4 lg:pt-2 lg:pb-2 scrollbar-none scroll-smooth items-stretch"
           >
             {collections.map((col: any, idx) => {
               const hasFullBg = Boolean(col.bgImage);
