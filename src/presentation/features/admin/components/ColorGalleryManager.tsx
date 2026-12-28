@@ -35,7 +35,6 @@ export const ColorGalleryManager: React.FC<ColorGalleryManagerProps> = ({
 }) => {
   const [customName, setCustomName] = useState('');
   const [customHex, setCustomHex] = useState('#2563EB');
-  const [urlInputs, setUrlInputs] = useState<Record<number, string>>({});
   const [uploadingIdx, setUploadingIdx] = useState<number | null>(null);
 
   const togglePreset = (preset: { name: string; hex: string }) => {
@@ -106,18 +105,6 @@ export const ColorGalleryManager: React.FC<ColorGalleryManagerProps> = ({
     } finally {
       setUploadingIdx(null);
     }
-  };
-
-  const addColorImageUrl = (idx: number) => {
-    const raw = (urlInputs[idx] || '').trim();
-    if (!raw) return;
-    const color = colors[idx];
-    if (!color) return;
-    const existing = getColorImages(color);
-    if (!existing.includes(raw)) {
-      setImagesForColor(idx, [...existing, raw]);
-    }
-    setUrlInputs((prev) => ({ ...prev, [idx]: '' }));
   };
 
   const removeColorImage = (colorIdx: number, imgIdx: number) => {
@@ -298,30 +285,6 @@ export const ColorGalleryManager: React.FC<ColorGalleryManagerProps> = ({
                       )}
                     </div>
                   )}
-                </div>
-
-                {/* Optional Paste Image URL Input */}
-                <div className="flex items-center gap-1.5">
-                  <input
-                    type="text"
-                    value={urlInputs[idx] || ''}
-                    onChange={(e) => setUrlInputs((prev) => ({ ...prev, [idx]: e.target.value }))}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        addColorImageUrl(idx);
-                      }
-                    }}
-                    placeholder="Or paste photo URL & press Add"
-                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-stone-50 border border-stone-200 text-[10.5px] font-mono text-stone-700 focus:border-[#dc2626] focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => addColorImageUrl(idx)}
-                    className="px-2.5 py-1.5 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 text-[10.5px] font-bold text-[#111113] cursor-pointer shrink-0"
-                  >
-                    + Add URL
-                  </button>
                 </div>
               </div>
             );
