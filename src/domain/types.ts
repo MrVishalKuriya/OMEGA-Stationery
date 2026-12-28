@@ -39,6 +39,7 @@ export interface ProductColorOption {
   name: string;
   hex: string;
   image?: string;
+  images?: string[];
   imageIndex?: number;
 }
 
