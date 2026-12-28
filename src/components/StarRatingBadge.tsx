@@ -588,20 +588,27 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({ pr
                     type="button"
                     onMouseEnter={() => setHoverRating(starNum)}
                     onClick={() => setSelectedRating(starNum)}
-                    aria-label={`Select ${starNum} stars`}
-                    className={`w-11 h-11 rounded-xl border-2 flex items-center justify-center transition-all duration-150 cursor-pointer active:scale-95 ${
+                    aria-label={`Rate ${starNum} out of 5`}
+                    className={`w-11 h-11 rounded-xl border flex flex-col items-center justify-center transition-all duration-150 cursor-pointer active:scale-95 ${
                       isFilled
-                        ? 'bg-amber-50 border-amber-400 scale-105 shadow-xs ring-2 ring-amber-200/60'
+                        ? 'bg-amber-50 border-amber-400 shadow-2xs'
                         : 'bg-white border-zinc-200 hover:border-amber-300 hover:bg-amber-50/40'
                     }`}
                   >
                     <Star
-                      className={`w-5 h-5 transition-colors ${
+                      className={`w-4.5 h-4.5 transition-colors ${
                         isFilled
                           ? 'fill-amber-400 text-amber-500'
                           : 'fill-zinc-100 text-zinc-300'
                       }`}
                     />
+                    <span
+                      className={`text-[9px] font-mono font-bold leading-none mt-0.5 ${
+                        isFilled ? 'text-amber-700' : 'text-zinc-400'
+                      }`}
+                    >
+                      {starNum}
+                    </span>
                   </button>
                 );
               })}
