@@ -166,7 +166,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </Link>
 
                 <div className="inline-flex items-center px-3 py-1 rounded-md bg-gradient-to-r from-[#dc2626]/20 via-[#dc2626]/10 to-transparent border border-[#dc2626]/40 text-[10px] font-mono font-bold text-[#DC2626] uppercase tracking-wider shadow-xs">
-                  <span>MANUFACTURED BY INDIGO PRINTED LIMITED</span>
+                  <span>MANUFACTURED BY INDIGO PRINTER LIMITED</span>
                 </div>
               </div>
 
@@ -352,7 +352,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="border-t border-white/10 bg-[#060608] pb-24 sm:pb-5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
             <p className="text-center md:text-left">
-              © {new Date().getFullYear()} OMEGA Writing Notebooks &amp; Stationery Tanzania. Manufactured by Indigo Printed Limited. All rights reserved.
+              © {new Date().getFullYear()} OMEGA Writing Notebooks &amp; Stationery Tanzania. Manufactured by Indigo Printer Limited. All rights reserved.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs">

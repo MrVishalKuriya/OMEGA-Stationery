@@ -198,7 +198,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     </span>
                   </div>
                   <span className="text-[8.5px] sm:text-[9px] tracking-[0.18em] font-mono font-bold uppercase text-zinc-400 mt-1">
-                    STATIONERY TANZANIA · INDIGO PRINTED LTD
+                    STATIONERY TANZANIA · INDIGO PRINTER LTD
                   </span>
                 </div>
               </Link>
@@ -382,7 +382,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </h4>
                 <div className="text-[11.5px] text-zinc-300 leading-relaxed space-y-1">
                   <p className="font-semibold text-white">
-                    OMEGA Stationery Tanzania (Indigo Printed Limited),
+                    OMEGA Stationery Tanzania (Indigo Printer Limited),
                   </p>
                   <p>Main Factory: Plot 30, Block F Kilwa Road,</p>
                   <p>Mkuranga, Dar es Salaam, Tanzania</p>
@@ -426,7 +426,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </h4>
                 <div className="text-[11.5px] text-zinc-300 leading-relaxed space-y-1.5">
                   <p className="font-semibold text-white">
-                    Indigo Printed Limited — OMEGA Stationery,
+                    Indigo Printer Limited — OMEGA Stationery,
                   </p>
                   <p>Plot 30, Block F Kilwa Rd, Mkuranga, Dar es Salaam &amp; Soweto SIDO Viwandani, Mbeya, Tanzania</p>
                   <div className="pt-1 space-y-1 text-[11px]">

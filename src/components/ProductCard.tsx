@@ -173,18 +173,24 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           {/* Top-Right Floating Wishlist Button */}
           <div className="absolute top-2 right-2 z-20">
             <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.88 }}
+              animate={isFavorited ? { scale: [1, 1.18, 1] } : { scale: 1 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               type="button"
               onClick={handleWishlistToggle}
               aria-label={isFavorited ? 'Remove from wishlist' : 'Save to wishlist'}
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 hover:bg-white flex items-center justify-center text-zinc-500 hover:text-[#D63A3A] transition-all duration-200 cursor-pointer border border-[#E6E0D5] shadow-2xs"
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer border backdrop-blur-sm ${
+                isFavorited
+                  ? 'bg-[#D63A3A] border-[#D63A3A] text-white shadow-[0_4px_12px_rgba(214,58,58,0.32)] hover:bg-[#c03030]'
+                  : 'bg-white/95 hover:bg-rose-50 text-zinc-500 hover:text-[#D63A3A] border-zinc-200/90 hover:border-[#D63A3A]/35 shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
+              }`}
             >
               <Heart
-                size={14}
-                strokeWidth={2}
+                size={15}
+                strokeWidth={2.2}
                 className={`transition-transform duration-200 ${
-                  isFavorited ? 'fill-[#D63A3A] text-[#D63A3A]' : ''
+                  isFavorited ? 'fill-white text-white' : ''
                 }`}
               />
             </motion.button>
