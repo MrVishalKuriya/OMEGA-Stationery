@@ -30,18 +30,39 @@ export const RouteLoader: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Cards Skeleton Grid */}
-          <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 animate-pulse">
+          {/* Right Cards Skeleton Grid (matches exact ProductCard.tsx layout) */}
+          <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 animate-pulse">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-white border border-zinc-200/70 overflow-hidden shadow-2xs"
+                className="bg-white rounded-lg p-2.5 sm:p-3 flex flex-col justify-between border border-[#E6E0D5] shadow-[0_1px_4px_rgba(20,20,22,0.04)]"
               >
-                <div className="aspect-[4/3] bg-zinc-200/70" />
-                <div className="p-3.5 space-y-2.5">
-                  <div className="h-2.5 w-1/2 bg-zinc-200/70 rounded" />
-                  <div className="h-3.5 w-5/6 bg-zinc-200/80 rounded" />
-                  <div className="h-4 w-2/5 bg-red-100/80 rounded mt-1" />
+                {/* Square image placeholder with discount pill & wishlist button */}
+                <div className="relative w-full aspect-square rounded-md bg-zinc-100/90 overflow-hidden">
+                  <div className="absolute top-2 left-2 w-10 h-4 rounded bg-red-100/90" />
+                  <div className="absolute top-2 right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-[#E6E0D5]" />
+                </div>
+
+                {/* Details matching ProductCard */}
+                <div className="mt-2.5 space-y-2 flex-1 flex flex-col justify-between">
+                  <div className="space-y-1.5">
+                    <div className="h-2.5 w-2/3 bg-zinc-200/70 rounded" />
+                    <div className="h-3.5 w-full bg-zinc-200/85 rounded" />
+                    <div className="h-3.5 w-3/4 bg-zinc-200/70 rounded" />
+                    <div className="flex items-center gap-2 pt-0.5">
+                      <div className="h-5 w-12 rounded bg-emerald-100/90" />
+                      <div className="h-2.5 w-16 rounded bg-zinc-200/60" />
+                    </div>
+                  </div>
+
+                  {/* Price & Add button row */}
+                  <div className="flex items-end justify-between gap-2 pt-2">
+                    <div className="space-y-1.5">
+                      <div className="h-4 w-20 bg-zinc-300/70 rounded" />
+                      <div className="h-2.5 w-16 bg-zinc-200/70 rounded" />
+                    </div>
+                    <div className="h-9 w-16 sm:w-18 rounded-lg bg-zinc-200/90 shrink-0" />
+                  </div>
                 </div>
               </div>
             ))}
