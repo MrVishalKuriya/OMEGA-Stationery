@@ -174,8 +174,8 @@ export const HomePage: React.FC = () => {
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-cb-q3',
-        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f316c70c4bd6-counter-book-desk-podium.jpg',
-        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/052c13a66db3-counter-book-card-bg.jpg',
+        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/7094a43e9b80-omega-hardcover-counter-book-q3-288-pages-800.webp',
+        bgImage: '',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/731f7a92e89d-counter-book-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f316c70c4bd6-counter-book-desk-podium.jpg',
@@ -234,7 +234,7 @@ export const HomePage: React.FC = () => {
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-ex-200p-purple',
         image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/Omega/products/omega-student-exercise-book-200-pages-single-line-1200.webp',
-        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f5788c9558c2-exercise-book-card-bg.jpg',
+        bgImage: '',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/306f1ab29bb1-exercise-book-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/f5788c9558c2-exercise-book-card-bg.jpg',
@@ -295,7 +295,7 @@ export const HomePage: React.FC = () => {
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-bahasha-a4-pack',
         image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/1d9c1a54b6db-omega-heavy-kraft-bahasha-envelopes-a4-pack-of-50-800.webp',
-        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6a543cc8f736-kraft-bahasha-card-bg.jpg',
+        bgImage: '',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/4435497ca812-kraft-bahasha-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/6a543cc8f736-kraft-bahasha-card-bg.jpg',
@@ -349,8 +349,8 @@ export const HomePage: React.FC = () => {
         brand: 'Brand: OMEGA',
         cta: language === 'sw' ? 'EXPLORE' : 'EXPLORE',
         link: '/product/prod-omega-visitors-reg',
-        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/5c315f6431d6-omega-security-gate-visitors-register-executive-foil-800.webp',
-        bgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/49651600738c-office-register-card-bg.jpg',
+        image: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/93ce596f23e1-stiff-cover-200-catalog.jpeg',
+        bgImage: '',
         verticalBgImage: 'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/60325ee0d3d7-office-register-card-vertical.jpg',
         gallery: [
           'https://smyzmoglakbfewvmnqlk.supabase.co/storage/v1/object/public/omega-media/migrated/49651600738c-office-register-card-bg.jpg',
